@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "at": "2026-12-04T21:05:44.770Z",
+  "candidate": ".chart-axis-badge-density-validation/publication/candidate",
+  "receiptSha256": "58e786e90ffb761041ecf7d6734dd89e9214e9336615215be1701617d152c1ed",
+  "artifacts": [
+    {
+      "package": "aapaetsch-charts-market",
+      "name": "aapaetsch-charts-market",
+      "version": "0.1.0-beta.3-axis-badge-density.1",
+      "filename": "aapaetsch-charts-market-0.1.0-beta.3-axis-badge-density.1.tgz",
+      "sha256": "20289b0b0285e95885143610ffd2d8b688e798f4ed4f8cabdf0a0d32a3c68b0c",
+      "integrity": "sha512-JEINk5CkKjW7UYujHx7piAHGCKR4H/6ADVmO1H+fzup+ILvLirsiSgIHhkLznz1iEew+B5NrtnxBVdqFm1Ni3Q==",
+      "size": 773602
+    }
+  ],
+  "sourceArchiveSha256": "f5e0b1bbcfea38b00ac52ed8af366f696056cf2c29e6899d91f7dedd4e8fa05f",
+  "sourceBindingSha256": "19def3bcbbc9951e56389c110539c4ee17371d072a76e942c25d6f8adcfeb9b9",
+  "originalSealSha256": "15db653a3c9d274a61f0a03e64da05dc5aebb441315c0502b6eb857cb8a00258",
+  "reviewBase": "05ca74ddb69a7ed9a8b2c6332b5495dde4974314",
+  "releaseParent": "b330e00aff8deb51eaf22b4226d1adcbaec801c7",
+  "releaseParentTree": "07dd67b0dc4f44f4f5a7d9d8d61584152ae0d23b",
+  "checks": {
+    "originalSealedReadOnlyFiles": 102,
+    "packageFiles": 76,
+    "unchangedNonManifestFiles": 75,
+    "distFiles": 61,
+    "sourceInputs": 235,
+    "exactlyTwoManifestOverlays": [
+      "version",
+      "peerDependencies.aapaetsch-ui-kit"
+    ],
+    "exportsLicenseDependenciesHooksUnchanged": true,
+    "unchangedReviewedSourceArchive": true,
+    "publishedUiPeer": "0.2.0-beta.3-drawing-portals.1",
+    "cachedPublicUiArchiveSriVerified": true,
+    "nativeModules": 7,
+    "ssrCases": 24,
+    "strictPublicApiAndExamples": "pass",
+    "localHeadAndOriginalCandidateUnchanged": true
+  },
+  "qualifications": [
+    "All production runtime hashes match full-suite/build/Storybook before/after snapshots. Only authored test scaleMode default,story scoped-palette and supplied study owner-ID mapping corrections occurred after first validation start; final authored23/strict types and final Storybook use the corrected files. Earlier missing-note story observations are excluded; direct engine DOM-note tests remain valid.",
+    "Broader all-market story types retain17pre-existing errors in4unchanged legacy files. Maintained/new story graph, package and public API/examples pass strictly.",
+    "Initial reviewer config had a Windows absolute Storybook glob that exited0 but indexed0stories; excluded as invalid acceptance evidence and retained in before-story-glob. Final relative all-market glob indexes312stories including12new. Initial package type config accidentally included stories; corrected absolute exclusion and clean package types pass.",
+    "Native SSR24 cases establish safe construction,not hydration; native UI peer uses existing root compiled dist read-only. Source UI alias is used for tests/types/Storybook. Physical iPad/trackpad/screen-reader and product adoption/publication remain separate gates.",
+    "Full-suite React Tooltip act(...) warnings remain test-harness output and are not browser application-console evidence. Reviewer performed no browser automation.",
+    "Final responsive matrix uses corrected owner-ID fixture and real light/dark scoped tokens. DPR is verified from actual Canvas bitmap/CSS height, with reload after DPR changes.",
+    "Historical pre-fixture observations, truncated multi-navigation trace and immediate/stale-coordinate hover attempts are not acceptance evidence. Exact hit boundaries are covered by source tests; settled browser hover and pointer leave pass.",
+    "Bounded final inspect/clear trace has zero requests/exceptions; this does not establish a complete all-startup/matrix network trace.",
+    "Screenshots normalize to CSS size even at DPR2. JPEG outline heuristics are exploratory; accepted default comparison is exact decoded-pixel equality.",
+    "Physical iPad/Safari/touch/trackpad/spoken-screen-reader, product adoption and publication remain separate.",
+    "Existing component status remains complete; explicit scope excludes root roadmap. Root manifests/locks/HEAD and24451guarded files unchanged; installed dependencies and documented caches remain read-only but excluded from the full guard inventory.",
+    "Public peer status is bound to existing saved npm metadata/archive from its verified publication; no new registry request/download or crypto re-verification was needed for this manifest-only gate. Native/public checks use those actual published peer bytes.",
+    "Release-only Git parent is remote main b330e00…,not local review head05ca74d…. Exact reviewed source is carried as the immutable archive; CI must stage the exact tarball without building from checkout. Actual staging commit and original reviewBase must be recorded separately."
+  ],
+  "originalPendingAcceptance": [
+    "Independent immutable candidate archive review",
+    "Physical device/spoken-screen-reader acceptance",
+    "Separate publication/version assignment and exact product dependency adoption approval"
+  ],
+  "pendingAcceptance": [
+    "Registry staging, owner physical npm approval and verified public publication",
+    "Portfolio dependency/lock/install/rebuild adoption and product verification",
+    "Physical mobile/touch/trackpad and screen-reader acceptance"
+  ],
+  "published": false,
+  "remoteMutations": false,
+  "receipts": {
+    "originalReceiptSha256": "1e4905914f6f27318be338c8379e4304b3d106f3252cf7d4c42662f473f971c5",
+    "publishedPeerMetadataSha256": "1d92d22c9ffd8bc0fee43a006be8aeb7f61691e140023d3b4edbb1c029e04983",
+    "publishedPeerTarSha256": "d1eaa4c0c37cc229c3dd81a4e20ace2bac7a6672ca34c5fbe2cd5e0e105ef811",
+    "packedNativeSmokeSha256": "9380a60bd9a971f0e5452b7def0212ae06b507ed8a9933f803f2eb398cfa5a42",
+    "packedTypesLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preflightSha256": "42d72ac71d05f6c98e5d323caddcd90c801a33c2cdc45db3d7a6d4d7440f9e70"
+  }
+}

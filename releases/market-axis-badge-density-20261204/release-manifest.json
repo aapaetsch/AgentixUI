@@ -1,0 +1,42 @@
+{
+  "status": "owner-authorized-reviewed-release",
+  "publicationAuthorized": true,
+  "published": false,
+  "parent": "b330e00aff8deb51eaf22b4226d1adcbaec801c7",
+  "reviewBase": "05ca74ddb69a7ed9a8b2c6332b5495dde4974314",
+  "branch": "release/market-axis-badge-density-20261204",
+  "workflow": ".github/workflows/stage-reviewed-market-axis-badge-density.yml",
+  "releasePath": "releases/market-axis-badge-density-20261204",
+  "packages": [
+    {
+      "name": "aapaetsch-charts-market",
+      "version": "0.1.0-beta.3-axis-badge-density.1",
+      "filename": "aapaetsch-charts-market-0.1.0-beta.3-axis-badge-density.1.tgz",
+      "sha256": "20289b0b0285e95885143610ffd2d8b688e798f4ed4f8cabdf0a0d32a3c68b0c",
+      "integrity": "sha512-JEINk5CkKjW7UYujHx7piAHGCKR4H/6ADVmO1H+fzup+ILvLirsiSgIHhkLznz1iEew+B5NrtnxBVdqFm1Ni3Q==",
+      "size": 773602
+    }
+  ],
+  "sourceSha256": "f5e0b1bbcfea38b00ac52ed8af366f696056cf2c29e6899d91f7dedd4e8fa05f",
+  "sourceBindingSha256": "19def3bcbbc9951e56389c110539c4ee17371d072a76e942c25d6f8adcfeb9b9",
+  "candidateReceiptSha256": "58e786e90ffb761041ecf7d6734dd89e9214e9336615215be1701617d152c1ed",
+  "candidateReviewSha256": "80628ba4b7fa4739e4488fa55960fe6686965b736cb130af9ddee30d55ae8e1e",
+  "originalCandidate": ".chart-axis-badge-density-validation/candidates/axis-badge-density-19def3bcbbc9",
+  "originalSealSha256": "15db653a3c9d274a61f0a03e64da05dc5aebb441315c0502b6eb857cb8a00258",
+  "manifestChangesOnly": {
+    "chart": [
+      "version",
+      "peerDependencies.aapaetsch-ui-kit"
+    ]
+  },
+  "authorization": {
+    "userRequest": "Can you publish these changes and then hand them off to the portfolio project to implement and verify the compact price and Open boxes?",
+    "scope": "Publish the reviewed compact price/Open badge density package with beta provenance; necessary isolated release version/compatible existing UI peer overlays, release-only remote commit/CI staging and GitHub release are included. After verified publication, send the implementation/verification handoff to Portfolio Update chart boards. Preserve original source/manifests/locks/HEAD/seals and unrelated work; no provider/DB/financial operations."
+  },
+  "pendingAcceptance": [
+    "Registry staging, owner physical npm approval and verified public publication",
+    "Portfolio dependency/lock/install/rebuild adoption and product verification",
+    "Physical mobile/touch/trackpad and screen-reader acceptance"
+  ],
+  "releasePolicy": "Stage exact independently reviewed archives, with provenance under beta. No CI rebuild/repack; latest/stable, source/main/local Git and consumer workspace remain unchanged."
+}
