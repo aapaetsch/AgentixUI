@@ -1,0 +1,24 @@
+{
+  "repository": "aapaetsch/AgentixUI",
+  "branch": "release/market-mycharts-drawings-20261210",
+  "workflow": ".github/workflows/stage-reviewed-market-mycharts-drawings.yml",
+  "releasePath": "releases/market-mycharts-drawings-20261210",
+  "parent": "b330e00aff8deb51eaf22b4226d1adcbaec801c7",
+  "parentTree": "07dd67b0dc4f44f4f5a7d9d8d61584152ae0d23b",
+  "reviewBase": "05ca74ddb69a7ed9a8b2c6332b5495dde4974314",
+  "packages": [
+    {
+      "name": "aapaetsch-charts-market",
+      "version": "0.1.0-beta.3-mycharts-drawings.1",
+      "filename": "aapaetsch-charts-market-0.1.0-beta.3-mycharts-drawings.1.tgz",
+      "size": 849561,
+      "sha256": "7dbc4b968c2489516d6f935c10c63b3c1a0800d7d5684e8e7c0c1cb7f0c33dee",
+      "integrity": "sha512-CuAJG1NSE8vtcRK2v7fbzE65hUk6bY43t8LwIElyJF+SG066jNOwPOXr0xFoYwXMlTXOzSUopTqamRoRurFUuA=="
+    }
+  ],
+  "sourceSha256": "8473bbadb9fa5fac2fdd75f895fd60ed3f6c84519ffc9e83ad10687bdab44e85",
+  "candidateReceiptSha256": "3caa6960aeacb4b2b922a6f011ee3f6f26d181207b25ac4c5030a687a5ded52f",
+  "candidateReviewSha256": "aa06def2aeb0daafcff5b4b78c90c659e00a7f2b0b13f39b809832158a4da4b2",
+  "tag": "beta",
+  "scope": "Exact owner-authorized reviewed npm beta via provenance-backed staging"
+}

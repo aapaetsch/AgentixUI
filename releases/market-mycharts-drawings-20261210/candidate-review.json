@@ -1,0 +1,844 @@
+{
+  "version": "0.1.0-beta.3-mycharts-drawings.1",
+  "filename": "aapaetsch-charts-market-0.1.0-beta.3-mycharts-drawings.1.tgz",
+  "size": 849561,
+  "sha256": "7dbc4b968c2489516d6f935c10c63b3c1a0800d7d5684e8e7c0c1cb7f0c33dee",
+  "integrity": "sha512-CuAJG1NSE8vtcRK2v7fbzE65hUk6bY43t8LwIElyJF+SG066jNOwPOXr0xFoYwXMlTXOzSUopTqamRoRurFUuA==",
+  "reproducible": true,
+  "packageHashes": {
+    "ADAPTIVE-WIDTHS.md": "6f64a7a40f4bcf2b96919e2cc9183aa1e63638d8b7f40fc35d6156ed421e0f8c",
+    "BOARD-INLINE-READOUT.md": "e27ee7d88e64cddfe5abb21724906ff22e4567c9af888bea9cc4bc6228029e65",
+    "CALENDAR-COORDINATES.md": "08b7425d366686b10a4f9b7d32bed6d2bca9e6e73d2b7b708a015269562da7b3",
+    "DRAWING-ALERT-ACTION.md": "b708463efb3f0348d7ed5c76c8e1fdcf6460bb3a0ef7b8cb9a0d65c4e02de1f9",
+    "DRAWING-EDITOR.md": "d8772ca8af259071b526f7387f08990a123d6e2d2d379cf48d510390fac1d7a9",
+    "DRAWING-TOOL-FAMILIES.md": "e77f4a8239b7b2c11d656dfe82ae83249c21c085cd4985a47ae7c5b4abcd8b29",
+    "ENDPOINT-LABELS.md": "cd013006af5027867277e1c5e384faccdb0e8de82f849d74344a6dc92e4c6ce8",
+    "INTERACTIONS.md": "8d389610b86ae672144f87b8f2224ad08309e621e8529c5f983028179c74ecd6",
+    "LICENSE": "e80e9406bfe34b32e65f41b41b494d6050138bf6b1968b33e5038a6bfd102bb3",
+    "MOVING-AVERAGE-LABELS.md": "a17072b60bef45c68a0d13d80ea81b042646659e3132f76bbb7970909b162f08",
+    "NOTICE": "2bcb86f62060897acecdc15780f7b02f6df98b0dfd8e44bd039f44f7f7638472",
+    "PRICE-REFERENCES.md": "2ba5800594b17f0154ce125854112985f4ed8f5958b30022fea9240fcc7be874",
+    "PRICE-SERIES-THICKNESS.md": "50f15c22d8f44147518ee872921bb31efa8ba35a9de4334a5d1bddd6db219a70",
+    "READABILITY.md": "df845c1a0173cdcfbb93b8be65c7f250583fd5817199726fb7c660d38a75cb2b",
+    "README.md": "8bdfc3f8ef8f8b6604232cc5ef79a51cdbc558a7ca24726743afd5ec9c896a66",
+    "REFINEMENT.md": "0ee6e827043cd6a5e7a93e99d8b89cbdbe3254ecac0fc05929b0919d0a324165",
+    "SUPPLIED-RESULTS.md": "5cbdc33282e556a8a94c950aeff9b77b99a2d5cdb0079a84d3bca2cbbf296c58",
+    "dist/chunk-42TMBWPM.js": "42d6d9faacbcbd46fac9ddfcb2d64b8d822a10ff0d7c6df82a8ab358b0cccf69",
+    "dist/chunk-42TMBWPM.js.map": "aff3d5f16bde7235c6bfde7691f328234d82f74fa3dc75fd5afa72d977dc472b",
+    "dist/chunk-C766O6NK.js": "4a6baa5e780fc9e17b4393233e0b5899e9ab92f1e8924dcbedebdbf6daced28d",
+    "dist/chunk-C766O6NK.js.map": "f82d2cd8ec07cf4e16cca04a5380ff610c605ded506caa81070ba678946eb7b1",
+    "dist/chunk-DJIOJOXE.js": "116b499a63172b4e38e7904240d8cbf43f8b54b873e6e264ba649bb28a3e8d96",
+    "dist/chunk-DJIOJOXE.js.map": "10888aed666c56fca0bb1589655e3e9ee70db138bcb1a3cb438c52a9e76fd8f8",
+    "dist/chunk-JRFCU6X2.cjs": "5ae08fd5374e75c5e61f518094e9c959c5b301f4a7214fbd547cc190aeaf5d02",
+    "dist/chunk-JRFCU6X2.cjs.map": "66fc7752696c09d60ec524dd99bc01d0a1459ab792989e98d286c0cad8ffab61",
+    "dist/chunk-M3ZDTEUU.cjs": "ce98fcc6d83658d7b9b33cb7855b58771b262dd1b58e441802c40640fa3ae7e4",
+    "dist/chunk-M3ZDTEUU.cjs.map": "455d7bc15850e69dcfd60b79e6258fd9dd10dd658f0cf8f4213acd9cb706184a",
+    "dist/chunk-PPPGGXEI.cjs": "0b98a5ce33434e336b9802ac223890734e6d825128019e2669063e37b1ce14c6",
+    "dist/chunk-PPPGGXEI.cjs.map": "523094dbc3890302ace651672b46c14d154df4f5e9de296d28121f5675457186",
+    "dist/controls.cjs": "06ae212887a1c500563c47b20ddf9d7b59e452c6af33b1187e766cce08653dfb",
+    "dist/controls.cjs.map": "4c1eca6d5b183ad31c7962790fc4439ec213b7bbe27acceb6ed0c3d9143b7778",
+    "dist/controls.d.cts": "968c6ace096f8aa061052a1141d3c5502e36cacb556a549c3c317c1132eb86f0",
+    "dist/controls.d.ts": "24212356ff6109d92c9daf4e4cb5798ac7ed1366af8263e176aa66af0fc39a8d",
+    "dist/controls.js": "513c68dbb1973e9fcb03f2ba3fa9443c3465d06a66cc51e765b969fbc6bb5afc",
+    "dist/controls.js.map": "cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3",
+    "dist/core.cjs": "e2863dec5557b3712e63cc51f255202795a1451295109a290bef581e56916a7f",
+    "dist/core.cjs.map": "752227d9716a15ae251e591628b6f8074743c3656813dd5ff36d430bb9ef9979",
+    "dist/core.d.cts": "df9c86063a56d7000d4cfcc032b3ae85a3fb6135a4f7f9e089252c92a38c4f82",
+    "dist/core.d.ts": "6f04a967a16e6f805809e9aeec0def1760e4a3e7ddaf10cd11f66b75f9d0d19d",
+    "dist/core.js": "af263162d4b217d29484eb3f8e647701220c2d7ae0c27059a568a7e566755654",
+    "dist/core.js.map": "9a6d96affe9fd9c18273c21c60543cdd670aa79586d10e3d43fea39a1ad19703",
+    "dist/drawings.cjs": "6908508b01c789e2e2aec1a73617d1edfafeff2cccf5282c9b0fa86926e43ff6",
+    "dist/drawings.cjs.map": "23da64a9ed6b62f5e77d508f2260abb113739d1f98b7e8ec75f0795a357dad6b",
+    "dist/drawings.d.cts": "71b6c7a59175d638c0b429399505a0a37eac4aebcf5e44948f76f00805cc6574",
+    "dist/drawings.d.ts": "d38787793a6c10369d07f17a9628b93b0f2aaa9481af51b52c09b6e5f25b4ded",
+    "dist/drawings.js": "ffd258890b582e2658053de9bf243986bd7a7d169707a4283a6627c1cb8cd587",
+    "dist/drawings.js.map": "cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3",
+    "dist/index-B3QDAyIk.d.ts": "6374cc7a46fca129e8d0be4449dfaa2e2cec13dffc2a1f0b32789ab3b5b7808f",
+    "dist/index-QJex1mNW.d.cts": "2c1abb7b19c90c6482485565c425b7385d54035763cb9104377d1a80aab37fb3",
+    "dist/index.cjs": "b1687df61ca3b2fe90dbd6fa94c7c36d63db855efea1d3c59b8aacf05e41c230",
+    "dist/index.cjs.map": "9e7cf76b8b366c3418c0fee8d5fedb27a529ff656a32b9744eafe183d574718d",
+    "dist/index.d.cts": "848315db74f80379eb7006d3c6a0660c99f295bf2c5b92b53458372e5ae4f0dd",
+    "dist/index.d.ts": "8493b40641a9a1af4cde95cddf8aca93fbc4647cb4b48ac3f299abcf4656f176",
+    "dist/index.js": "bff9f8d4ddeb9a21ff8f7604049b230440bb7c11da88cc6df196229d2e75ee03",
+    "dist/index.js.map": "74cc038799bf50395d86c5bad4f4151e33219744f6e244e7bc79001ed4b48f1d",
+    "dist/indicators.cjs": "09a911f86f26124f40f18973a2a818e2e3b63484fbae00a7703518b8514204ff",
+    "dist/indicators.cjs.map": "f9a938427c3964e3c4848ce7c78675cc3580c4bfb28a0626ce705a09c7cda23b",
+    "dist/indicators.d.cts": "516a5c0523bee48e2845ae0b51493df5d742055195451f02c9be3939b2ad25df",
+    "dist/indicators.d.ts": "b5953ab69f642449b78ae618af2ce9669e15e49fafb05154ab45da5ae2cfcde1",
+    "dist/indicators.js": "5b3f32c0735b2320ae4e0e7cbd236d8f5db5bcd5812bb61a20bb8e1cc28443cc",
+    "dist/indicators.js.map": "aabec4dbec139103404a562dfc00d79a3a83ed19f8c05ed7bff3382391aa0597",
+    "dist/overlays.cjs": "017effb1387d3e4f57914b468766d50d52ce099f8a17108099f0eddacae39e84",
+    "dist/overlays.cjs.map": "91fb0f920867c752e4b4004168431210ff556ab2e97d29315441d671fc1afc62",
+    "dist/overlays.d.cts": "d022aa21f31bc0b137c76bceac0be5733501da1abfd29ab856d457a7e54c0d92",
+    "dist/overlays.d.ts": "c92e74791cc270d18796734ed24e3cd0b78f75da1e060f13ec85f13a5d5d16f3",
+    "dist/overlays.js": "4280bcf8ba913e2293121c13fc9da41f736b022054770d674431857435f7923f",
+    "dist/overlays.js.map": "5bbd32d8a92f7ef4b6e7eeb7eaf8a0297765aa1b4bf2ae3b610abdc8e308d080",
+    "dist/styles.css": "831cec878e61b8ffdca175ea5fbcfbe604682f4666046aa31f5e3effc613a5e5",
+    "dist/supplied-results-BglMWDYT.d.cts": "89bcd102459cd6d28e3057d58cb641938b310a7a3fbc7b4a9f7111c0d7466bac",
+    "dist/supplied-results-BglMWDYT.d.ts": "89bcd102459cd6d28e3057d58cb641938b310a7a3fbc7b4a9f7111c0d7466bac",
+    "dist/types-BWNv9X7P.d.cts": "d2929a82bd7e9ba254f7752ded794840b4aea94c13c0bd9a1f31c74adc7647c8",
+    "dist/types-BWNv9X7P.d.ts": "d2929a82bd7e9ba254f7752ded794840b4aea94c13c0bd9a1f31c74adc7647c8",
+    "dist/workspace.cjs": "a80905ec1e5eb7928daf4b5cb8c750bd586fbe28d5fa71439b9357733a7506d9",
+    "dist/workspace.cjs.map": "400807f16af5c554281c9f6a8edd19a6dcf905b93b9f646b353cdc3ba8c3129a",
+    "dist/workspace.d.cts": "24c932e447da8e9142399f8728969069597215f6f4fcae999b138e80486b1a22",
+    "dist/workspace.d.ts": "d2b73ed48cbd8711507f5c5d2c92c3aec9ccfdb3bab990c841790959f6f14d12",
+    "dist/workspace.js": "49fb90e66f5dc53b5a46dbb9c657c5e98652ac26c13f5b6c1ede018ea9a9067e",
+    "dist/workspace.js.map": "cba81f7ad4d5b1b629bf43823f1082e73a10d0c3114c937515e7f8c1047629b3",
+    "package.json": "df24bad41cfed94a532719f7e192d1a24fdd4e97c91399da3fef6db3efb3d308"
+  },
+  "baselineFiles": 76,
+  "candidateFiles": 79,
+  "changes": {
+    "added": [
+      "DRAWING-ALERT-ACTION.md",
+      "DRAWING-EDITOR.md",
+      "DRAWING-TOOL-FAMILIES.md",
+      "dist/chunk-42TMBWPM.js",
+      "dist/chunk-42TMBWPM.js.map",
+      "dist/chunk-C766O6NK.js",
+      "dist/chunk-C766O6NK.js.map",
+      "dist/chunk-DJIOJOXE.js",
+      "dist/chunk-DJIOJOXE.js.map",
+      "dist/chunk-JRFCU6X2.cjs",
+      "dist/chunk-JRFCU6X2.cjs.map",
+      "dist/chunk-M3ZDTEUU.cjs",
+      "dist/chunk-M3ZDTEUU.cjs.map",
+      "dist/chunk-PPPGGXEI.cjs",
+      "dist/chunk-PPPGGXEI.cjs.map",
+      "dist/index-B3QDAyIk.d.ts",
+      "dist/index-QJex1mNW.d.cts",
+      "dist/supplied-results-BglMWDYT.d.cts",
+      "dist/supplied-results-BglMWDYT.d.ts",
+      "dist/types-BWNv9X7P.d.cts",
+      "dist/types-BWNv9X7P.d.ts"
+    ],
+    "changed": [
+      "dist/controls.cjs",
+      "dist/controls.cjs.map",
+      "dist/controls.d.cts",
+      "dist/controls.d.ts",
+      "dist/controls.js",
+      "dist/core.cjs.map",
+      "dist/core.d.cts",
+      "dist/core.d.ts",
+      "dist/core.js.map",
+      "dist/drawings.cjs",
+      "dist/drawings.cjs.map",
+      "dist/drawings.d.cts",
+      "dist/drawings.d.ts",
+      "dist/drawings.js",
+      "dist/index.cjs",
+      "dist/index.cjs.map",
+      "dist/index.d.cts",
+      "dist/index.d.ts",
+      "dist/index.js",
+      "dist/index.js.map",
+      "dist/indicators.cjs.map",
+      "dist/indicators.d.cts",
+      "dist/indicators.d.ts",
+      "dist/indicators.js.map",
+      "dist/overlays.cjs.map",
+      "dist/overlays.d.cts",
+      "dist/overlays.d.ts",
+      "dist/overlays.js.map",
+      "dist/styles.css",
+      "dist/workspace.cjs",
+      "dist/workspace.cjs.map",
+      "dist/workspace.d.cts",
+      "dist/workspace.d.ts",
+      "dist/workspace.js",
+      "package.json"
+    ],
+    "removed": [
+      "dist/chunk-AHEGFOLG.cjs",
+      "dist/chunk-AHEGFOLG.cjs.map",
+      "dist/chunk-EHZLY4BW.js",
+      "dist/chunk-EHZLY4BW.js.map",
+      "dist/chunk-F2UEUS4B.cjs",
+      "dist/chunk-F2UEUS4B.cjs.map",
+      "dist/chunk-I7W7KM4O.cjs",
+      "dist/chunk-I7W7KM4O.cjs.map",
+      "dist/chunk-IFQ2BLD5.js",
+      "dist/chunk-IFQ2BLD5.js.map",
+      "dist/chunk-UNUKB2CC.js",
+      "dist/chunk-UNUKB2CC.js.map",
+      "dist/index-DwOqKji-.d.cts",
+      "dist/index-b1PmapUU.d.ts",
+      "dist/supplied-results-CswW-or0.d.cts",
+      "dist/supplied-results-CswW-or0.d.ts",
+      "dist/types-DAyZERTK.d.cts",
+      "dist/types-DAyZERTK.d.ts"
+    ]
+  },
+  "sourceBindings": [
+    {
+      "map": "dist/chunk-42TMBWPM.js.map",
+      "source": "src/controls/index.tsx",
+      "sha256": "6bca145eb411883d4305d26859e26ea1b578630129916fa1bdbf1117f2d05af7"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/validation.ts",
+      "sha256": "4c1de961ef3b1eaa760f4a3c7d3acf1e7147572472b33c72ce3b1bd502510089"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/data-buffer.ts",
+      "sha256": "37d915c633c9809a24514d23570c4e0873e48fad77b39c18aedcc291e86b56e2"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/technical-chart-state.ts",
+      "sha256": "52cb79b894ef4c19ddd34e0c35b43f9e857d81736bb81a7459e55e0369d649b0"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/supplied-results.ts",
+      "sha256": "615988b5afba154bd6fd6d197fa088b5b90035f1fda4979b91642d535f6c5c81"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/time-axis.ts",
+      "sha256": "4b9e5ddf5acfd68b8e9271f584e6fa7f3a57bafa700898eb6e304d0640fe8935"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/presentation.ts",
+      "sha256": "595d2e070589004e05bd6041602df87ea22462e5ac4357f5ba0ade8256694fc1"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/data-revision.ts",
+      "sha256": "f4b6664266a8ff3a1b5c5329ff92f9f9288e8a5a62c6f588837ddd707e6a9e1c"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/core/interactions.ts",
+      "sha256": "7e4db49a1419d4f3ea78eb1aac445bc35b32cd7ea1ca428c36aa0551c5fc21e9"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/editor-state.ts",
+      "sha256": "2a39320667a61b666ef041b6b6884309e6387dc2b19b93d639621ceda14ee3b6"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/document-key.ts",
+      "sha256": "57a7a671e93257b8aba10a896c4dd3376a3dc4eadc0b1fbd5fa05c6bf4f43891"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/my-charts-catalog.ts",
+      "sha256": "ca4a2e2165dffcfb84b9f4c86d96b90de931ac484648d69674e049a6857b3208"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/my-charts-runtime.ts",
+      "sha256": "8e6f1a2c1350d326c1dd0dfcfc32817b03829a5ec308efc323839f27dd0d7025"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/calculations.ts",
+      "sha256": "0b1f03ab8d611820e12c39d69e5d9e8939d487bef1a12ef1a59c21ea311701cd"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/geometry.ts",
+      "sha256": "6caf669f2aeab44627cf714a3397b60cb351dd864a7888da21d8871a208668a2"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/renderers.ts",
+      "sha256": "18956db07d000fd9bd25e12c5317f4e581fb3353ce64ae473f0a9f684bead89e"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/tool-definition.ts",
+      "sha256": "327da217011073cdb264569a6c0daa39e17c30ca362a9faa2693278263ff8fbd"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/components/technical-chart-view/scoped-theme.tsx",
+      "sha256": "bd0f60a4cd213acba351f7de71245cda5ba5756668ff22ab26c104f5a9291e9f"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/drawing-layer.tsx",
+      "sha256": "7d37f76ffd420c51a7c751fc73a5846344dc1939fb2303dfd1ad320f7aa725c5"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/supplied-renderers.ts",
+      "sha256": "c77d057e32d55f97294c6f290d41c6d0c08c6a84edf4ff8d70d9734193e004c1"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/drawing-editor.tsx",
+      "sha256": "2e68b45723e86c5ede7a0e0f66ba7351201afb4535be2becb47af149bfbd4a41"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/use-editor-position.ts",
+      "sha256": "6706889f099cf1e550159112e64f3f8a447e2abb8fdd1c9f1dcf4389be0edff3"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/editor-overlays.tsx",
+      "sha256": "71fdc86ff5273f3d99a473b1af93434534b9e98e68877c91b0df5adda6a97a05"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/completed-coordinates.ts",
+      "sha256": "fe7d046e6c33d312577b2ae5a0a7f40fd133fb4c9ec1317780b38c3ad2b1b289"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/my-charts-content.tsx",
+      "sha256": "9e22fb6a06f6f30a7eeacf118a28a755a3a226d372aa720fb955c7b49201a529"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/my-charts-renderers.ts",
+      "sha256": "75090935027d5fe6643b1801b2bf2bc34bed910de2e22281a5762721ca7de903"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/object-tree.tsx",
+      "sha256": "08285153e3669ba8fde4ac96a5b11874beb4c84937fc56c3b1939964b68cce3e"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/inline-text-editor.tsx",
+      "sha256": "c958af3a33d2208c4da4448d74d8f2dc18015b67e9fe7f6db8a44748f1713b1d"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/management.ts",
+      "sha256": "75d26ae561de46f8aa1835116d68d52b54b73568e922e28cf60924df8a303a42"
+    },
+    {
+      "map": "dist/chunk-C766O6NK.js.map",
+      "source": "src/drawings/index.ts",
+      "sha256": "626866d78fd8119f6b82f8c43a7f48062fc70cb9e97f7a71cca9652c15a3a50a"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/workspace/index.tsx",
+      "sha256": "d9e833c6ae8048c434e323873ad48dbce1ea71e67d6de7a45b6d17b228c5077b"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/components/market-chart/use-drawing-document.ts",
+      "sha256": "54a683a8fe508f5669e526a36ac15dc5f679871a4e7a158f4d481c0672357164"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/components/market-chart/index.tsx",
+      "sha256": "b0a72d41c9711152f37bf1ac3e639eb55919aa82bbd01d5e7e7ec537500ca64b"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/components/market-chart/use-data-revision.ts",
+      "sha256": "9ac158730fc5d7d8b4f1727749c05b5e436c4d892a3f4a8a589e75e2511ab84c"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/core/indicator-labels.ts",
+      "sha256": "fc4fd98d4d2681aacccd9cb62519cd2e7a2ad820d1617f55e5fa25b62489d976"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/indicators/calculations.ts",
+      "sha256": "a10fd22ad4beba7b830d5ac6ea36e506b9c76a5d49b6956d3fd63b2e1aa9c14d"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/indicators/incremental.ts",
+      "sha256": "5e2a161d91e67f07abdfa84bce4f89ce8477b865541153210257d2c9b82348d8"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/indicators/definitions.ts",
+      "sha256": "53113613ae1df1047c6f7613380a888521fe7149f0260bf94bec5d2b7fe4980c"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/indicators/supplied.ts",
+      "sha256": "dab9b683dbebc10899e8bffcd986224bd0addb9d64445a5dcf897a0e478c927c"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/interactions.ts",
+      "sha256": "191da0b3837593dd812647885ab08496493161090058cacde11a0766ea73f647"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/bar-geometry.ts",
+      "sha256": "62a41801d8ec9a966506c897929115b38773ea7e6357c4daf137794e644113c9"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/series-renderers.ts",
+      "sha256": "87d3d09a37e3dddadb6a52b9846a70183b74e3bda06234e21898c47face099fc"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/axis-badges.ts",
+      "sha256": "0905310e20b82ca3efba0f46e75059101494bc9218fba1157bd43a01158a28e9"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/badge-metrics.ts",
+      "sha256": "1333c703749f6ba0a0fbcc749b8fa01aaf5b1a583f8a4b30cc4c30a04b45f16d"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/study-scale.ts",
+      "sha256": "4aedc5ff3b3421ffb3cc04250cabf91894937c522dbf360cd155642b7ab9bd53"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/moving-average-labels.ts",
+      "sha256": "7805475e18fb75d4b9fc1193255065e34d42b119c64144eb75ed65a3c7f5d5b5"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/data-store.ts",
+      "sha256": "d0437328f5d1e900c2222db13a9e08b99cbcb9511b88061369c9c71693b26275"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/time-scale.ts",
+      "sha256": "8fd1e084b56290f8c334bdee74d0e13d57b2153d1f6fc0716d2c3c29cd3c41ab"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/time-ticks.ts",
+      "sha256": "85e75d8db908db233ae0c2ab4872c28659c2d8abd501db84bd4575f168430d33"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/pane-layout.ts",
+      "sha256": "42ea33f004c53e7adb3cab4e0ae08ba51141b08b228a49f24a4e614da206496d"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/price-scale.ts",
+      "sha256": "67289d307b8fceec0d014c34425a4fe308ceb64703c8c5afb5efa44cecbf38c8"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/render-scheduler.ts",
+      "sha256": "0746ce54d8233c2cdf66f4b22c238d3c1c766fbd5cc0a0033e9deaf6525af6e7"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/line-inspection.ts",
+      "sha256": "9b5df76ab42b7b72f622ce0f552b48d4fee3e133d535d8abc615569e06effa33"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/price-references.ts",
+      "sha256": "b092c9cbdcd4aee3ce3a4ffaa61ae2c6b699bb8439ffb88b074f9b00ff304dfe"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/engine/canvas-engine.ts",
+      "sha256": "4346fc537841ed23d960d3a6d162408f8b829d358e15aa2530857129a83f2cc9"
+    },
+    {
+      "map": "dist/chunk-DJIOJOXE.js.map",
+      "source": "src/workspace/state.ts",
+      "sha256": "ced84b935c41c5ae59675944544b60012fffe625016abd0c75e6ccae1850dbfa"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/validation.ts",
+      "sha256": "4c1de961ef3b1eaa760f4a3c7d3acf1e7147572472b33c72ce3b1bd502510089"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/data-buffer.ts",
+      "sha256": "37d915c633c9809a24514d23570c4e0873e48fad77b39c18aedcc291e86b56e2"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/technical-chart-state.ts",
+      "sha256": "52cb79b894ef4c19ddd34e0c35b43f9e857d81736bb81a7459e55e0369d649b0"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/supplied-results.ts",
+      "sha256": "615988b5afba154bd6fd6d197fa088b5b90035f1fda4979b91642d535f6c5c81"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/time-axis.ts",
+      "sha256": "4b9e5ddf5acfd68b8e9271f584e6fa7f3a57bafa700898eb6e304d0640fe8935"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/presentation.ts",
+      "sha256": "595d2e070589004e05bd6041602df87ea22462e5ac4357f5ba0ade8256694fc1"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/data-revision.ts",
+      "sha256": "f4b6664266a8ff3a1b5c5329ff92f9f9288e8a5a62c6f588837ddd707e6a9e1c"
+    },
+    {
+      "map": "dist/core.cjs.map",
+      "source": "src/core/interactions.ts",
+      "sha256": "7e4db49a1419d4f3ea78eb1aac445bc35b32cd7ea1ca428c36aa0551c5fc21e9"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/validation.ts",
+      "sha256": "4c1de961ef3b1eaa760f4a3c7d3acf1e7147572472b33c72ce3b1bd502510089"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/data-buffer.ts",
+      "sha256": "37d915c633c9809a24514d23570c4e0873e48fad77b39c18aedcc291e86b56e2"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/technical-chart-state.ts",
+      "sha256": "52cb79b894ef4c19ddd34e0c35b43f9e857d81736bb81a7459e55e0369d649b0"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/supplied-results.ts",
+      "sha256": "615988b5afba154bd6fd6d197fa088b5b90035f1fda4979b91642d535f6c5c81"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/time-axis.ts",
+      "sha256": "4b9e5ddf5acfd68b8e9271f584e6fa7f3a57bafa700898eb6e304d0640fe8935"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/presentation.ts",
+      "sha256": "595d2e070589004e05bd6041602df87ea22462e5ac4357f5ba0ade8256694fc1"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/data-revision.ts",
+      "sha256": "f4b6664266a8ff3a1b5c5329ff92f9f9288e8a5a62c6f588837ddd707e6a9e1c"
+    },
+    {
+      "map": "dist/core.js.map",
+      "source": "src/core/interactions.ts",
+      "sha256": "7e4db49a1419d4f3ea78eb1aac445bc35b32cd7ea1ca428c36aa0551c5fc21e9"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/overlays/index.ts",
+      "sha256": "ce646b7753c9dcf61c00f5c5a8a390ba1a2ceeb93510b8d50881f64cb3db2407"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/index.tsx",
+      "sha256": "fbf0fd1e2d88ac06a3a60823c7bd256a6360c67bd79d3ddd8234d1741cb52813"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/pane-workflow.ts",
+      "sha256": "64dcedcb9eeb5819d46ebc3584c4303f79a077032748a8ec9f2aafcbd2a5db15"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/indicators/supplied-points.ts",
+      "sha256": "0d2d9b4824498d1f9ef5fe5aa0eb0cea5b37d671098cbb6e1899fdf0a3360f6a"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/supplied-status.tsx",
+      "sha256": "3fd8cb7bd0e3f8da5843b360b466fee2b5d582404eb94b1e5af49636ac25d168"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/use-chart-geometry.ts",
+      "sha256": "a6eeb492f6e20d0f7910c6d3e06e41edc89189a68e910324504d015bf0980271"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/scale-controls.tsx",
+      "sha256": "ec407213007e16ac83342c5eaf030a81b20628d1cad2d368b4d867b467896b76"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/pane-menu.ts",
+      "sha256": "9bd8bf032b1308f69de43868cf4658d54d5040b9e5f6b25be73589165a11d260"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/study-presentation.ts",
+      "sha256": "b1e1354e496707c1dd64b60fb3cb682d9a66482a7e3c0cb6970d1026d197e081"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/study-legend.tsx",
+      "sha256": "f5c83798c2babb7d4c2bbc7b66ec182fabc758d48f24ff7d0c7527f38914a05d"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/pane-header.tsx",
+      "sha256": "cf33d4985afd8c41ab74c19b65273902aa34804017eccfa4d2760eac5de83f7a"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/instrument-readout.tsx",
+      "sha256": "49189d49d98a843451a75d2c8c80e7e3f7f55bcde02242eff8e743a07e816a8b"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/engine/volume-profile-layer.ts",
+      "sha256": "21cb647077e7c775c0ea6e70d381fc0ff4189b0d3ea8afd30de136bb15157b82"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/legend-groups.ts",
+      "sha256": "6c33543e8a3864ca1b9ab86168ca2606512545a8f05fcd938c6322ae89924f60"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/navigation.ts",
+      "sha256": "bd20bc3fea29aaa248a0dd14c0bc70a3bcf60380116fffff248dcb5bd5b2f11c"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/components/technical-chart-view/earnings.ts",
+      "sha256": "c465f32048bd2aa09f6fe1f08e5984dd91e3c6d0435b108bfe52e8486bc62c4b"
+    },
+    {
+      "map": "dist/index.js.map",
+      "source": "src/engine/volume-profile.ts",
+      "sha256": "4ea696c0e0f8d8c587793b1672a2b294043c04ba47cd03dd4e834dc878040bd0"
+    },
+    {
+      "map": "dist/indicators.cjs.map",
+      "source": "src/indicators/calculations.ts",
+      "sha256": "a10fd22ad4beba7b830d5ac6ea36e506b9c76a5d49b6956d3fd63b2e1aa9c14d"
+    },
+    {
+      "map": "dist/indicators.cjs.map",
+      "source": "src/core/validation.ts",
+      "sha256": "4c1de961ef3b1eaa760f4a3c7d3acf1e7147572472b33c72ce3b1bd502510089"
+    },
+    {
+      "map": "dist/indicators.cjs.map",
+      "source": "src/indicators/incremental.ts",
+      "sha256": "5e2a161d91e67f07abdfa84bce4f89ce8477b865541153210257d2c9b82348d8"
+    },
+    {
+      "map": "dist/indicators.cjs.map",
+      "source": "src/indicators/definitions.ts",
+      "sha256": "53113613ae1df1047c6f7613380a888521fe7149f0260bf94bec5d2b7fe4980c"
+    },
+    {
+      "map": "dist/indicators.cjs.map",
+      "source": "src/indicators/supplied.ts",
+      "sha256": "dab9b683dbebc10899e8bffcd986224bd0addb9d64445a5dcf897a0e478c927c"
+    },
+    {
+      "map": "dist/indicators.js.map",
+      "source": "src/indicators/calculations.ts",
+      "sha256": "a10fd22ad4beba7b830d5ac6ea36e506b9c76a5d49b6956d3fd63b2e1aa9c14d"
+    },
+    {
+      "map": "dist/indicators.js.map",
+      "source": "src/core/validation.ts",
+      "sha256": "4c1de961ef3b1eaa760f4a3c7d3acf1e7147572472b33c72ce3b1bd502510089"
+    },
+    {
+      "map": "dist/indicators.js.map",
+      "source": "src/indicators/incremental.ts",
+      "sha256": "5e2a161d91e67f07abdfa84bce4f89ce8477b865541153210257d2c9b82348d8"
+    },
+    {
+      "map": "dist/indicators.js.map",
+      "source": "src/indicators/definitions.ts",
+      "sha256": "53113613ae1df1047c6f7613380a888521fe7149f0260bf94bec5d2b7fe4980c"
+    },
+    {
+      "map": "dist/indicators.js.map",
+      "source": "src/indicators/supplied.ts",
+      "sha256": "dab9b683dbebc10899e8bffcd986224bd0addb9d64445a5dcf897a0e478c927c"
+    },
+    {
+      "map": "dist/overlays.cjs.map",
+      "source": "src/overlays/index.ts",
+      "sha256": "ce646b7753c9dcf61c00f5c5a8a390ba1a2ceeb93510b8d50881f64cb3db2407"
+    },
+    {
+      "map": "dist/overlays.js.map",
+      "source": "src/overlays/index.ts",
+      "sha256": "ce646b7753c9dcf61c00f5c5a8a390ba1a2ceeb93510b8d50881f64cb3db2407"
+    }
+  ],
+  "generatedMapBindings": [
+    {
+      "map": "dist/chunk-JRFCU6X2.cjs.map",
+      "generatedFile": "dist/chunk-JRFCU6X2.cjs",
+      "sha256": "5ae08fd5374e75c5e61f518094e9c959c5b301f4a7214fbd547cc190aeaf5d02"
+    },
+    {
+      "map": "dist/chunk-M3ZDTEUU.cjs.map",
+      "generatedFile": "dist/chunk-M3ZDTEUU.cjs",
+      "sha256": "ce98fcc6d83658d7b9b33cb7855b58771b262dd1b58e441802c40640fa3ae7e4"
+    },
+    {
+      "map": "dist/chunk-PPPGGXEI.cjs.map",
+      "generatedFile": "dist/chunk-PPPGGXEI.cjs",
+      "sha256": "0b98a5ce33434e336b9802ac223890734e6d825128019e2669063e37b1ce14c6"
+    },
+    {
+      "map": "dist/controls.cjs.map",
+      "generatedFile": "dist/controls.cjs",
+      "sha256": "06ae212887a1c500563c47b20ddf9d7b59e452c6af33b1187e766cce08653dfb"
+    },
+    {
+      "map": "dist/drawings.cjs.map",
+      "generatedFile": "dist/drawings.cjs",
+      "sha256": "6908508b01c789e2e2aec1a73617d1edfafeff2cccf5282c9b0fa86926e43ff6"
+    },
+    {
+      "map": "dist/index.cjs.map",
+      "generatedFile": "dist/index.cjs",
+      "sha256": "b1687df61ca3b2fe90dbd6fa94c7c36d63db855efea1d3c59b8aacf05e41c230"
+    },
+    {
+      "map": "dist/workspace.cjs.map",
+      "generatedFile": "dist/workspace.cjs",
+      "sha256": "a80905ec1e5eb7928daf4b5cb8c750bd586fbe28d5fa71439b9357733a7506d9"
+    }
+  ],
+  "css": {
+    "baselineSha256": "663afdb713fe869895739d62da2525e7675e48c847030f09c792c0c02cf0732c",
+    "candidateSha256": "831cec878e61b8ffdca175ea5fbcfbe604682f4666046aa31f5e3effc613a5e5",
+    "baselineSelectors": 375,
+    "candidateSelectors": 385,
+    "added": [
+      ".bottom-2",
+      ".right-2",
+      ".line-clamp-2",
+      ".h-full",
+      ".w-fit",
+      ".table-fixed",
+      ".border-collapse",
+      ".space-y-0\\.5>:not([hidden])~:not([hidden])",
+      ".object-fill",
+      ".p-1\\.5"
+    ],
+    "removed": [],
+    "ruleDifferences": []
+  },
+  "declarations": [
+    {
+      "subpath": ".",
+      "types": 352,
+      "added": [
+        "MY_CHARTS_DRAWING_LIMITS",
+        "MY_CHARTS_DRAWING_PROFILE",
+        "MY_CHARTS_REGRESSION_METHOD",
+        "MarketDrawingBoundContentView",
+        "MarketDrawingContentAction",
+        "MarketDrawingContentView",
+        "MarketDrawingCreationContent",
+        "MarketDrawingRegressionResult",
+        "MarketDrawingRegressionSample",
+        "MarketDrawingRetainedResultKey",
+        "MarketDrawingRuntimeInputs",
+        "MarketDrawingToolProfile",
+        "MyChartsDrawingContent",
+        "MyChartsDrawingId",
+        "MyChartsDrawingIdByKind",
+        "MyChartsDrawingKind",
+        "MyChartsDrawingKindById",
+        "MyChartsDrawingParameters",
+        "MyChartsDrawingTool",
+        "marketDrawingContentKey",
+        "myChartsContentView",
+        "myChartsDrawingCatalog",
+        "myChartsDrawingIdByKind",
+        "myChartsDrawingKindById",
+        "myChartsDrawingTool",
+        "myChartsHandleRole",
+        "myChartsMaximumAnchors",
+        "validMyChartsDrawingContent",
+        "validateMyChartsDrawing"
+      ]
+    },
+    {
+      "subpath": "./core",
+      "types": 109,
+      "added": []
+    },
+    {
+      "subpath": "./indicators",
+      "types": 27,
+      "added": []
+    },
+    {
+      "subpath": "./drawings",
+      "types": 161,
+      "added": [
+        "MY_CHARTS_DRAWING_LIMITS",
+        "MY_CHARTS_DRAWING_PROFILE",
+        "MY_CHARTS_REGRESSION_METHOD",
+        "MarketDrawingBoundContentView",
+        "MarketDrawingContentAction",
+        "MarketDrawingContentView",
+        "MarketDrawingCreationContent",
+        "MarketDrawingRegressionResult",
+        "MarketDrawingRegressionSample",
+        "MarketDrawingRetainedResultKey",
+        "MarketDrawingRuntimeInputs",
+        "MarketDrawingToolProfile",
+        "MyChartsDrawingContent",
+        "MyChartsDrawingId",
+        "MyChartsDrawingIdByKind",
+        "MyChartsDrawingKind",
+        "MyChartsDrawingKindById",
+        "MyChartsDrawingParameters",
+        "MyChartsDrawingTool",
+        "marketDrawingContentKey",
+        "myChartsContentView",
+        "myChartsDrawingCatalog",
+        "myChartsDrawingIdByKind",
+        "myChartsDrawingKindById",
+        "myChartsDrawingTool",
+        "myChartsHandleRole",
+        "myChartsMaximumAnchors",
+        "validMyChartsDrawingContent",
+        "validateMyChartsDrawing"
+      ]
+    },
+    {
+      "subpath": "./overlays",
+      "types": 15,
+      "added": []
+    },
+    {
+      "subpath": "./controls",
+      "types": 4,
+      "added": []
+    },
+    {
+      "subpath": "./workspace",
+      "types": 20,
+      "added": []
+    }
+  ],
+  "dependencyChanges": {
+    "dependencies": {},
+    "peerDependencies": {}
+  },
+  "runtimeNetworkCalls": [],
+  "license": "MIT",
+  "lifecycleHooks": [],
+  "bins": [],
+  "nativeOrWasm": [],
+  "advisoryCoverage": "No registry audit was performed in this offline review."
+}

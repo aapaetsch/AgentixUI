@@ -1,0 +1,288 @@
+{
+  "status": "local review candidate sealed",
+  "name": "aapaetsch-charts-market",
+  "version": "0.1.0-beta.3-mycharts-drawings.1",
+  "candidate": {
+    "filename": "aapaetsch-charts-market-0.1.0-beta.3-mycharts-drawings.1.tgz",
+    "size": 849561,
+    "sha256": "7dbc4b968c2489516d6f935c10c63b3c1a0800d7d5684e8e7c0c1cb7f0c33dee",
+    "integrity": "sha512-CuAJG1NSE8vtcRK2v7fbzE65hUk6bY43t8LwIElyJF+SG066jNOwPOXr0xFoYwXMlTXOzSUopTqamRoRurFUuA=="
+  },
+  "source": {
+    "archive": "review-source-inputs.tar.gz",
+    "sha256": "8473bbadb9fa5fac2fdd75f895fd60ed3f6c84519ffc9e83ad10687bdab44e85",
+    "localHead": "05ca74ddb69a7ed9a8b2c6332b5495dde4974314",
+    "files": 243,
+    "patchFiles": 21,
+    "baselinePublicationCommit": "e98ec31dc63e72f72e4320e407132f190a101027"
+  },
+  "baseline": {
+    "version": "0.1.0-beta.3-axis-badge-density.1",
+    "sha256": "20289b0b0285e95885143610ffd2d8b688e798f4ed4f8cabdf0a0d32a3c68b0c",
+    "integrity": "sha512-JEINk5CkKjW7UYujHx7piAHGCKR4H/6ADVmO1H+fzup+ILvLirsiSgIHhkLznz1iEew+B5NrtnxBVdqFm1Ni3Q==",
+    "sourceArchiveSha256": "f5e0b1bbcfea38b00ac52ed8af366f696056cf2c29e6899d91f7dedd4e8fa05f",
+    "sourceBindingSha256": "19def3bcbbc9951e56389c110539c4ee17371d072a76e942c25d6f8adcfeb9b9"
+  },
+  "uiPeer": {
+    "version": "0.2.0-beta.3-drawing-portals.1",
+    "sha256": "d1eaa4c0c37cc229c3dd81a4e20ace2bac7a6672ca34c5fbe2cd5e0e105ef811",
+    "integrity": "sha512-kqKICF1oKg5h/Pv2P65ltMTMvIXb2B856nVES+GV2YjtcV5FbPBBPKPC3PRSlDq2XYp6fIuSYkPhcxYuv7Gcig=="
+  },
+  "dependencyChanges": {
+    "dependencies": {},
+    "peerDependencies": {}
+  },
+  "reproducible": {
+    "archiveByteIdentical": true,
+    "workspacePathsNormalizedInGeneratedCommonJsMaps": 7
+  },
+  "pathInventory": {
+    "packageFiles": 79,
+    "originalSourceMapBindings": 101,
+    "generatedMapBindings": 7
+  },
+  "tests": {
+    "staged": 731,
+    "testFiles": 75,
+    "focused": 104,
+    "types": "TypeScript 5.9.3 with strict NodeNext consumer resolution and React 19.2.8",
+    "browser": {
+      "browser": "Chrome/158.0.8127.108",
+      "widths": [
+        320,
+        390,
+        820
+      ],
+      "result": "pass",
+      "checks": [
+        "provided and stale regression",
+        "exact alert type",
+        "search and keyboard cubic placement",
+        "staged Table creation",
+        "authorized image",
+        "explicit post preview",
+        "read-only Board",
+        "no page errors or horizontal scroll"
+      ]
+    }
+  },
+  "baselineCompatibility": {
+    "legacyCatalog": 37,
+    "identicalDefaultSsrFixtures": 6,
+    "runtimeExports": [
+      {
+        "subpath": ".",
+        "baseline": 164,
+        "candidate": 177,
+        "additions": [
+          "MY_CHARTS_DRAWING_LIMITS",
+          "MY_CHARTS_DRAWING_PROFILE",
+          "MY_CHARTS_REGRESSION_METHOD",
+          "marketDrawingContentKey",
+          "myChartsContentView",
+          "myChartsDrawingCatalog",
+          "myChartsDrawingIdByKind",
+          "myChartsDrawingKindById",
+          "myChartsDrawingTool",
+          "myChartsHandleRole",
+          "myChartsMaximumAnchors",
+          "validMyChartsDrawingContent",
+          "validateMyChartsDrawing"
+        ]
+      },
+      {
+        "subpath": "./core",
+        "baseline": 24,
+        "candidate": 24,
+        "additions": []
+      },
+      {
+        "subpath": "./indicators",
+        "baseline": 24,
+        "candidate": 24,
+        "additions": []
+      },
+      {
+        "subpath": "./drawings",
+        "baseline": 82,
+        "candidate": 95,
+        "additions": [
+          "MY_CHARTS_DRAWING_LIMITS",
+          "MY_CHARTS_DRAWING_PROFILE",
+          "MY_CHARTS_REGRESSION_METHOD",
+          "marketDrawingContentKey",
+          "myChartsContentView",
+          "myChartsDrawingCatalog",
+          "myChartsDrawingIdByKind",
+          "myChartsDrawingKindById",
+          "myChartsDrawingTool",
+          "myChartsHandleRole",
+          "myChartsMaximumAnchors",
+          "validMyChartsDrawingContent",
+          "validateMyChartsDrawing"
+        ]
+      },
+      {
+        "subpath": "./overlays",
+        "baseline": 9,
+        "candidate": 9,
+        "additions": []
+      },
+      {
+        "subpath": "./controls",
+        "baseline": 1,
+        "candidate": 1,
+        "additions": []
+      },
+      {
+        "subpath": "./workspace",
+        "baseline": 7,
+        "candidate": 7,
+        "additions": []
+      }
+    ],
+    "css": {
+      "baselineSha256": "663afdb713fe869895739d62da2525e7675e48c847030f09c792c0c02cf0732c",
+      "candidateSha256": "831cec878e61b8ffdca175ea5fbcfbe604682f4666046aa31f5e3effc613a5e5",
+      "baselineSelectors": 375,
+      "candidateSelectors": 385,
+      "added": [
+        ".bottom-2",
+        ".right-2",
+        ".line-clamp-2",
+        ".h-full",
+        ".w-fit",
+        ".table-fixed",
+        ".border-collapse",
+        ".space-y-0\\.5>:not([hidden])~:not([hidden])",
+        ".object-fill",
+        ".p-1\\.5"
+      ],
+      "removed": [],
+      "ruleDifferences": []
+    },
+    "declarations": [
+      {
+        "subpath": ".",
+        "types": 352,
+        "added": [
+          "MY_CHARTS_DRAWING_LIMITS",
+          "MY_CHARTS_DRAWING_PROFILE",
+          "MY_CHARTS_REGRESSION_METHOD",
+          "MarketDrawingBoundContentView",
+          "MarketDrawingContentAction",
+          "MarketDrawingContentView",
+          "MarketDrawingCreationContent",
+          "MarketDrawingRegressionResult",
+          "MarketDrawingRegressionSample",
+          "MarketDrawingRetainedResultKey",
+          "MarketDrawingRuntimeInputs",
+          "MarketDrawingToolProfile",
+          "MyChartsDrawingContent",
+          "MyChartsDrawingId",
+          "MyChartsDrawingIdByKind",
+          "MyChartsDrawingKind",
+          "MyChartsDrawingKindById",
+          "MyChartsDrawingParameters",
+          "MyChartsDrawingTool",
+          "marketDrawingContentKey",
+          "myChartsContentView",
+          "myChartsDrawingCatalog",
+          "myChartsDrawingIdByKind",
+          "myChartsDrawingKindById",
+          "myChartsDrawingTool",
+          "myChartsHandleRole",
+          "myChartsMaximumAnchors",
+          "validMyChartsDrawingContent",
+          "validateMyChartsDrawing"
+        ]
+      },
+      {
+        "subpath": "./core",
+        "types": 109,
+        "added": []
+      },
+      {
+        "subpath": "./indicators",
+        "types": 27,
+        "added": []
+      },
+      {
+        "subpath": "./drawings",
+        "types": 161,
+        "added": [
+          "MY_CHARTS_DRAWING_LIMITS",
+          "MY_CHARTS_DRAWING_PROFILE",
+          "MY_CHARTS_REGRESSION_METHOD",
+          "MarketDrawingBoundContentView",
+          "MarketDrawingContentAction",
+          "MarketDrawingContentView",
+          "MarketDrawingCreationContent",
+          "MarketDrawingRegressionResult",
+          "MarketDrawingRegressionSample",
+          "MarketDrawingRetainedResultKey",
+          "MarketDrawingRuntimeInputs",
+          "MarketDrawingToolProfile",
+          "MyChartsDrawingContent",
+          "MyChartsDrawingId",
+          "MyChartsDrawingIdByKind",
+          "MyChartsDrawingKind",
+          "MyChartsDrawingKindById",
+          "MyChartsDrawingParameters",
+          "MyChartsDrawingTool",
+          "marketDrawingContentKey",
+          "myChartsContentView",
+          "myChartsDrawingCatalog",
+          "myChartsDrawingIdByKind",
+          "myChartsDrawingKindById",
+          "myChartsDrawingTool",
+          "myChartsHandleRole",
+          "myChartsMaximumAnchors",
+          "validMyChartsDrawingContent",
+          "validateMyChartsDrawing"
+        ]
+      },
+      {
+        "subpath": "./overlays",
+        "types": 15,
+        "added": []
+      },
+      {
+        "subpath": "./controls",
+        "types": 4,
+        "added": []
+      },
+      {
+        "subpath": "./workspace",
+        "types": 20,
+        "added": []
+      }
+    ]
+  },
+  "evidence": {
+    "archive-audit.json": "aa06def2aeb0daafcff5b4b78c90c659e00a7f2b0b13f39b809832158a4da4b2",
+    "source-inventory.json": "21dbeeb342624c7b6a7404064b400a07677a8197ca898e62b23bc1182bec4985",
+    "source-map-normalization.json": "75302390f5e0768a2cd41ee3565b141e074ea8752e8109280a16628a36bd8684",
+    "npm-pack.json": "2157671043ca68e2ca80b040ab983b04a55d57253ecdec08546520855a160caa",
+    "repro-pack.json": "2157671043ca68e2ca80b040ab983b04a55d57253ecdec08546520855a160caa",
+    "tsup.log": "9e17dfcfbd6adba6ce4c5002236edb61773cf4c7c4484f704aafb3ca73a0397a",
+    "tailwind.log": "34b3d9ed93b92e2d8f9941a526c5b9fbc9c5d77269a43c4b65ca9e16bc51d1a9",
+    "repro-tsup.log": "6554a568db4f38bde299b0f08e7d41d4683b6ec482e445dbdfeb23ad548a81e1",
+    "repro-tailwind.log": "798f39d59359fdfb0b3047fc2bedca59ffa0ba899a83e09690073b99ff88fbde",
+    "staged-typecheck.log": "bc304c28bf99da0b744a034fe519bc6e7484309a1218ade1566b2fd2fce9b964",
+    "verified-staged-tests.json": "860353a022c2878c9db85b71b0893ac176c7852032e380a4f980890a6a4ac401",
+    "packed-types.log": "bc304c28bf99da0b744a034fe519bc6e7484309a1218ade1566b2fd2fce9b964",
+    "packed-browser.log": "a49150d1c288beaaa94816b83c6ea1da3fd7eeca55f50a048b0a8cc21ed5e762",
+    "baseline-native-smoke.log": "c4ebdb931c456ba60d5688ca97ba90650360c52c1e2376451677cf9304437418",
+    "candidate-native-smoke.log": "85e7f485daf1aef3d1623c863de8000b37b72bb671dd493af7f3d2b2f4f3da77",
+    "baseline-consumer/native-smoke.json": "864e2da549c9feea7ce9b2c6a7b6d21273b8fa8071371ea348f13fad130a3ddc",
+    "consumer/native-smoke.json": "bd3f0ea0fdfd681442e2dcb5bfed2d5797e6b6afb478ec307f9412f4896638bd"
+  },
+  "candidateScope": "Exact approved frozen chart baseline plus the audited My Charts source patch, staged metadata/doc adjustments, and relocation-only CommonJS sourcemap normalization.",
+  "pending": [
+    "Artifact review and offline advisory gap",
+    "Publication and provenance for this successor",
+    "Consumer lockfile and exact-byte adoption approval",
+    "Product policy, rollback, and physical-device acceptance"
+  ]
+}
