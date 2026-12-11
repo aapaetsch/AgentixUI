@@ -499,3 +499,19 @@ for exactly which modes were exercised. The local candidate retains the unchange
 workspace manifest/version. Publication, release-version assignment, exact
 consumer dependency/complete-lock/install, private persistence and deployment
 acceptance remain separate owner-controlled gates.
+
+
+### Opt-in DrawingSidebar
+
+The public `DrawingSidebar` companion uses the existing controlled active-tool,
+keep-drawing and drawing-command/history channels. Tool/menu-only changes never
+write a drawing document. Tab reaches both split controls; main Enter/Space
+activates, while the chevron opens the shared Radix menu with Arrow navigation,
+Home/End and label typeahead. Escape closes a flyout before chart cancellation,
+returns focus to its chevron, and does not cancel the active tool. Wire `onCancel`
+to the existing `{type:'cancel'}` drawing command so a second Escape from the
+chevron cancels through the chart. If omitted, cancellation requires chart focus. No global shortcuts are
+installed or advertised by the sidebar. Menus portal to the supplied container,
+chart context or containing fullscreen root; viewport-bounded menus scroll
+internally. Disabled inactive/read-only instances emit no action callbacks.
+See [the full API and keyboard contract](DRAWING-SIDEBAR.md).

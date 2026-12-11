@@ -191,3 +191,14 @@ Set `TechnicalChartView appearance={{line: {width: 1}}}` (or `MarketChart`
 `presentation`) for a thin closing-price line; use `3` for thick. Finite CSS
 pixels 0.5–5, default 2. See [price series thickness](PRICE-SERIES-THICKNESS.md)
 for isolated markers, candle/bar composition and compatibility.
+
+
+### MyCharts drawing sidebar
+
+Use the additive `DrawingSidebar` companion from the package root or `/drawings`
+for one split-family icon rail. All 42 supplied `my-charts-v1` tools remain
+reachable in grouped right-opening menus. Main icons reactivate each family's
+last tool; chevrons only open menus. `DrawingToolbar` defaults are unchanged.
+See [DrawingSidebar API and controlled composition](DRAWING-SIDEBAR.md)
+for exact props/types, allowed tools, controlled/local memory, history callbacks,
+read-only behavior, theme/portal boundaries and synthetic Storybook examples.
