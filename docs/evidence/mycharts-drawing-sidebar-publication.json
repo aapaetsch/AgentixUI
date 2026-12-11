@@ -1,0 +1,31 @@
+{
+  "published": true,
+  "verifiedAt": "2026-12-11T02:48:51.116Z",
+  "sourceCommit": "d59dffb3a638552cdbf3707bd96870ecc72e8776",
+  "stagingCommit": "725003fbf3d58300d0992006d529051916a442b8",
+  "workflowUrl": "https://github.com/aapaetsch/AgentixUI/actions/runs/48695950974",
+  "packages": [
+    {
+      "name": "aapaetsch-charts-market",
+      "version": "0.1.0-beta.3-mycharts-sidebar.1",
+      "filename": "aapaetsch-charts-market-0.1.0-beta.3-mycharts-sidebar.1.tgz",
+      "size": 874436,
+      "sha256": "18ece97c5deaf3dadd4c06a949ad327614014a15d51c4a9e0d5ac7490397332a",
+      "integrity": "sha512-a3cNuKafgtJB/vmaaiLh7L2876CB8nar2wGu711YT3TAD3D0ICcAqkDcyneZWao8PJk36X+iEfQ2qu/7F+Rdbw==",
+      "published": true,
+      "distTags": {
+        "latest": "0.0.0-stage",
+        "beta": "0.1.0-beta.3-mycharts-sidebar.1"
+      },
+      "npmUrl": "https://www.npmjs.com/package/aapaetsch-charts-market/v/0.1.0-beta.3-mycharts-sidebar.1",
+      "provenance": {
+        "cryptographicallyVerified": true,
+        "commit": "725003fbf3d58300d0992006d529051916a442b8",
+        "workflow": ".github/workflows/stage-reviewed-mycharts-drawing-sidebar.yml",
+        "ref": "refs/heads/release/mycharts-drawing-sidebar-20261210",
+        "invocation": "https://github.com/aapaetsch/AgentixUI/actions/runs/48695950974/attempts/1"
+      }
+    }
+  ],
+  "qualification": "Exact frozen sidebar beta; original dirty checkout and product dependencies/deployment unchanged."
+}
