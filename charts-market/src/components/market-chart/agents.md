@@ -1,5 +1,12 @@
 # MarketChart
 
+- **Canvas badge density:** Forward `presentation.badges.density` unchanged.
+  Omitted/comfortable preserves legacy pixels; compact uses per-box measured ink
+  bounds for paint/collision/hover and the exact clamped crosshair reservation.
+  Never add density to saved state, financial requests, source identities or scale
+  domains. Keep timeline/control targets and focusable endpoint-note geometry.
+  See ../../../READABILITY.md and axis-badge-density stories/tests.
+
 - **Price line width:** `presentation.line.width` is runtime-only CSS geometry (0.5..5, default 2). Isolated squares use twice the width; preserve the 4px default. Shared line/area/baseline strokes honor it, baseline reference and inspection markers retain independent styles. No coordinate, gap, calculation, serializer or data changes. See ../../../PRICE-SERIES-THICKNESS.md.
 
 ## Floating editor maintenance

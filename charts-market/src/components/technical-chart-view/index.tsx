@@ -210,6 +210,7 @@ export interface TechnicalChartViewProps
   onGeometryChange?:(geometry:TechnicalChartGeometry)=>void;
   onRequestSuppliedDetails?:(details:TechnicalSuppliedDetails)=>void;
   drawingToolIds?:readonly string[];
+  drawingToolProfile?:import('../../drawings/my-charts-catalog').MarketDrawingToolProfile;
   drawingCommand?:MarketDrawingCommandRequest;
   drawingEditor?:MarketDrawingEditorOptions;
   onDrawingHistoryChange?:(history:MarketDrawingHistorySnapshot)=>void;
@@ -308,7 +309,7 @@ export const TechnicalChartView = React.forwardRef<
     interactions, interactionState:controlledInteractionState, onInteractionStateChange, viewportCommand, onPaneLayoutChange, timeAxis, discontinuities, calculationMode = "internal", calculationIdentity:hostCalculationIdentity, suppliedResults = emptySuppliedResults, legendMetadata, instrumentReadout, onCalculationRequest, theme, onVisibleRangeChange,
     symbol,
     interval,
-    data:incomingData, chartApiRef, dataIdentity, dataRevision, onDataAcceptance, onGeometryChange, onRequestSuppliedDetails, drawingToolIds, drawingCommand, drawingEditor, onDrawingHistoryChange,
+    data:incomingData, chartApiRef, dataIdentity, dataRevision, onDataAcceptance, onGeometryChange, onRequestSuppliedDetails, drawingToolIds, drawingToolProfile, drawingCommand, drawingEditor, onDrawingHistoryChange,
     state,
     onStateChange,
     symbolSearch,
@@ -1367,6 +1368,7 @@ export const TechnicalChartView = React.forwardRef<
           canvasHostRef={canvasHostRef}
           presentation={presentation}
           drawingToolIds={drawingToolIds}
+          drawingToolProfile={drawingToolProfile}
           drawingCommand={drawingCommand}
           onDrawingHistoryChange={onDrawingHistoryChange}
           timeAxis={timeAxis}

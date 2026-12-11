@@ -8,6 +8,7 @@ import type {
   TechnicalPaneState,
 } from "../core";
 import { layoutAxisBadges, type AxisBadge } from "./axis-badges";
+import {compactBadgeMetrics, type BadgeMetrics, type BadgeTextLine} from './badge-metrics';
 import {automaticStudyDomain, layoutStudyTicks, tickPrecision, studyTickLabels} from './study-scale';
 import {adaptiveBarGeometry} from './bar-geometry';
 import {MovingAverageAxisLayer, movingAverageValueText, type MovingAverageLabel} from './moving-average-labels';
@@ -487,9 +488,12 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     if(!Number.isFinite(logical)||logical<0||logical>maximum)return null;
     return this.timeScale.coordinateToTime(this.timeScale.logicalToCoordinate(logical));
   }
+  coordinateForPrice(price: number): number | null {
+    return this.scales.get('price')?.toCoordinate(price)??null;
+  }
   coordinateFor(point: DrawingPoint): { x: number; y: number } | null {
     const x = this.timeScale.timeToCoordinate(point.time);
-    const y = this.scales.get("price")?.toCoordinate(point.price);
+    const y = this.coordinateForPrice(point.price);
     return x == null || y == null ? null : { x, y };
   }
   pointForCoordinate(coordinate: {
@@ -1217,9 +1221,9 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     context.fill();
   }
 
-  private axisText(context:CanvasRenderingContext2D,text:string,x:number,y:number,laneWidth=AXIS_WIDTH):void {
+  private axisText(context:CanvasRenderingContext2D,text:string,x:number,y:number,laneWidth=AXIS_WIDTH,verticalBounds?:{top:number;height:number}):void {
     const fontSize=Number.parseFloat(context.font)||11,width=laneWidth-12;
-    context.save();context.beginPath();context.rect(x-2,y-fontSize-2,laneWidth-9,fontSize+8);context.clip();
+    context.save();context.beginPath();context.rect(x-2,verticalBounds?.top??y-fontSize-2,laneWidth-9,verticalBounds?.height??fontSize+8);context.clip();
     let label=text;
     if((context.measureText(label)?.width??label.length*6)>width&&/^-?\d+(?:\.\d+)?%?$/.test(text)){
       const percent=text.endsWith("%"),number=Number.parseFloat(text);
@@ -1256,9 +1260,28 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     const background=this.presentationColor(appearance?.labelBackground,this.options.theme.text),foreground=this.presentationColor(appearance?.labelColor,this.options.theme.background);
     context.font=(this.options.presentation?.axis?.fontSize??11)+"px ui-sans-serif, system-ui";
     const label=this.futureInspection?formatTimelineInspection(inspection.time,this.options.locale,'UTC')+' · display':this.timeline?formatTimelineInspection(inspection.time,this.options.locale,this.options.timeZone):formatTime(inspection.time,this.options.locale,this.options.timeZone),width=Math.min(this.timeScale.plotWidth,(context.measureText(label)?.width??label.length*6)+12),left=Math.max(this.plotLeft,Math.min(this.width-this.axisWidth-width,x-width/2));
+    const compact=this.options.presentation?.badges?.density==='compact';
     context.fillStyle=background;roundedRect(context,left,this.height-TIME_AXIS_HEIGHT+3,width,20);context.fillStyle=foreground;context.fillText(label,left+6,this.height-11,width-12);
+    if(compact){const box=this.compactCrosshairBox(context);if(box){const top=box.y-box.metrics.height/2;context.fillStyle=background;context.fillRect(box.axisX+1,top,this.priceAxisWidth-1,box.metrics.height);context.fillStyle=foreground;this.axisText(context,box.text,box.axisX+7,top+box.metrics.baselines[0],this.priceAxisWidth,{top:top+1,height:box.metrics.height-2});}return;}
     const pane=this.paneGeometry().find(p=>p.id===inspection.paneId),scale=this.scales.get(inspection.paneId),price=scale?.fromCoordinate(y);
     if(!this.futureInspection&&pane&&scale&&price!=null){const h=Math.max(18,(this.options.presentation?.axis?.fontSize??11)+7),axisX=this.panes?.find(p=>p.id===pane.id)?.scaleSide==="left"?0:this.rightScaleX,top=Math.max(pane.top+h/2,Math.min(pane.top+pane.height-h/2,y));context.fillStyle=background;context.fillRect(axisX+1,top-h/2,this.priceAxisWidth-1,h);context.fillStyle=foreground;this.axisText(context,scale.formatPrice(price,this.panes?.find(p=>p.id===pane.id)?.precision??2),axisX+7,top+(this.options.presentation?.axis?.fontSize??11)*.35);}
+  }
+
+  private measureCompactBadge(context: CanvasRenderingContext2D, lines: readonly BadgeTextLine[]): BadgeMetrics {
+    const previous=context.font;
+    try{return compactBadgeMetrics(lines,line=>{context.font=`${line.fontSize}px ui-sans-serif, system-ui`;return context.measureText(line.text);});}
+    finally{context.font=previous;}
+  }
+  /** Shared by collision reservation and painting, including edge-clamped inspection boxes. */
+  private compactCrosshairBox(context: CanvasRenderingContext2D): {paneId:string;axisX:number;y:number;text:string;metrics:BadgeMetrics}|null {
+    const inspection=this.crosshair,appearance=this.options.presentation?.crosshair;
+    if(this.futureInspection||!inspection||appearance?.labels===false||appearance?.visible===false)return null;
+    const pane=this.paneGeometry().find(p=>p.id===inspection.paneId),scale=this.scales.get(inspection.paneId),price=scale?.fromCoordinate(inspection.coordinates.y);
+    if(!pane||!scale||price==null)return null;
+    const text=scale.formatPrice(price,this.panes?.find(p=>p.id===pane.id)?.precision??2),metrics=this.measureCompactBadge(context,[{text,fontSize:this.options.presentation?.axis?.fontSize??11}]);
+    const header=this.options.presentation?.paneHeaderHeights?.[pane.id]??28,minimum=pane.top+header+metrics.height/2+.5,maximum=pane.top+pane.height-metrics.height/2-.5;
+    if(minimum>maximum)return null;
+    return{paneId:pane.id,axisX:this.panes?.find(p=>p.id===pane.id)?.scaleSide==='left'?0:this.rightScaleX,y:Math.max(minimum,Math.min(maximum,inspection.coordinates.y)),text,metrics};
   }
 
   private updateCrosshair(
@@ -1638,14 +1661,25 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
           : (pane.left ?? 0) + pane.width;
       const fontSize=this.options.presentation?.badges?.fontSize??11;
       const badgeHeight=Math.max(18,fontSize+7)+(badges.some(b=>b.caption)?fontSize+2:0);
+      const compact=this.options.presentation?.badges?.density==='compact';
+      const measured=new Map<string,{metrics:BadgeMetrics;fitted?:ReturnType<typeof fitReferenceAxisValue>}>(),key=(b:AxisBadge)=>JSON.stringify([b.reference,b.caption,b.text]);
+      if(compact)for(const b of badges){const width=b.reference?this.priceAxisWidth:AXIS_WIDTH,previous=context.font;
+        const fitted=b.caption?fitReferenceAxisValue(b.text,width-12,fontSize,(text,size)=>{context.font=`${size}px ui-sans-serif, system-ui`;return context.measureText(text)?.width??text.length*size*.65;}):undefined;context.font=previous;
+        const metrics=this.measureCompactBadge(context,b.caption?[{text:b.caption,fontSize},{text:fitted!.text,fontSize:fitted!.fontSize}]:[{text:b.text,fontSize}]);b.height=metrics.height;measured.set(key(b),{metrics,fitted});}
       const obstacles = (this.referenceTickPositions.get(pane.id) ?? []).map(y => ({y, height: (this.options.presentation?.axis?.fontSize ?? 11) + 8}));
-      if (this.crosshair?.paneId === pane.id && this.options.presentation?.crosshair?.labels !== false && this.options.presentation?.crosshair?.visible !== false) obstacles.push({y: this.crosshair.coordinates.y, height: Math.max(18, (this.options.presentation?.axis?.fontSize ?? 11) + 7) + 4});
+      if(compact){const box=this.compactCrosshairBox(context);if(box?.paneId===pane.id)obstacles.push({y:box.y,height:box.metrics.height});}
+      else if (this.crosshair?.paneId === pane.id && this.options.presentation?.crosshair?.labels !== false && this.options.presentation?.crosshair?.visible !== false) obstacles.push({y: this.crosshair.coordinates.y, height: Math.max(18, (this.options.presentation?.axis?.fontSize ?? 11) + 7) + 4});
       const headerHeight = this.options.presentation?.paneHeaderHeights?.[pane.id] ?? 28;
       // Only the additive caption mode participates in this new collision policy.
       if(pane.id==='price'&&badges.some(b=>b.caption)&&this.options.presentation?.badges?.movingAverages==='all-visible'&&!this.allEndpointValues)obstacles.push(...this.movingAverageAxis.occupiedBounds);
       layoutAxisBadges(badges, pane.top + headerHeight, pane.height - headerHeight,badgeHeight+1, obstacles).forEach((b) => {
-        const outline=b.reference||this.options.presentation?.badges?.style==="outline",width=b.reference?this.priceAxisWidth:AXIS_WIDTH,badgeAxisX=b.reference?(this.panes?.find(p=>p.id===pane.id)?.scaleSide==='left'?0:this.rightScaleX):axisX;context.fillStyle=outline?this.options.theme.background:b.color;context.fillRect(badgeAxisX+1,b.y-badgeHeight/2,width-1,badgeHeight);if(outline){context.strokeStyle=b.color;context.strokeRect(badgeAxisX+1,b.y-badgeHeight/2,width-2,badgeHeight);}
+        const geometry=measured.get(key(b)),height=geometry?.metrics.height??badgeHeight;
+        const outline=b.reference||this.options.presentation?.badges?.style==="outline",width=b.reference?this.priceAxisWidth:AXIS_WIDTH,badgeAxisX=b.reference?(this.panes?.find(p=>p.id===pane.id)?.scaleSide==='left'?0:this.rightScaleX):axisX;context.fillStyle=outline?this.options.theme.background:b.color;context.fillRect(badgeAxisX+1,b.y-height/2,width-1,height);if(outline){if(compact)context.lineWidth=1;context.strokeStyle=b.color;context.strokeRect(badgeAxisX+1,b.y-height/2,width-2,height);}
         context.fillStyle=outline?this.options.theme.text:this.badgeForeground(b.color);
+        if(geometry){const bounds={top:b.y-height/2+1,height:height-2};if(b.caption)this.axisText(context,b.caption,badgeAxisX+7,b.y-height/2+geometry.metrics.baselines[0],width,bounds);
+          const previous=context.font,fitted=geometry.fitted;if(fitted)context.font=`${fitted.fontSize}px ui-sans-serif, system-ui`;
+          this.axisText(context,fitted?.text??b.text,badgeAxisX+7,b.y-height/2+geometry.metrics.baselines[b.caption?1:0],width,bounds);context.font=previous;
+        }else{
         if(b.caption)this.axisText(context,b.caption,badgeAxisX+7,b.y-3,width);
         if(b.caption){
           context.save();
@@ -1653,8 +1687,9 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
           context.font=`${fitted.fontSize}px ui-sans-serif, system-ui`;
           this.axisText(context,fitted.text,badgeAxisX+7,b.y+fontSize*.35+(fontSize+2)/2,width);context.restore();
         }else this.axisText(context,b.text,badgeAxisX+7,b.y+fontSize*.35,width);
+        }
         if(b.reference){const reference=this.priceReferences.find(reference=>`reference:${reference.id}`===b.id)!;
-          this.referenceBadgeExplanations.push({left:badgeAxisX,right:badgeAxisX+width,top:b.y-badgeHeight/2,bottom:b.y+badgeHeight/2,text:`${reference.label}: ${reference.price} (supplied display reference)`});}
+          this.referenceBadgeExplanations.push({left:badgeAxisX+(compact?1:0),right:badgeAxisX+width,top:b.y-height/2,bottom:b.y+height/2,text:`${reference.label}: ${reference.price} (supplied display reference)`});}
       });
     });
   }

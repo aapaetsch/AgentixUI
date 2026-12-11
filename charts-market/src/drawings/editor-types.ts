@@ -1,4 +1,5 @@
 import type {DrawingState, SerializableParameters} from '../core';
+import type {MarketDrawingRuntimeInputs} from './my-charts-runtime';
 
 export type MarketDrawingStatistic = 'price_range'|'percent_change'|'change_in_pips'|'bars_range'|'date_time_range'|'distance'|'angle';
 export type MarketDrawingFinancialStatistic = 'price_range'|'percent_change'|'bars_range'|'date_time_range';
@@ -30,6 +31,8 @@ export interface MarketDrawingSuppliedStatistics {
 export interface MarketDrawingEditorOptions {
   /** Enable only the active editable instance; inactive opt-ins also hide the legacy selection toolbar. */
   active:boolean;
+  /** Account and listing identity for draft and history isolation in the opt-in profile. */
+  contextKey?:string;
   /** Fixed viewport CSS pixels; null restores upper-center of this chart. Runtime account-session state only. */
   position?:MarketDrawingEditorPosition|null;
   onPositionChange?:(position:MarketDrawingEditorPosition|null)=>void;
@@ -47,6 +50,9 @@ export interface MarketDrawingEditorOptions {
    * This library creates no alert and evaluates no price rule.
    */
   onAlertIntent?:(drawingId:string)=>void;
+  canAlertDrawing?:(drawing:Readonly<DrawingState>)=>boolean;
+  /** Runtime-only results for the opt-in drawing profile. */
+  runtime?:MarketDrawingRuntimeInputs;
 }
 export interface MarketDrawingExactCoordinate {
   drawingId:string;pointIndex:number;price?:string;utcTime?:string;

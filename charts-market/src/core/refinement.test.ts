@@ -4,6 +4,28 @@ import {drawingDocumentsEqual} from "../drawings";
 import {visibleSuppliedDrawingPoints,createSuppliedDrawingRenderers} from "../drawings/supplied-renderers";
 const bar={time:1,open:10,high:12,low:9,close:11,incomplete:true};
 describe("runtime refinement contracts",()=>{
+  it("replaces an incomplete candle at the same timestamp on an advancing revision", () => {
+    const priorBar = {...bar, time: 0, incomplete: false};
+    const first = acceptMarketDataSnapshot(
+      {identity: "daily", revision: -1, data: []}, "daily",
+      [priorBar, bar], {identity: "daily", revision: 1},
+    );
+    const refreshedBar = {...bar, close: 11.5};
+    const refreshed = acceptMarketDataSnapshot(
+      first.snapshot, "daily", [priorBar, refreshedBar], {identity: "daily", revision: 2},
+    );
+
+    expect(refreshed.receipt.status).toBe("accepted");
+    expect(refreshed.snapshot.data).toEqual([priorBar, refreshedBar]);
+    expect(refreshed.snapshot.data.at(-1)?.incomplete).toBe(true);
+    expect(first.snapshot.data).toEqual([priorBar, bar]);
+
+    const late = acceptMarketDataSnapshot(
+      refreshed.snapshot, "daily", [priorBar, bar], {identity: "daily", revision: 1},
+    );
+    expect(late.receipt.status).toBe("superseded");
+    expect(late.snapshot).toBe(refreshed.snapshot);
+  });
  it("accepts current-bar replacements and append snapshots without duplicate economic times or mutation",()=>{const first=acceptMarketDataSnapshot({identity:'a',revision:-1,data:[]},'a',[bar],{identity:'a',revision:1});expect(first.receipt.status).toBe('accepted');const completed={...bar,incomplete:false,close:12};const next=acceptMarketDataSnapshot(first.snapshot,'a',[completed],{identity:'a',revision:2});expect(next.snapshot.data).toEqual([completed]);expect(first.snapshot.data).toEqual([bar]);expect(acceptMarketDataSnapshot(next.snapshot,'a',[completed,{...completed,time:2}],{identity:'a',revision:3}).snapshot.data).toHaveLength(2);});
  it.each(['superseded','identity-mismatch','invalid'] as const)("rejects %s while retaining the exact accepted snapshot",status=>{const previous={identity:'a',revision:5,data:[bar]};const version=status==='superseded'?{identity:'a',revision:4}:status==='identity-mismatch'?{identity:'old',revision:99}:{identity:'a',revision:NaN};const result=acceptMarketDataSnapshot(previous,'a',[{...bar,close:10}],version);expect(result.receipt.status).toBe(status);expect(result.snapshot).toBe(previous);});
  it("rejects equal-revision replacement, duplicate timestamps and malformed bars",()=>{const previous={identity:'a',revision:5,data:[bar]};expect(acceptMarketDataSnapshot(previous,'a',[bar],{identity:'a',revision:5}).receipt.status).toBe('superseded');expect(acceptMarketDataSnapshot(previous,'a',previous.data,{identity:'a',revision:5}).receipt.status).toBe('unchanged');for(const data of [[bar,bar],[{...bar,close:100}]])expect(acceptMarketDataSnapshot(previous,'a',data,{identity:'a',revision:6}).receipt.status).toBe('invalid');});

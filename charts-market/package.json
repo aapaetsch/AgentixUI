@@ -1,6 +1,6 @@
 {
   "name": "aapaetsch-charts-market",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3-mycharts-drawings.1",
   "description": "Modular, accessible technical-market charts for Agentix applications",
   "author": "Aidan Paetsch",
   "repository": {
@@ -40,7 +40,10 @@
     "ENDPOINT-LABELS.md",
     "INTERACTIONS.md",
     "PRICE-REFERENCES.md",
-    "BOARD-INLINE-READOUT.md"
+    "BOARD-INLINE-READOUT.md",
+    "DRAWING-EDITOR.md",
+    "DRAWING-ALERT-ACTION.md",
+    "DRAWING-TOOL-FAMILIES.md"
   ],
   "exports": {
     ".": {
@@ -87,7 +90,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "aapaetsch-ui-kit": ">=0.2.0-beta.3",
+    "aapaetsch-ui-kit": ">=0.2.0-beta.3-drawing-portals.1",
     "react": ">=18.0.0 <20.0.0",
     "react-dom": ">=18.0.0 <20.0.0"
   },

@@ -1,6 +1,8 @@
 import type { DrawingParameterSchema, DrawingState, DrawingToolDefinition, SerializableParameters } from "../core";
 import {drawingDocumentComparisonKey} from './document-key';
 export * from './editor-types';
+export * from './my-charts-catalog';
+export * from './my-charts-runtime';
 export {marketDrawingGeometryKey} from './editor-state';
 
 export type DrawingChangeType =

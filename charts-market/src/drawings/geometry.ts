@@ -57,7 +57,7 @@ export function hitTestPrimitives(
       continue;
     }
     if (primitive.kind === "rect") {
-      if (primitive.closed && pointInRect(point, primitive)) return 0;
+      if (primitive.closed && primitive.fill !== 'none' && pointInRect(point, primitive)) return 0;
       const corners = [
         { x: primitive.x, y: primitive.y },
         { x: primitive.x + primitive.width, y: primitive.y },
@@ -73,7 +73,7 @@ export function hitTestPrimitives(
       const normalized = primitive.rx > EPSILON && primitive.ry > EPSILON
         ? Math.hypot((point.x - primitive.cx) / primitive.rx, (point.y - primitive.cy) / primitive.ry)
         : Number.POSITIVE_INFINITY;
-      if (primitive.closed && normalized <= 1) return 0;
+      if (primitive.closed && primitive.fill !== 'none' && normalized <= 1) return 0;
       closest = Math.min(closest, distanceToEllipse(point, primitive));
       continue;
     }
@@ -82,10 +82,10 @@ export function hitTestPrimitives(
       continue;
     }
     const paths = primitive.kind === "band" ? [primitive.upper, primitive.lower] : [primitive.points];
-    if ((primitive.kind === "polygon" || primitive.kind === "polyline") && primitive.closed && primitive.points.length >= 3 && pointInPolygon(point, primitive.points)) return 0;
+    if ((primitive.kind === "polygon" || primitive.kind === "polyline") && primitive.closed && primitive.fill !== 'none' && primitive.points.length >= 3 && pointInPolygon(point, primitive.points)) return 0;
     if (primitive.kind === "band" && primitive.upper.length > 1 && primitive.lower.length > 1 && pointInPolygon(point, [...primitive.upper, ...primitive.lower.slice().reverse()])) return 0;
     for (const path of paths) for (let index = 1; index < path.length; index += 1) {
-      closest = Math.min(closest, distanceToSegment(point, path[index - 1], path[index]));
+      closest = Math.min(closest, Math.max(0,distanceToSegment(point, path[index - 1], path[index])-(primitive.lineWidth??0)/2));
     }
     if ((primitive.kind === "polygon" || primitive.kind === "polyline") && primitive.closed && primitive.points.length > 2) {
       closest = Math.min(closest, distanceToSegment(point, primitive.points.at(-1)!, primitive.points[0]));

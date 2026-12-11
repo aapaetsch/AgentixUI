@@ -56,10 +56,10 @@ export function drawingVisibleAtInterval(drawing:DrawingState,interval?:string):
   const range=drawingPresentation(drawing).visibility?.[family];if(!range)return true;
   const amount=Number(match[1]);return range.enabled&&amount>=range.min&&amount<=range.max;
 }
-export function validateDrawingEditorDraft(drawing:DrawingState):string|null {
+export function validateDrawingEditorDraft(drawing:DrawingState,myCharts=false):string|null {
   if(drawing.name!==undefined&&(drawing.name.trim().length<1||Array.from(drawing.name).length>120))return 'Name must contain 1–120 characters.';
-  const p=drawingPresentation(drawing),paired=['trend-line','rectangle'].includes(drawing.type);
-  if(drawing.parameters.lineWidth!==undefined&&(!Number.isInteger(drawing.parameters.lineWidth)||Number(drawing.parameters.lineWidth)<1||Number(drawing.parameters.lineWidth)>5))return 'Width must be an integer from 1 to 5.';
+  const p=drawingPresentation(drawing),paired=['trend-line','rectangle'].includes(drawing.type)||myCharts&&drawing.type==='info-line';
+  if(drawing.parameters.lineWidth!==undefined&&!(myCharts&&drawing.type==='highlighter'&&drawing.parameters.lineWidth===12)&&(!Number.isInteger(drawing.parameters.lineWidth)||Number(drawing.parameters.lineWidth)<1||Number(drawing.parameters.lineWidth)>5))return 'Width must be an integer from 1 to 5.';
   if(drawing.parameters.color!==undefined&&!/^#[\da-f]{6}$/i.test(String(drawing.parameters.color)))return 'Choose a six-digit color.';
   if(p.text&&(Array.from(p.text.value).length>2000||!Number.isInteger(p.text.fontSize)||p.text.fontSize<8||p.text.fontSize>48||!/^#[\da-f]{6}$/i.test(p.text.color)))return 'Text must be at most 2000 characters, with font size 8–48 and a valid color.';
   if(!paired&&[p.middlePoint,p.statistics,p.statisticsPosition,p.alwaysShowStatistics].some(v=>v!==undefined))return 'Statistics and midpoint require a paired drawing.';

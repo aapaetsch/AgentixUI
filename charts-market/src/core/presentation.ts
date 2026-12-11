@@ -56,6 +56,10 @@ export interface MarketChartPresentation {
   axis?: { fontSize?: number; minimumTickSpacing?: number; timeTickSpacing?: number };
   badges?: {
     visible?: boolean; lastPrice?: boolean; studyValues?: boolean; style?: "filled" | "outline"; fontSize?: number;
+    /** Canvas value-box spacing. Omitted/comfortable preserves the legacy layout.
+     * Compact measures each line independently (about18px single/28px captioned at11px).
+     * Larger fonts grow to fit; chart controls and focusable endpoint-note gutters keep their targets. */
+    density?: 'compact' | 'comfortable';
     /** Opt-in right-axis outlined boxes for every tagged moving average at the visible window endpoint.
      * Stacks with anchors; a bounded scroll region retains overflow. Missing samples stay nonnumeric.
      * Omission preserves latest-overall, priority-suppressed legacy badges. Honors visible/studyValues=false. */
@@ -109,6 +113,7 @@ export function validateMarketPresentation(value: MarketChartPresentation = {}):
   }
   if (value.badges?.movingAverages != null && value.badges.movingAverages !== 'all-visible') throw Error('Invalid chart presentation movingAverages.');
   if (value.badges?.endpointValues != null && value.badges.endpointValues !== 'all-visible') throw Error('Invalid chart presentation endpointValues.');
+  if (value.badges?.density != null && value.badges.density !== 'compact' && value.badges.density !== 'comfortable') throw Error('Invalid chart presentation badge density.');
   check(value.grid?.opacity,0,1,"grid opacity");check(value.axis?.fontSize,9,24,"axis fontSize");check(value.axis?.minimumTickSpacing,24,200,"minimumTickSpacing");check(value.axis?.timeTickSpacing,80,500,"timeTickSpacing");check(value.badges?.fontSize,9,24,"badge fontSize");check(value.crosshair?.lineWidth,.5,5,"crosshair lineWidth");check(value.crosshair?.opacity,0,1,"crosshair opacity");
   check(value.crosshair?.lineMarker?.radius,2,8,'lineMarker radius');check(value.crosshair?.lineMarker?.strokeWidth,.5,4,'lineMarker strokeWidth');
 }
