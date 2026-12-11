@@ -1,0 +1,22 @@
+{
+  "repository": "aapaetsch/AgentixUI",
+  "branch": "release/mycharts-drawing-sidebar-20261210",
+  "workflow": ".github/workflows/stage-reviewed-mycharts-drawing-sidebar.yml",
+  "releasePath": "releases/mycharts-drawing-sidebar-20261210",
+  "sourceCommit": "d59dffb3a638552cdbf3707bd96870ecc72e8776",
+  "packages": [
+    {
+      "name": "aapaetsch-charts-market",
+      "version": "0.1.0-beta.3-mycharts-sidebar.1",
+      "filename": "aapaetsch-charts-market-0.1.0-beta.3-mycharts-sidebar.1.tgz",
+      "size": 874436,
+      "sha256": "18ece97c5deaf3dadd4c06a949ad327614014a15d51c4a9e0d5ac7490397332a",
+      "integrity": "sha512-a3cNuKafgtJB/vmaaiLh7L2876CB8nar2wGu711YT3TAD3D0ICcAqkDcyneZWao8PJk36X+iEfQ2qu/7F+Rdbw=="
+    }
+  ],
+  "sourceSha256": "3a18936fafd975586efb2fedcc4fc0d7ae384c107b22b56cfea5f600defa2de1",
+  "candidateReceiptSha256": "0a143085d1ab878e6059a063f7c4a603b94536f4cb4d9cca91108a204cd626c5",
+  "candidateReviewSha256": "db2412f2798e4b1d9f04fe81c2fcf8847819a29028411e6be7811c076447b76f",
+  "tag": "beta",
+  "scope": "User-authorized exact sidebar successor beta; published MyCharts baseline and reviewed toolbar presentation only."
+}
