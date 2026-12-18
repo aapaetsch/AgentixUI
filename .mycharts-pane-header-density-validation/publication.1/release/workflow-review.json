@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "permissionsUnchanged": true,
+  "allPriorStepsAndCommandsRetained": true,
+  "strictExactPeerGateExtended": true,
+  "sourceArchiveHashBound": true,
+  "stageOnlyNoApproval": true,
+  "singleStageAttempt": true,
+  "newerBetaGuard": true,
+  "wrongArchiveAndVersionRejected": true,
+  "workflowSha256": "7191ab5ce30d2461035466021c6b3d60fd4af0c003258a0a3e878a3b5955d237",
+  "helperSha256": "1bfc4371df0ee5c651b13ae4b29017e9ac0274e2984e65fe5432ebf0660f237a",
+  "verifierSha256": "601776f346d9c86f04f8aec089f13f2d0c0d7bb98786bfbddd80791e523702ea",
+  "receiptSha256": "54c074b23dde747c34e147ae968fc8b065af579683bdcb491ad04637a9c60bde"
+}

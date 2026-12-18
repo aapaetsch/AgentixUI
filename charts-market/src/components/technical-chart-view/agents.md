@@ -75,3 +75,5 @@ Props: forward optional `drawingEditor` and additive `metadata.drawing` without 
 
 
 - **Study retention:** Keep controlled definitions independent of supplied data/status. All real add/settings/hide/remove actions explicitly carry source=user. Never restore controlled removals or admit stale values under another request identity. Period wording counts selected-interval bars. Preserve default and compact Board missing/status/legend/table semantics. See ../../../STUDY-RETENTION.md.
+
+- **Pane header density:** `appearance.paneHeaderDensity='compact'` affects unified instrument readouts only. Keep 1.75rem fine/2.75rem coarse controls in normal header flow; narrow absolute controls must use matching identity reservation. Do not reduce text size, reintroduce negative reorder margins or truncate long names/captions. Measure complete wrapping and preserve the shared scale/grid/clip/pointer edge. Unified collapsed layout must allocate the measured header (including coarse targets), never persist runtime minima or alter saved weights/viewport/request identity. Default and non-unified Board geometry remain compatible. See ../../../PANE-HEADER-DENSITY.md.

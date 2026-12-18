@@ -126,3 +126,5 @@ OHLC tick-width release staging (2026-11-19): source commit `a79be92` pushed; im
 ✅ Existing retention contract covered for SMA 200, RSI/MACD/ADX and null warmup; explicit user add/settings/remove origins and selected-interval bar wording. Cumulative sidebar beta API preserved; synthetic desktop/narrow loading, success, insufficient and host-stale stories. No component count change.
 
 Release verification: use the exact published drawing-portals.1 UI peer for the strict React 18 market consumer. Failed .1 tag/archive retained; no dependency-floor weakening or check bypass.
+
+Compact unified pane header successor 0.1.0-beta.3-pane-header-density.1: 🔄 Publication preparation on verified study-retention.2 source (061e7db31a763505d659d94a4e59fffb156adf83). Preserves supplied-study retention, explicit user origins, drawing/sidebar APIs and exact UI peer floor. Opt-in 28px fine/44px coarse controls and measured Canvas/SVG geometry; source-only adaptation excludes unpublished Board spacing and earnings-outcome work. Inventory unchanged.

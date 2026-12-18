@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "version": "0.1.0-beta.3-pane-header-density.1",
+  "sha256": "b013c74f9abeb5e239789321399fb4c61b52e319cc92f98b5be30241475e7995",
+  "allPackedFilesMatchBuild": true,
+  "fileCount": 82,
+  "dependenciesAndExportsPreserved": true
+}

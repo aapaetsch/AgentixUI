@@ -19,6 +19,7 @@ import type {
   MarketChartEngine,
   MarketChartEngineOptions,
   MarketChartSnapshot,
+  MarketPaneGeometry,
   MarketChartType,
   MarketCrosshairSnapshot,
   MarketMarker,
@@ -555,12 +556,26 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       ? this.priceAxisWidth
       : 0;
   }
+  private get compactHeaders(): boolean {
+    return !!this.panes && this.options.presentation?.ohlcInPaneHeader === true && this.options.presentation.paneHeaderDensity === 'compact';
+  }
+  private compactHeaderTop(pane: MarketPaneGeometry): number | undefined {
+    if (!this.compactHeaders || this.paneCollapsed(pane.id)) return undefined;
+    return pane.top + Math.min(this.options.presentation?.paneHeaderHeights?.[pane.id] ?? 28, Math.max(0, pane.height - 1));
+  }
   private paneGeometry() {
-    return this.layout.panes.map((p) => ({
-      ...p,
-      left: this.plotLeft,
-      width: Math.max(1, p.width - this.plotLeft),
-    }));
+    return this.layout.panes.map(pane => {
+      const plotTop = this.compactHeaderTop(pane);
+      return {...pane,left:this.plotLeft,width:Math.max(1,pane.width-this.plotLeft),...(plotTop==null?{}:{plotTop})};
+    });
+  }
+  private paneClip(context: CanvasRenderingContext2D, pane: MarketPaneGeometry): void {
+    const top=this.compactHeaderTop(pane)??pane.top;
+    context.beginPath();context.rect(pane.left??0,top,pane.width,pane.height-(top-pane.top));context.clip();
+  }
+  private verticalPlotLine(context: CanvasRenderingContext2D,x:number):void {
+    if(this.compactHeaders){for(const pane of this.paneGeometry()){if(this.paneCollapsed(pane.id))continue;context.moveTo(x,this.compactHeaderTop(pane)??pane.top);context.lineTo(x,pane.top+pane.height);}return;}
+    context.moveTo(x,0);context.lineTo(x,this.height-TIME_AXIS_HEIGHT);
   }
   private volumePanes() {
     return this.paneGeometry().filter((pane) => this.panes
@@ -590,7 +605,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
         ];
     if (this.panes) {
       const focused=this.workspace?this.panes.find(p=>p.id===this.interactionState.maximizedPaneId&&p.visible!==false):undefined;
-      this.layout.setDefinitions(focused?[{...focused,collapsed:false,size:Math.max(.01,(this.requestedHeight-TIME_AXIS_HEIGHT)/100)}]:this.panes);
+      this.layout.setDefinitions(focused?[{...focused,collapsed:false,size:Math.max(.01,(this.requestedHeight-TIME_AXIS_HEIGHT)/100)}]:this.panes,this.compactHeaders?this.options.presentation?.paneHeaderHeights:undefined);
     }
     else this.layout.setPanes(paneIds);
     paneIds.forEach((id) => {
@@ -690,7 +705,8 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
         }
         if (pane) {
           context.beginPath();
-          context.rect(pane.left ?? 0, pane.top, pane.width, pane.height);
+          const clipTop=this.compactHeaderTop(pane)??pane.top;
+          context.rect(pane.left ?? 0,clipTop,pane.width,pane.height-(clipTop-pane.top));
           context.clip();
         }
         layer.draw(layerContext);
@@ -711,7 +727,9 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       const pane = paneById.get(id);
       if (pane) {
         const header = this.options.presentation?.paneHeaderHeights?.[id] ?? 28;
-        scale.setGeometry(
+        const compactTop=this.compactHeaderTop(pane);
+        if(compactTop!=null)scale.setGeometry(compactTop,pane.top+pane.height-compactTop-(pane.id==='price'?28:10));
+        else scale.setGeometry(
           pane.top +
             (this.panes
               ? id === "price"
@@ -926,7 +944,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     let previousLabelEnd=-Infinity;
     if(this.timeline){
       for(const tick of this.timeTicks){
-        context.beginPath();context.moveTo(tick.x+.5,0);context.lineTo(tick.x+.5,this.height-TIME_AXIS_HEIGHT);
+        context.beginPath();this.verticalPlotLine(context,tick.x+.5);
         if(this.options.presentation?.grid?.vertical!==false){context.globalAlpha=this.options.presentation?.grid?.opacity??1;context.stroke();context.globalAlpha=1;}
         context.fillText(tick.label,tick.left,this.height-9);
       }
@@ -935,8 +953,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
         this.plotLeft +
         ((this.width - this.axisWidth - this.plotLeft) * tick) / timeTickCount;
       context.beginPath();
-      context.moveTo(x + 0.5, 0);
-      context.lineTo(x + 0.5, this.height - TIME_AXIS_HEIGHT);
+      this.verticalPlotLine(context,x+0.5);
       if(this.options.presentation?.grid?.vertical!==false){context.globalAlpha=this.options.presentation?.grid?.opacity??1;context.stroke();context.globalAlpha=1;}
       const logical = this.timeScale.coordinateToLogical(x);
       const bar =
@@ -995,7 +1012,8 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       const width = Math.max(1, Math.min(12, this.timeScale.barSpacing * 0.7));
       context.save();
       context.beginPath();
-      context.rect(pane.left ?? 0, pane.top, pane.width, pane.height);
+      const clipTop=this.compactHeaderTop(pane)??pane.top;
+          context.rect(pane.left ?? 0,clipTop,pane.width,pane.height-(clipTop-pane.top));
       context.clip();
       visible.forEach((bar, offset) => {
         if (isMarketTimeInGap(bar.time, this.discontinuities)) return;
@@ -1048,7 +1066,8 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       if (!pane || this.paneCollapsed(pane.id)) return;
       context.save();
       context.beginPath();
-      context.rect(pane.left ?? 0, pane.top, pane.width, pane.height);
+      const clipTop=this.compactHeaderTop(pane)??pane.top;
+          context.rect(pane.left ?? 0,clipTop,pane.width,pane.height-(clipTop-pane.top));
       context.clip();
       if (
         !shadedPanes.has(pane.id) &&
@@ -1237,15 +1256,15 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
   private lineInspection(): MarketChartSnapshot['lineInspection'] {
     const marker=this.options.presentation?.crosshair?.lineMarker,pointer=this.linePointer,pane=this.paneGeometry().find(p=>p.id==='price'),scale=this.scales.get('price');
     if(!marker?.visible||this.options.presentation?.crosshair?.visible===false||this.chartType!=='line'||!pointer||!pane||!scale||this.paneCollapsed('price')||this.options.seriesRenderers?.some(r=>r.id==='line'))return null;
-    if(pointer.x<(pane.left??0)||pointer.x>(pane.left??0)+pane.width||pointer.y<pane.top||pointer.y>pane.top+pane.height)return null;
+    if(pointer.x<(pane.left??0)||pointer.x>(pane.left??0)+pane.width||pointer.y<(this.compactHeaderTop(pane)??pane.top)||pointer.y>pane.top+pane.height)return null;
     const axis=this.options.timeAxis,domain=axis?.mode==='calendar'?{from:axis.times[0],to:axis.times[axis.times.length-1]}:undefined;
     const point=lineInspectionPoint(this.store,pointer.x,t=>this.timeScale.timeToCoordinate(t),p=>scale.toCoordinate(p),this.discontinuities,domain);
-    return point&&point.y>=pane.top&&point.y<=pane.top+pane.height?point:null;
+    return point&&point.y>=(this.compactHeaderTop(pane)??pane.top)&&point.y<=pane.top+pane.height?point:null;
   }
   private drawLineInspection(context:CanvasRenderingContext2D):void {
     const point=this.lineInspection(),marker=this.options.presentation?.crosshair?.lineMarker,pane=this.paneGeometry().find(p=>p.id==='price');if(!point||!marker||!pane)return;
     const forced=globalThis.matchMedia?.('(forced-colors: active)').matches;
-    context.save();context.beginPath();context.rect(pane.left??0,pane.top,pane.width,pane.height);context.clip();context.setLineDash([]);context.globalAlpha=1;
+    context.save();this.paneClip(context,pane);context.setLineDash([]);context.globalAlpha=1;
     context.fillStyle=forced?'CanvasText':this.presentationColor(marker.fill,this.options.theme.primary);context.strokeStyle=forced?'Canvas':this.presentationColor(marker.stroke,this.options.theme.background);context.lineWidth=marker.strokeWidth??2;
     context.beginPath();context.arc(point.x,point.y,marker.radius??4,0,Math.PI*2);context.fill();context.stroke();context.restore();
   }
@@ -1255,7 +1274,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     const appearance=this.options.presentation?.crosshair;if(!inspection||appearance?.visible===false)return;
     const {x,y}=inspection.coordinates;
     context.strokeStyle=this.presentationColor(appearance?.color,this.options.theme.text);context.lineWidth=appearance?.lineWidth??1;context.globalAlpha=appearance?.opacity??.55;
-    context.setLineDash(appearance?.dash==="solid"?[]:appearance?.dash==="dotted"?[1,3]:[3,3]);context.beginPath();context.moveTo(x,0);context.lineTo(x,this.height-TIME_AXIS_HEIGHT);context.moveTo(this.plotLeft,y);context.lineTo(this.width-this.axisWidth,y);context.stroke();context.setLineDash([]);context.globalAlpha=1;
+    context.setLineDash(appearance?.dash==="solid"?[]:appearance?.dash==="dotted"?[1,3]:[3,3]);context.beginPath();this.verticalPlotLine(context,x);context.moveTo(this.plotLeft,y);context.lineTo(this.width-this.axisWidth,y);context.stroke();context.setLineDash([]);context.globalAlpha=1;
     if(appearance?.labels===false)return;
     const background=this.presentationColor(appearance?.labelBackground,this.options.theme.text),foreground=this.presentationColor(appearance?.labelColor,this.options.theme.background);
     context.font=(this.options.presentation?.axis?.fontSize??11)+"px ui-sans-serif, system-ui";
@@ -1282,6 +1301,12 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     const header=this.options.presentation?.paneHeaderHeights?.[pane.id]??28,minimum=pane.top+header+metrics.height/2+.5,maximum=pane.top+pane.height-metrics.height/2-.5;
     if(minimum>maximum)return null;
     return{paneId:pane.id,axisX:this.panes?.find(p=>p.id===pane.id)?.scaleSide==='left'?0:this.rightScaleX,y:Math.max(minimum,Math.min(maximum,inspection.coordinates.y)),text,metrics};
+  }
+
+  private inspectPointer(x:number,y:number):void {
+    const pane=this.compactHeaders?this.layout.paneAt(y):undefined,top=pane&&this.compactHeaderTop(pane);
+    if(pane&&(this.paneCollapsed(pane.id)||top!=null&&y<top)){if(this.crosshair||this.futureInspection||this.inspectionUnavailable)this.clearCrosshairPosition();return;}
+    this.updateCrosshair(x,y);
   }
 
   private updateCrosshair(
@@ -1384,7 +1409,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       zoom:(x,factor,metadata)=>{this.timeScale.zoomAt(x,factor);this.invalidate(true,metadata);},
       scale:(id,delta,pan,metadata)=>this.adjustPaneScale(id,delta,pan,metadata),
       resize:(boundary,delta,metadata)=>{const sizes=this.layout.resizeBoundary(boundary,delta);this.options.onPaneSizesChange?.(sizes,metadata);this.resize(this.width,this.requestedHeight);},
-      inspect:point=>this.updateCrosshair(point.x,point.y),
+      inspect:point=>this.inspectPointer(point.x,point.y),
       capture:id=>{try{this.canvas.setPointerCapture?.(id);}catch{/* Pointer was cancelled by the browser. */}},
       release:id=>{try{if(this.canvas.hasPointerCapture?.(id))this.canvas.releasePointerCapture(id);}catch{/* Capture already released. */}},
       scrollOwner:this.options.interactions?.scrollOwner,
@@ -1426,7 +1451,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     };
     if (event.pointerType === "touch")
       this.longPressTimer = setTimeout(
-        () => this.updateCrosshair(point.x, point.y),
+        () => this.inspectPointer(point.x, point.y),
         450,
       );
   };
@@ -1435,7 +1460,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     const explanation=this.referenceBadgeExplanations.find(box=>referencePoint.x>=box.left&&referencePoint.x<=box.right&&referencePoint.y>=box.top&&referencePoint.y<=box.bottom);
     this.canvas.title=explanation?.text??'';
     this.linePointer=this.pointerCoordinates(event);this.scheduler.invalidate();
-    if(this.workspace){const point=this.pointerCoordinates(event);if(!this.gestures?.move({...point,id:event.pointerId,clientX:event.clientX,clientY:event.clientY,touch:event.pointerType==='touch',shift:event.shiftKey})&&!this.dispatchLayerPointer('pointermove',event,point))this.updateCrosshair(point.x,point.y);return;}
+    if(this.workspace){const point=this.pointerCoordinates(event);if(!this.gestures?.move({...point,id:event.pointerId,clientX:event.clientX,clientY:event.clientY,touch:event.pointerType==='touch',shift:event.shiftKey})&&!this.dispatchLayerPointer('pointermove',event,point))this.inspectPointer(point.x,point.y);return;}
     const point = this.pointerCoordinates(event);
     if (this.pointers.has(event.pointerId))
       this.pointers.set(event.pointerId, point);
@@ -1478,7 +1503,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
       start.lastX = point.x;
       start.lastY = point.y;
       this.invalidate(start.axis!=="price"&&start.boundary<0,{source:"user",gesture:start.axis==="time"?"time-scale":"pan"});
-    } else this.updateCrosshair(point.x, point.y);
+    } else this.inspectPointer(point.x, point.y);
   };
   private handlePointerUp = (event: PointerEvent): void => {
     if(this.workspace){this.gestures?.up(event.pointerId);this.dispatchLayerPointer('pointerup',event,this.pointerCoordinates(event));return;}
@@ -1714,7 +1739,7 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
   private drawPriceReferences(context:CanvasRenderingContext2D):void {
     const pane=this.paneGeometry().find(p=>p.id==='price');if(!pane)return;
     const left=pane.left??0,right=left+pane.width,fontSize=this.options.presentation?.axis?.fontSize??11;
-    const top=pane.top+(this.options.presentation?.paneHeaderHeights?.price??(this.panes?28:0))+28;
+    const top=this.compactHeaderTop(pane)??pane.top+(this.options.presentation?.paneHeaderHeights?.price??(this.panes?28:0))+28;
     context.font=`${fontSize}px ui-sans-serif, system-ui`;
     const labels:Array<{top:number;bottom:number}>=[];
     this.positionedPriceReferences().forEach(({reference,y})=>{

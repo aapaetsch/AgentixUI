@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "react": "19.2.8",
+  "uiPeer": "0.2.0-beta.3-drawing-portals.1",
+  "records": [
+    {
+      "entry": "index",
+      "esmPreserved": 181,
+      "cjsPreserved": 181
+    },
+    {
+      "entry": "core",
+      "esmPreserved": 24,
+      "cjsPreserved": 24
+    },
+    {
+      "entry": "indicators",
+      "esmPreserved": 24,
+      "cjsPreserved": 24
+    },
+    {
+      "entry": "drawings",
+      "esmPreserved": 99,
+      "cjsPreserved": 99
+    },
+    {
+      "entry": "controls",
+      "esmPreserved": 1,
+      "cjsPreserved": 1
+    },
+    {
+      "entry": "workspace",
+      "esmPreserved": 7,
+      "cjsPreserved": 7
+    },
+    {
+      "entry": "overlays",
+      "esmPreserved": 9,
+      "cjsPreserved": 9
+    },
+    {
+      "format": "esm",
+      "ssr": true
+    },
+    {
+      "format": "cjs",
+      "ssr": true
+    }
+  ]
+}

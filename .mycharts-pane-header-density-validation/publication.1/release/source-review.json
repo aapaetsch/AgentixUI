@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "allowedChangedPaths": [
+    "charts-market/PANE-HEADER-DENSITY.md",
+    "charts-market/README.md",
+    "charts-market/package.json",
+    "charts-market/src/components/technical-chart-view/README.md",
+    "charts-market/src/components/technical-chart-view/agents.md",
+    "charts-market/src/components/technical-chart-view/index.tsx",
+    "charts-market/src/components/technical-chart-view/instrument-readout.tsx",
+    "charts-market/src/components/technical-chart-view/pane-header-density-fixture.tsx",
+    "charts-market/src/components/technical-chart-view/pane-header-density.stories.tsx",
+    "charts-market/src/components/technical-chart-view/pane-header-density.test.tsx",
+    "charts-market/src/components/technical-chart-view/study-legend.tsx",
+    "charts-market/src/core/presentation.ts",
+    "charts-market/src/core/types.ts",
+    "charts-market/src/drawings/agents.md",
+    "charts-market/src/drawings/drawing-layer.tsx",
+    "charts-market/src/engine/canvas-engine.ts",
+    "charts-market/src/engine/pane-layout.ts",
+    "docs/ROADMAP.md",
+    "package-lock.json"
+  ],
+  "baselineVersion": "0.1.0-beta.3-study-retention.2",
+  "sourceMapsBound": true,
+  "packageContentsVerified": true,
+  "dependencyApiPreserved": true
+}
