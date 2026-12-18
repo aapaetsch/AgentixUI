@@ -122,11 +122,11 @@ Composition follows the existing UI-kit primitives and the official [shadcn menu
 
 ## Earnings and inspection
 
-Pass an optional readonly `earnings` array of `TechnicalEarningsEvent` values. Each has `id` and `time`, with optional `label`, `session` (before-open, after-close, during-session or unknown), `estimated`, `reportedEps` and `estimatedEps`. For example:
+Pass an optional readonly `earnings` array of `TechnicalEarningsEvent` values. Each has `id` and `time`, with optional `label`, `session` (before-open, after-close, during-session or unknown), `estimated`, `reportedEps`, `estimatedEps` and `outcome?: "beat" | "miss" | "inline"`. The host supplies the outcome; the renderer never compares EPS. Beat uses the green positive theme token with ↑, miss the red negative token with ↓, and inline the neutral violet pin with =. Omitted or unrecognized runtime outcomes keep the original neutral E pin, even when EPS values are present. Outcome wording is shared by the accessible name, tooltip and dialog, and is appended only when the supplied label does not already contain that result. For example:
 
 ```tsx
 earnings={[
-  { id: "q2", time: "2026-08-06", label: "Q2 earnings", session: "after-close", reportedEps: 1.38, estimatedEps: 1.30 },
+  { id: "q2", time: "2026-08-06", label: "Q2 earnings", outcome: "beat", session: "after-close", reportedEps: 1.38, estimatedEps: 1.30 },
   { id: "q3", time: "2026-11-05", label: "Q3 earnings", estimated: true },
 ]}
 ```

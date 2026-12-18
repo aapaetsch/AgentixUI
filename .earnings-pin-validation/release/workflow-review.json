@@ -1,0 +1,5 @@
+{
+  "scope": "Retained established release CI and exact UI-peer consumer checks; scoped target, exact source/archive gate and one npm staging attempt for earnings prerelease only. No permission/token/auth-policy changes.",
+  "workflowSha256": "8a4ce89ebcbb09a089e2b4393e6a9f7e34116ae4b451323f8293c077755c8d40",
+  "helperSha256": "db1677ae23ef023ae363dc09096bcac9fc08c87b3131d6b4e887671920bc5f69"
+}

@@ -32,6 +32,7 @@ export type { TechnicalChartTheme } from "./scoped-theme";
 import {
   earningsBarTime,
   earningsDescription,
+  earningsOutcomePresentation,
   earningsPinLeft,
   type TechnicalEarningsEvent,
 } from "./earnings";
@@ -984,6 +985,7 @@ export const TechnicalChartView = React.forwardRef<
                       : chartRef.current?.coordinateForTime(anchor);
                   const pinLeft = earningsPinLeft(x, geometry);
                   if (pinLeft == null) return null;
+                  const outcome = earningsOutcomePresentation(event.outcome);
                   return (
                     <Tooltip key={event.id}>
                       <TooltipTrigger asChild>
@@ -994,7 +996,7 @@ export const TechnicalChartView = React.forwardRef<
                             earningsTriggerRef.current = click.currentTarget;
                             setEarningsOpen(true);
                           }}
-                          className="pointer-events-auto absolute z-20 flex size-6 items-center justify-center rounded-full border border-violet-400 bg-background text-xs font-semibold text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className={cn("pointer-events-auto absolute z-20 flex size-6 items-center justify-center rounded-full border bg-background text-xs font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", outcome.className)}
                           style={{
                             left: pinLeft,
                             width: 24,
@@ -1003,9 +1005,10 @@ export const TechnicalChartView = React.forwardRef<
                           }}
                         >
                           E
+                          {outcome.glyph ? <span aria-hidden="true" className="text-[0.625rem] leading-none">{outcome.glyph}</span> : null}
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent>
+                      <TooltipContent className="max-w-[calc(100vw-1rem)] whitespace-normal break-words">
                         {earningsDescription(event)}
                       </TooltipContent>
                     </Tooltip>

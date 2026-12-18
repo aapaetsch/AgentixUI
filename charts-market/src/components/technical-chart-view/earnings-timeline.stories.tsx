@@ -22,10 +22,18 @@ const fixtureEvents: readonly TechnicalEarningsEvent[] = [
   {id:"unanchored", time:times[20]+10*86400, label:"Unanchored future report", estimated:true},
 ];
 
-function Demo({theme="dark", compact=false}:{theme?:TechnicalChartTheme; compact?:boolean}) {
+const outcomeEvents: readonly TechnicalEarningsEvent[] = [
+  {...fixtureEvents[0], label:"Earnings · Beat", outcome:"beat", estimatedEps:1.2},
+  {id:"miss", time:times[4], barTime:times[4], label:"Miss report", outcome:"miss", reportedEps:0.8, estimatedEps:1.1, session:"after-close"},
+  {...fixtureEvents[1], label:"In line report", outcome:"inline", estimatedEps:1.25},
+  {id:"missing", time:times[14], barTime:times[14], label:"Missing EPS report", session:"unknown"},
+  fixtureEvents[2], fixtureEvents[3],
+];
+
+function Demo({theme="dark", compact=false, results=false}:{theme?:TechnicalChartTheme; compact?:boolean; results?:boolean}) {
   const api = React.useRef<MarketChartHandle>(null);
   const [calendar,setCalendar] = React.useState<readonly MarketTime[]>(times);
-  const [events,setEvents] = React.useState(fixtureEvents);
+  const [events,setEvents] = React.useState(results?outcomeEvents:fixtureEvents);
   const [height,setHeight] = React.useState(compact?280:540);
   const [state,setState] = React.useState(() => {
     const s = createTechnicalChartViewState("price-only");
@@ -71,3 +79,7 @@ export const Dark:Story={render:()=> <Demo/>};
 export const Light:Story={render:()=> <Demo theme="light"/>};
 export const CompactDark:Story={render:()=> <Demo compact/>};
 export const CompactLight:Story={render:()=> <Demo compact theme="light"/>};
+export const OutcomesDark:Story={render:()=> <Demo results/>};
+export const OutcomesLight:Story={render:()=> <Demo results theme="light"/>};
+export const OutcomesCompactDark:Story={render:()=> <Demo results compact/>};
+export const OutcomesCompactLight:Story={render:()=> <Demo results compact theme="light"/>};

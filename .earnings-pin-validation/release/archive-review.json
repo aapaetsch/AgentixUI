@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "version": "0.1.0-beta.3-earnings-outcome.1",
+  "nativeCjs": true,
+  "preservedExports": 181,
+  "outcomePublicType": true,
+  "peer": "0.2.0-beta.3-drawing-portals.1",
+  "packageMetadataOnlyVersionChanged": true,
+  "stagingArchiveHashGuard": true,
+  "sha256": "0ffe4920cc225e6b2407ad52e58c602f0582c099c338548a12e62ae1e472c6af",
+  "integrity": "sha512-qEV0Ew870a2meoytnuIOyBAxzBuwz7hSMdaJyuDxtAGqkNZRnA97hn/h8UW30U/yslT6H0gbEU0va8tNsY2Y3A==",
+  "nativeEsm": true
+}

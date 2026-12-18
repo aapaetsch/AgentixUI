@@ -1,0 +1,733 @@
+{
+  "status": "pass",
+  "version": "0.1.0-beta.3-earnings-outcome.1",
+  "ownerAuthorizedPublication": true,
+  "ownerAuthorizedExactAdoption": true,
+  "consumerOwner": "PortfolioTrackAndScreen",
+  "tests": {
+    "passed": 756,
+    "total": 756,
+    "failed": 0,
+    "files": 77,
+    "workers": 1,
+    "timeout": "default 5000ms"
+  },
+  "commands": {
+    "tests": [
+      {
+        "name": "full-market-tests",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\vitest\\vitest.mjs",
+          "run",
+          "--config",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-runner\\vitest.config.mts",
+          "--maxWorkers=1",
+          "--pool=threads",
+          "--reporter=verbose",
+          "--reporter=json",
+          "--outputFile=C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-runner\\full-market-tests.json"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI",
+        "status": 0,
+        "started": "2026-12-18T05:54:34.695Z",
+        "finished": "2026-12-18T06:10:54.141Z"
+      }
+    ],
+    "types": [
+      {
+        "name": "package-types",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\typescript\\bin\\tsc",
+          "--project",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market\\tsconfig.json",
+          "--noEmit"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI",
+        "status": 0,
+        "started": "2026-12-18T06:10:54.954Z",
+        "finished": "2026-12-18T06:11:09.990Z"
+      },
+      {
+        "name": "story-types",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\typescript\\bin\\tsc",
+          "--project",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-runner\\tsconfig.stories.json",
+          "--noEmit"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI",
+        "status": 0,
+        "started": "2026-12-18T06:11:09.994Z",
+        "finished": "2026-12-18T06:11:23.251Z"
+      }
+    ],
+    "build": [
+      {
+        "name": "package-build",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\tsup\\dist\\cli-default.js",
+          "--config",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market\\tsup.config.ts",
+          "--out-dir",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-dist"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market",
+        "status": 0,
+        "started": "2026-12-18T06:11:23.340Z",
+        "finished": "2026-12-18T06:12:08.176Z"
+      },
+      {
+        "name": "tailwind-build",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\tailwindcss\\lib\\cli.js",
+          "-c",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market\\tailwind.config.cjs",
+          "-i",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market\\src\\styles.css",
+          "-o",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-dist\\styles.css",
+          "--minify"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-source.2\\charts-market",
+        "status": 0,
+        "started": "2026-12-18T06:12:08.179Z",
+        "finished": "2026-12-18T06:12:10.628Z"
+      }
+    ],
+    "storybook": [
+      {
+        "name": "storybook-build",
+        "args": [
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\node_modules\\storybook\\bin\\index.cjs",
+          "build",
+          "--config-dir",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-runner\\storybook-config",
+          "--output-dir",
+          "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI\\.earnings-pin-validation\\release-runner\\storybook-static",
+          "--disable-telemetry",
+          "--quiet"
+        ],
+        "cwd": "C:\\Users\\aapae\\Documents\\Projects\\Aidans-React-UI",
+        "status": 0,
+        "started": "2026-12-18T06:12:10.701Z",
+        "finished": "2026-12-18T06:12:28.432Z"
+      }
+    ]
+  },
+  "exactPeer": "0.2.0-beta.3-drawing-portals.1",
+  "typesPassed": true,
+  "packageAndStylesPassed": true,
+  "storybookStories": [
+    {
+      "id": "market-charts-earnings-timeline--dark",
+      "name": "Dark"
+    },
+    {
+      "id": "market-charts-earnings-timeline--light",
+      "name": "Light"
+    },
+    {
+      "id": "market-charts-earnings-timeline--compact-dark",
+      "name": "Compact Dark"
+    },
+    {
+      "id": "market-charts-earnings-timeline--compact-light",
+      "name": "Compact Light"
+    },
+    {
+      "id": "market-charts-earnings-timeline--outcomes-dark",
+      "name": "Outcomes Dark"
+    },
+    {
+      "id": "market-charts-earnings-timeline--outcomes-light",
+      "name": "Outcomes Light"
+    },
+    {
+      "id": "market-charts-earnings-timeline--outcomes-compact-dark",
+      "name": "Outcomes Compact Dark"
+    },
+    {
+      "id": "market-charts-earnings-timeline--outcomes-compact-light",
+      "name": "Outcomes Compact Light"
+    }
+  ],
+  "strictPackedPublicEventConsumerPassed": true,
+  "archive": {
+    "status": "pass",
+    "version": "0.1.0-beta.3-earnings-outcome.1",
+    "nativeCjs": true,
+    "preservedExports": 181,
+    "outcomePublicType": true,
+    "peer": "0.2.0-beta.3-drawing-portals.1",
+    "packageMetadataOnlyVersionChanged": true,
+    "stagingArchiveHashGuard": true,
+    "sha256": "0ffe4920cc225e6b2407ad52e58c602f0582c099c338548a12e62ae1e472c6af",
+    "integrity": "sha512-qEV0Ew870a2meoytnuIOyBAxzBuwz7hSMdaJyuDxtAGqkNZRnA97hn/h8UW30U/yslT6H0gbEU0va8tNsY2Y3A==",
+    "nativeEsm": true
+  },
+  "browser": {
+    "records": [
+      {
+        "id": "market-charts-earnings-timeline--dark",
+        "pins": [
+          {
+            "text": "E",
+            "label": "First edge report · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Middle report · 2026-10-11",
+            "rect": {
+              "x": 592,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 583,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 1173,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 1164,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--light",
+        "pins": [
+          {
+            "text": "E",
+            "label": "First edge report · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Middle report · 2026-10-11",
+            "rect": {
+              "x": 592,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 583,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 1173,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 1164,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--compact-dark",
+        "pins": [
+          {
+            "text": "E",
+            "label": "First edge report · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Middle report · 2026-10-11",
+            "rect": {
+              "x": 132,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 123,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 253,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 244,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--compact-light",
+        "pins": [
+          {
+            "text": "E",
+            "label": "First edge report · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Middle report · 2026-10-11",
+            "rect": {
+              "x": 132,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 123,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 253,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 244,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--outcomes-dark",
+        "pins": [
+          {
+            "text": "E↑",
+            "label": "Earnings · Beat · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(87, 219, 164)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(87, 219, 164)"
+          },
+          {
+            "text": "E↓",
+            "label": "Miss report · 2026-10-05 · after close",
+            "rect": {
+              "x": 235,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 226,
+            "color": "rgb(244, 113, 146)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(244, 113, 146)"
+          },
+          {
+            "text": "E=",
+            "label": "In line report · 2026-10-11",
+            "rect": {
+              "x": 592,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 583,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Missing EPS report · 2026-10-15",
+            "rect": {
+              "x": 830,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 821,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 1173,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 1164,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [
+          10.386665227410768,
+          6.558364627068344
+        ],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--outcomes-light",
+        "pins": [
+          {
+            "text": "E↑",
+            "label": "Earnings · Beat · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(14, 124, 78)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(14, 124, 78)"
+          },
+          {
+            "text": "E↓",
+            "label": "Miss report · 2026-10-05 · after close",
+            "rect": {
+              "x": 235,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 226,
+            "color": "rgb(170, 24, 61)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(170, 24, 61)"
+          },
+          {
+            "text": "E=",
+            "label": "In line report · 2026-10-11",
+            "rect": {
+              "x": 592,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 583,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Missing EPS report · 2026-10-15",
+            "rect": {
+              "x": 830,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 821,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 1173,
+              "y": 552,
+              "width": 24,
+              "height": 24
+            },
+            "left": 1164,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [
+          5.2346301356903835,
+          7.223327268513845
+        ],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--outcomes-compact-dark",
+        "pins": [
+          {
+            "text": "E↑",
+            "label": "Earnings · Beat · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(87, 219, 164)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(87, 219, 164)"
+          },
+          {
+            "text": "E↓",
+            "label": "Miss report · 2026-10-05 · after close",
+            "rect": {
+              "x": 51,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 42,
+            "color": "rgb(244, 113, 146)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(244, 113, 146)"
+          },
+          {
+            "text": "E=",
+            "label": "In line report · 2026-10-11",
+            "rect": {
+              "x": 132,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 123,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Missing EPS report · 2026-10-15",
+            "rect": {
+              "x": 186,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 177,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 253,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 244,
+            "color": "rgb(248, 250, 252)",
+            "background": "rgb(18, 22, 33)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [
+          10.386665227410768,
+          6.558364627068344
+        ],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      },
+      {
+        "id": "market-charts-earnings-timeline--outcomes-compact-light",
+        "pins": [
+          {
+            "text": "E↑",
+            "label": "Earnings · Beat · 2026-10-01 · before open",
+            "rect": {
+              "x": 11,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 2,
+            "color": "rgb(14, 124, 78)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(14, 124, 78)"
+          },
+          {
+            "text": "E↓",
+            "label": "Miss report · 2026-10-05 · after close",
+            "rect": {
+              "x": 51,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 42,
+            "color": "rgb(170, 24, 61)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(170, 24, 61)"
+          },
+          {
+            "text": "E=",
+            "label": "In line report · 2026-10-11",
+            "rect": {
+              "x": 132,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 123,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Missing EPS report · 2026-10-15",
+            "rect": {
+              "x": 186,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 177,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          },
+          {
+            "text": "E",
+            "label": "Upcoming edge report · 2026-10-21 · Estimated date · after close",
+            "rect": {
+              "x": 253,
+              "y": 372,
+              "width": 24,
+              "height": 24
+            },
+            "left": 244,
+            "color": "rgb(15, 23, 41)",
+            "background": "rgb(255, 255, 255)",
+            "border": "rgb(167, 139, 250)"
+          }
+        ],
+        "contrast": [
+          5.2346301356903835,
+          7.223327268513845
+        ],
+        "tooltip": true,
+        "enter": true,
+        "space": true,
+        "click": true,
+        "focusRestored": true,
+        "overflow": false
+      }
+    ],
+    "errors": []
+  },
+  "helperLintPassed": true,
+  "sourceInputsPreserved": true,
+  "sourceInputsBindingSha256": "52e24bd178ab101235b72782a4c6bf5db30be664769ee711ba9f62e4e1bb9e92",
+  "initialSharedTreeQualification": "Prior shared tree763/764 concurrent test timeout; this isolated release suite756/756 default timeout1worker is the canonical clean release result."
+}

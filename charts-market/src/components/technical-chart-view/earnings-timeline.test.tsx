@@ -1,7 +1,7 @@
 import * as React from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TechnicalChartView } from ".";
+import { TechnicalChartView, type TechnicalChartTheme } from ".";
 import type { MarketChartHandle } from "../market-chart";
 import { createTechnicalChartViewState, marketTimeKey, type MarketTime, type OhlcBar } from "../../core";
 import type { TechnicalEarningsEvent } from "./earnings";
@@ -40,15 +40,48 @@ function state() {
   return value;
 }
 
-function fixture(api: React.RefObject<MarketChartHandle | null>, earnings = events, calendar: readonly MarketTime[] = times) {
+function fixture(api: React.RefObject<MarketChartHandle | null>, earnings = events, calendar: readonly MarketTime[] = times, theme?: TechnicalChartTheme) {
   return <TechnicalChartView chartApiRef={api} symbol="SYNTHETIC" interval="1D" data={bars}
-    earnings={earnings} timeAxis={{mode:"calendar", times:calendar}} state={state()} onStateChange={() => {}}
+    earnings={earnings} theme={theme} timeAxis={{mode:"calendar", times:calendar}} state={state()} onStateChange={() => {}}
     calculationMode="supplied" calculationIdentity="synthetic-earnings" dataIdentity="synthetic-earnings"
     features={{header:false, commands:false, drawingRail:false, footer:false}}
     appearance={{height:300, legends:"compact"}} />;
 }
 
 describe("native earnings timeline", () => {
+  it.each(['light','dark'] as const)('preserves supplied outcomes, missing EPS, neutral estimates and dialog focus in %s', async theme => {
+    const api = React.createRef<MarketChartHandle>();
+    const supplied: readonly TechnicalEarningsEvent[] = [
+      {...events[0],label:'Earnings · Beat',outcome:'beat',reportedEps:0,estimatedEps:10},
+      {...events[1],outcome:'miss'},
+      {...events[2],outcome:'inline'},
+      {...events[3],estimated:true},
+    ];
+    const view = render(fixture(api,supplied,times,theme));
+    const beat = await screen.findByRole('button',{name:/Earnings · Beat/});
+    expect(beat.textContent).toBe('E↑');
+    expect(beat).toHaveClass('text-[hsl(var(--positive))]');
+    const miss=screen.getByRole('button',{name:/Middle report/});
+    expect(miss.textContent).toBe('E↓');
+    expect(miss).toHaveClass('text-[hsl(var(--negative))]');
+    const inline=screen.getByRole('button',{name:/Upcoming report/});
+    expect(inline.textContent).toBe('E=');
+    expect(inline).toHaveClass('border-violet-400');
+    expect(inline).toHaveAccessibleName(/Estimated date · after close · In line/);
+    for(const pin of [beat,inline]) {
+      const pane=api.current!.getSnapshot()!.panes[0];
+      expect(parseFloat(pin.style.left)).toBeGreaterThanOrEqual((pane.left??0)+2);
+      expect(parseFloat(pin.style.left)+24).toBeLessThanOrEqual((pane.left??0)+pane.width-2);
+    }
+    fireEvent.click(miss);
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Reported EPS: — · Estimated EPS: —');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Middle report · 2026-10-07 · Miss');
+    fireEvent.keyDown(screen.getByRole('dialog'),{key:'Escape'});
+    await waitFor(()=>expect(miss).toHaveFocus());
+    view.rerender(fixture(api,events,times,theme));
+    expect(screen.getByRole('button',{name:/First report/}).textContent).toBe('E');
+    expect(screen.getByRole('button',{name:/First report/})).toHaveClass('border-violet-400');
+  });
   it("renders fitted first, middle and future calendar-edge pins, with unchanged economic anchors", async () => {
     const source = JSON.stringify(bars), api = React.createRef<MarketChartHandle>();
     render(fixture(api));

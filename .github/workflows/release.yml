@@ -56,9 +56,9 @@ jobs:
         run: |
           MODE="publish"
           case "$GITHUB_REF_NAME" in
-            charts-market-stage-v0.1.0-beta.3-study-retention.2)
+            charts-market-stage-v0.1.0-beta.3-earnings-outcome.1)
               PACKAGE_PATH="charts-market/package.json"
-              TAG_VERSION="0.1.0-beta.3-study-retention.2"
+              TAG_VERSION="0.1.0-beta.3-earnings-outcome.1"
               TARGETS="market"
               MODE="stage"
               ;;
@@ -142,7 +142,7 @@ jobs:
 
       - name: Prepare exact published UI peer for market consumer
         id: market_peer
-        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-earnings-outcome.1'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
@@ -187,14 +187,14 @@ jobs:
 
       # Retain every existing check. This scoped successor publishes the reviewed bytes,
       # bound to the checked-out source, rather than a platform-dependent repack.
-      - name: Verify reviewed study retention archive
-        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
+      - name: Verify reviewed earnings outcome archive
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-earnings-outcome.1'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
           const sha=(bytes,algorithm='sha256',encoding='hex')=>crypto.createHash(algorithm).update(bytes).digest(encoding);
-          const dir='.mycharts-study-retention-validation/release.2',raw=fs.readFileSync(dir+'/receipt.json');
-          assert.equal(sha(raw),'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f');
+          const dir='.earnings-pin-validation/release',raw=fs.readFileSync(dir+'/receipt.json');
+          assert.equal(sha(raw),'a0b16485e893c48b652e57bed16003599236594898e5b369d06c6c2ffafd830b');
           const receipt=JSON.parse(raw);
           assert.equal(receipt.name,'aapaetsch-charts-market');
           assert.equal(receipt.version,require('./charts-market/package.json').version);
@@ -215,7 +215,7 @@ jobs:
           fs.copyFileSync(archive,'.icon-validation/artifacts/'+receipt.filename);
           const evidencePath='docs/evidence/icons-artifacts.json',evidence=JSON.parse(fs.readFileSync(evidencePath));
           const item=evidence.packages.find(item=>item.name===receipt.name);assert(item);
-          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f'});
+          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'a0b16485e893c48b652e57bed16003599236594898e5b369d06c6c2ffafd830b'});
           fs.writeFileSync(evidencePath,JSON.stringify(evidence,null,2)+'\n');
           console.log(JSON.stringify({version:receipt.version,sha256:receipt.sha256,integrity:receipt.integrity,sourceVerified:true}));
           NODE
@@ -286,7 +286,7 @@ jobs:
 
       - name: Stage reviewed market archive for owner 2FA approval
         if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage'
-        run: node .mycharts-study-retention-validation/stage-reviewed-retention.2.cjs
+        run: node .earnings-pin-validation/stage-reviewed-earnings.cjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -294,7 +294,7 @@ jobs:
         if: always() && steps.release.outputs.mode == 'stage'
         uses: actions/upload-artifact@v4
         with:
-          name: study-retention-owner-approval
-          path: .mycharts-study-retention-validation/stage-evidence.2/*
+          name: earnings-outcome-owner-approval
+          path: .earnings-pin-validation/stage-evidence/*
           include-hidden-files: true
           if-no-files-found: warn
