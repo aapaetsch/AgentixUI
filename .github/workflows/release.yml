@@ -152,6 +152,41 @@ jobs:
       - name: Freeze release archives and integrity evidence
         run: npm run evidence:icons
 
+      # Retain every existing check. This scoped successor publishes the reviewed bytes,
+      # bound to the checked-out source, rather than a platform-dependent repack.
+      - name: Verify reviewed study retention archive
+        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.1'
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const sha=(bytes,algorithm='sha256',encoding='hex')=>crypto.createHash(algorithm).update(bytes).digest(encoding);
+          const dir='.mycharts-study-retention-validation/release',raw=fs.readFileSync(dir+'/receipt.json');
+          assert.equal(sha(raw),'c894fbe61dc02d5e26c1def51f1f3bd85483d6135dfcdc3a5aed38ba5515f680');
+          const receipt=JSON.parse(raw);
+          assert.equal(receipt.name,'aapaetsch-charts-market');
+          assert.equal(receipt.version,require('./charts-market/package.json').version);
+          assert.equal(process.env.GITHUB_REF_NAME,'charts-market-v'+receipt.version);
+          cp.execFileSync('git',['merge-base','--is-ancestor',receipt.baseline.sourceCommit,'HEAD']);
+          for(const [file,digest]of Object.entries(receipt.sourceHashes)){
+            assert(!file.includes('..')&&!file.startsWith('/')&&!fs.lstatSync(file).isSymbolicLink(),file);
+            assert.equal(sha(Buffer.from(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n'))),digest,file);
+          }
+          assert.equal(sha(fs.readFileSync(dir+'/reviewed-source.tar.gz')),receipt.sourceSha256);
+          const archive=dir+'/'+receipt.filename,bytes=fs.readFileSync(archive);
+          assert.equal(bytes.length,receipt.size);assert.equal(sha(bytes),receipt.sha256);
+          assert.equal('sha512-'+sha(bytes,'sha512','base64'),receipt.integrity);
+          const members=cp.execFileSync('tar',['-tzf',archive],{encoding:'utf8'}).trim().split('\n').sort();
+          assert.deepEqual(members,receipt.files.map(item=>'package/'+item.path).sort());
+          const metadata=JSON.parse(cp.execFileSync('tar',['-xOzf',archive,'package/package.json'],{encoding:'utf8'}));
+          assert.equal(metadata.version,receipt.version);assert.deepEqual(metadata.exports,require('./charts-market/package.json').exports);
+          fs.copyFileSync(archive,'.icon-validation/artifacts/'+receipt.filename);
+          const evidencePath='docs/evidence/icons-artifacts.json',evidence=JSON.parse(fs.readFileSync(evidencePath));
+          const item=evidence.packages.find(item=>item.name===receipt.name);assert(item);
+          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'c894fbe61dc02d5e26c1def51f1f3bd85483d6135dfcdc3a5aed38ba5515f680'});
+          fs.writeFileSync(evidencePath,JSON.stringify(evidence,null,2)+'\n');
+          console.log(JSON.stringify({version:receipt.version,sha256:receipt.sha256,integrity:receipt.integrity,sourceVerified:true}));
+          NODE
+
       - name: Save exact release archives
         uses: actions/upload-artifact@v4
         with:

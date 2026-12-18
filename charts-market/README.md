@@ -202,3 +202,8 @@ last tool; chevrons only open menus. `DrawingToolbar` defaults are unchanged.
 See [DrawingSidebar API and controlled composition](DRAWING-SIDEBAR.md)
 for exact props/types, allowed tools, controlled/local memory, history callbacks,
 read-only behavior, theme/portal boundaries and synthetic Storybook examples.
+
+
+### Supplied study retention
+
+Configured studies survive controlled interval/range and dataset updates. User study edits carry `metadata.source="user"`. Periods count bars of the selected chart interval (200 Daily/1h/Weekly = 200 daily/hourly/weekly bars). See [STUDY-RETENTION.md](./STUDY-RETENTION.md).

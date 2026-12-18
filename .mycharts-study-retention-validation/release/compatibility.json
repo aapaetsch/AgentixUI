@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "entries": [
+    {
+      "entry": "index",
+      "cjsExportsPreserved": 181,
+      "esmExportsPreserved": 181
+    },
+    {
+      "entry": "core",
+      "cjsExportsPreserved": 24,
+      "esmExportsPreserved": 24
+    },
+    {
+      "entry": "indicators",
+      "cjsExportsPreserved": 24,
+      "esmExportsPreserved": 24
+    },
+    {
+      "entry": "drawings",
+      "cjsExportsPreserved": 99,
+      "esmExportsPreserved": 99
+    },
+    {
+      "entry": "overlays",
+      "cjsExportsPreserved": 9,
+      "esmExportsPreserved": 9
+    },
+    {
+      "entry": "controls",
+      "cjsExportsPreserved": 1,
+      "esmExportsPreserved": 1
+    },
+    {
+      "entry": "workspace",
+      "cjsExportsPreserved": 7,
+      "esmExportsPreserved": 7
+    }
+  ]
+}

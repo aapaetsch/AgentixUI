@@ -353,6 +353,7 @@ export const TechnicalChartView = React.forwardRef<
   const unifiedReadout=instrumentReadout!==undefined;
   const instrumentEvidence=useInstrumentEvidence(instrumentReadout?.exactValues,data,dataIdentity??hostCalculationIdentity??'',accepted.revision,accepted.receipt?.status);
   const calculationIdentity=accepted.revision!=null&&accepted.revision<0?undefined:hostCalculationIdentity&&accepted.revision!=null?marketDataCalculationIdentity(hostCalculationIdentity,accepted.revision,dataIdentity??hostCalculationIdentity):hostCalculationIdentity;
+  const studyPeriodHelpId = React.useId();
   const rootRef = React.useRef<HTMLDivElement>(null);
   const paneMenuFocus=React.useRef<HTMLElement|undefined>(undefined);
   if(paneMenu?.returnFocus)paneMenuFocus.current=paneMenu.returnFocus;
@@ -665,6 +666,7 @@ export const TechnicalChartView = React.forwardRef<
       },
       "indicator-add",
       instanceId,
+      {source: "user"},
     );
     setPanel(null);
   };
@@ -679,6 +681,7 @@ export const TechnicalChartView = React.forwardRef<
       },
       "indicator-remove",
       instanceId,
+      {source: "user"},
     );
   const setScaleMode = (mode: MarketScaleMode) => {
     if(mode==='logarithmic'&&!allowLogScale)return;
@@ -2294,12 +2297,16 @@ export const TechnicalChartView = React.forwardRef<
                       },
                       "indicator-settings",
                       study.id,
+                      {source: "user"},
                     )
                   }
                 >
                   {study.visible ? <Eye /> : <EyeOff />}
                   {study.visible ? "Hide study" : "Show study"}
                 </Button>
+                <p id={studyPeriodHelpId} className="text-muted-foreground">
+                  Periods count bars of the selected chart interval: 200 on Daily, 1h or Weekly means 200 daily, hourly or weekly bars.
+                </p>
                 {Object.entries(study.parameters)
                   .filter(
                     (entry): entry is [string, number] =>
@@ -2313,6 +2320,7 @@ export const TechnicalChartView = React.forwardRef<
                         type="number"
                         min={1}
                         value={value}
+                        aria-describedby={studyPeriodHelpId}
                         onChange={(e) =>
                           emit(
                             {
@@ -2333,6 +2341,7 @@ export const TechnicalChartView = React.forwardRef<
                             },
                             "indicator-settings",
                             study.id,
+                            {source: "user"},
                           )
                         }
                       />
