@@ -18,6 +18,7 @@ on:
       - "v*"
       - "charts-v*"
       - "charts-market-v*"
+      - "charts-market-stage-v*"
       - "icons-v*"
 
 permissions:
@@ -46,14 +47,21 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22.17.0"
+          node-version: ${{ startsWith(github.ref_name, 'charts-market-stage-v') && '22.22.2' || '22.17.0' }}
           cache: npm
           registry-url: "https://registry.npmjs.org/"
 
       - name: Resolve release targets
         id: release
         run: |
+          MODE="publish"
           case "$GITHUB_REF_NAME" in
+            charts-market-stage-v0.1.0-beta.3-study-retention.2)
+              PACKAGE_PATH="charts-market/package.json"
+              TAG_VERSION="0.1.0-beta.3-study-retention.2"
+              TARGETS="market"
+              MODE="stage"
+              ;;
             icons-v*)
               PACKAGE_PATH="icons/package.json"
               TAG_VERSION="${GITHUB_REF_NAME#icons-v}"
@@ -88,6 +96,8 @@ jobs:
             exit 1
           fi
           echo "targets=${TARGETS}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "mode=${MODE}" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: npm ci
@@ -132,7 +142,7 @@ jobs:
 
       - name: Prepare exact published UI peer for market consumer
         id: market_peer
-        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.2'
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
@@ -178,7 +188,7 @@ jobs:
       # Retain every existing check. This scoped successor publishes the reviewed bytes,
       # bound to the checked-out source, rather than a platform-dependent repack.
       - name: Verify reviewed study retention archive
-        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.2'
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
@@ -188,7 +198,7 @@ jobs:
           const receipt=JSON.parse(raw);
           assert.equal(receipt.name,'aapaetsch-charts-market');
           assert.equal(receipt.version,require('./charts-market/package.json').version);
-          assert.equal(process.env.GITHUB_REF_NAME,'charts-market-v'+receipt.version);
+          assert(['charts-market-v'+receipt.version,'charts-market-stage-v'+receipt.version].includes(process.env.GITHUB_REF_NAME));
           cp.execFileSync('git',['merge-base','--is-ancestor',receipt.baseline.sourceCommit,'HEAD']);
           for(const [file,digest]of Object.entries(receipt.sourceHashes)){
             assert(!file.includes('..')&&!file.startsWith('/')&&!fs.lstatSync(file).isSymbolicLink(),file);
@@ -269,7 +279,22 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish market charts
-        if: steps.unpublished.outputs.market == 'true'
+        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode != 'stage'
         run: npm publish .icon-validation/artifacts/aapaetsch-charts-market-*.tgz --provenance --access public --tag beta
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Stage reviewed market archive for owner 2FA approval
+        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage'
+        run: node .mycharts-study-retention-validation/stage-reviewed-retention.2.cjs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Save owner-approval staging receipt
+        if: always() && steps.release.outputs.mode == 'stage'
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-retention-owner-approval
+          path: .mycharts-study-retention-validation/stage-evidence.2/*
+          include-hidden-files: true
+          if-no-files-found: warn

@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "mode": "Read-only review; helper imported only; main/stage/network/upload never executed",
+  "workflowSha256": "cbc5685ff0054555baa18b98219558c1c3141c2fbef7603016435fe0b71b29e9",
+  "helperSha256": "f5ea387e012c620f590f55b487d2c44449c1e4b83e441be3a68bcd22335f839a",
+  "permissionsUnchanged": true,
+  "originalQualityGatesPreserved": 14,
+  "actionPinsPreserved": true,
+  "normalRuntime": "22.17.0",
+  "stageRuntime": "22.22.2",
+  "yamlSyntax": "pass",
+  "shellSyntax": "pass",
+  "embeddedJavaScriptSyntax": [
+    "Prepare exact published UI peer for market consumer",
+    "Verify reviewed study retention archive"
+  ],
+  "helperSyntax": "pass",
+  "archiveTests": {
+    "valid": 1,
+    "rejected": 3
+  },
+  "parserTests": {
+    "valid": 3,
+    "rejected": 8
+  },
+  "cliPathTests": {
+    "valid": 2,
+    "rejected": 8
+  },
+  "singleStagePublishCall": true,
+  "noFinalApprovalOrRejection": true,
+  "noHelperRetryLoop": true,
+  "sourceBindingsVerified": 240,
+  "distBindingsVerified": 61,
+  "releaseFileHashes": {
+    "receipt.json": "6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f",
+    "reviewed-source.tar.gz": "2ed6d3ad2b8df644a8cb4003be7f88c934026c3a08ca40ab5f3538b3e94e5703",
+    "aapaetsch-charts-market-0.1.0-beta.3-study-retention.2.tgz": "204aaddc143ecc690402d699348bac397657c9d58977b0ff0fc568b1b5a1bd92"
+  },
+  "qualification": "npm internal HTTP behavior is not exercised by static review; helper has one stage-publish invocation and no retry/final approval path.",
+  "helperLint": "pass"
+}
