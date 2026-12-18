@@ -214,3 +214,5 @@ See ../../../PRICE-SERIES-THICKNESS.md and the Price series thickness stories.
 ### Study retention and periods
 
 Controlled definitions remain authoritative across supplied loading, warmup, unavailable and rejected results. Actual indicator add/settings/remove transactions carry `source: "user"`. A period counts bars of the selected interval, never calendar days independently of that interval. See [STUDY-RETENTION.md](../../../STUDY-RETENTION.md).
+
+Compact unified headers: `appearance.paneHeaderDensity='compact'` applies with `instrumentReadout`; fine/coarse controls use 28/44px at a 16px root font, natural text wraps, measured heights drive plot allocation including collapsed panes. Omission/default and non-unified Board geometry are preserved. See [density API and compatibility](../../../PANE-HEADER-DENSITY.md).

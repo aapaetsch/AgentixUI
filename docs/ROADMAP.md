@@ -128,3 +128,5 @@ OHLC tick-width release staging (2026-11-19): source commit `a79be92` pushed; im
 ✅ Existing retention contract covered for SMA 200, RSI/MACD/ADX and null warmup; explicit user add/settings/remove origins and selected-interval bar wording. Cumulative sidebar beta API preserved; synthetic desktop/narrow loading, success, insufficient and host-stale stories. No component count change.
 
 Release verification: use the exact published drawing-portals.1 UI peer for the strict React 18 market consumer. Failed .1 tag/archive retained; no dependency-floor weakening or check bypass.
+
+- Prepared compact pane-header density successor .2 on earnings-outcome.1, preserving supplied outcome pins, study retention and existing peers. Publication and product adoption pending exact owner approval.

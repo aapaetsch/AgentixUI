@@ -207,3 +207,16 @@ read-only behavior, theme/portal boundaries and synthetic Storybook examples.
 ### Supplied study retention
 
 Configured studies survive controlled interval/range and dataset updates. User study edits carry `metadata.source="user"`. Periods count bars of the selected chart interval (200 Daily/1h/Weekly = 200 daily/hourly/weekly bars). See [STUDY-RETENTION.md](./STUDY-RETENTION.md).
+
+### Compact unified pane headers
+
+With `instrumentReadout`, opt in to `appearance.paneHeaderDensity='compact'` for 28px fine-pointer controls and 44px coarse-pointer controls at a 16px root font. `paneHeaderDensity` accepts `'default' | 'compact'`; omitted/default and non-unified Board geometry stay compatible.
+
+```tsx
+<TechnicalChartView {...chartProps}
+  instrumentReadout={{ name: 'Synthetic Instruments', period: '1D', currency: 'USD' }}
+  appearance={{ height: 540, paneHeaderDensity: 'compact' }}
+/>
+```
+
+Text sizes stay unchanged and long identity/study captions wrap. Complete measured headers drive scales, grid, clips, reference labels, pointer inspection and runtime pane minima, including collapsed touch headers. Hosts must honor the existing overflow feedback for tall wrapped content. Saved weights, viewport and supplied-result identities are unchanged. Menu/earnings focus return and workspace keyboard/drag controls remain available. The complete source guide is `charts-market/PANE-HEADER-DENSITY.md` in the repository; this README carries the API in the package archive.

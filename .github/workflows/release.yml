@@ -56,9 +56,15 @@ jobs:
         run: |
           MODE="publish"
           case "$GITHUB_REF_NAME" in
-            charts-market-stage-v0.1.0-beta.3-earnings-outcome.1)
+            charts-market-stage-v0.1.0-beta.3-pane-header-density.2)
               PACKAGE_PATH="charts-market/package.json"
-              TAG_VERSION="0.1.0-beta.3-earnings-outcome.1"
+              TAG_VERSION="0.1.0-beta.3-pane-header-density.2"
+              TARGETS="market"
+              MODE="stage"
+              ;;
+            charts-market-stage-v0.1.0-beta.3-study-retention.2)
+              PACKAGE_PATH="charts-market/package.json"
+              TAG_VERSION="0.1.0-beta.3-study-retention.2"
               TARGETS="market"
               MODE="stage"
               ;;
@@ -142,7 +148,7 @@ jobs:
 
       - name: Prepare exact published UI peer for market consumer
         id: market_peer
-        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-earnings-outcome.1'
+        if: steps.release.outputs.targets == 'market' && (steps.release.outputs.version == '0.1.0-beta.3-study-retention.2' || steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2')
         run: |
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
@@ -187,14 +193,14 @@ jobs:
 
       # Retain every existing check. This scoped successor publishes the reviewed bytes,
       # bound to the checked-out source, rather than a platform-dependent repack.
-      - name: Verify reviewed earnings outcome archive
-        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-earnings-outcome.1'
+      - name: Verify reviewed study retention archive
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
           const sha=(bytes,algorithm='sha256',encoding='hex')=>crypto.createHash(algorithm).update(bytes).digest(encoding);
-          const dir='.earnings-pin-validation/release',raw=fs.readFileSync(dir+'/receipt.json');
-          assert.equal(sha(raw),'a0b16485e893c48b652e57bed16003599236594898e5b369d06c6c2ffafd830b');
+          const dir='.mycharts-study-retention-validation/release.2',raw=fs.readFileSync(dir+'/receipt.json');
+          assert.equal(sha(raw),'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f');
           const receipt=JSON.parse(raw);
           assert.equal(receipt.name,'aapaetsch-charts-market');
           assert.equal(receipt.version,require('./charts-market/package.json').version);
@@ -215,10 +221,14 @@ jobs:
           fs.copyFileSync(archive,'.icon-validation/artifacts/'+receipt.filename);
           const evidencePath='docs/evidence/icons-artifacts.json',evidence=JSON.parse(fs.readFileSync(evidencePath));
           const item=evidence.packages.find(item=>item.name===receipt.name);assert(item);
-          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'a0b16485e893c48b652e57bed16003599236594898e5b369d06c6c2ffafd830b'});
+          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f'});
           fs.writeFileSync(evidencePath,JSON.stringify(evidence,null,2)+'\n');
           console.log(JSON.stringify({version:receipt.version,sha256:receipt.sha256,integrity:receipt.integrity,sourceVerified:true}));
           NODE
+
+      - name: Verify reviewed compact pane-header archive
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
+        run: node .mycharts-pane-header-density-validation/adoption.1/verify-reviewed-density.cjs
 
       - name: Save exact release archives
         uses: actions/upload-artifact@v4
@@ -285,16 +295,31 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Stage reviewed market archive for owner 2FA approval
-        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage'
-        run: node .earnings-pin-validation/stage-reviewed-earnings.cjs
+        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-study-retention.2'
+        run: node .mycharts-study-retention-validation/stage-reviewed-retention.2.cjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Stage compact pane headers for owner 2FA approval
+        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
+        run: node .mycharts-pane-header-density-validation/adoption.1/stage-reviewed-density.cjs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Save compact-header owner-approval staging receipt
+        if: always() && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pane-header-density-owner-approval
+          path: .mycharts-pane-header-density-validation/adoption.1/stage-evidence/*
+          include-hidden-files: true
+          if-no-files-found: warn
 
       - name: Save owner-approval staging receipt
         if: always() && steps.release.outputs.mode == 'stage'
         uses: actions/upload-artifact@v4
         with:
-          name: earnings-outcome-owner-approval
-          path: .earnings-pin-validation/stage-evidence/*
+          name: study-retention-owner-approval
+          path: .mycharts-study-retention-validation/stage-evidence.2/*
           include-hidden-files: true
           if-no-files-found: warn

@@ -17,6 +17,10 @@ export interface MarketTimelinePresentation {
 
 /** Runtime presentation only; deliberately outside the version-1 saved document. */
 export interface MarketChartPresentation {
+  /** Unified instrument headers only: 28px fine-pointer controls, 44px coarse-pointer
+   * controls and naturally wrapped text. Omitted/default preserves existing geometry.
+   * Runtime presentation only; non-unified Board geometry remains unchanged. */
+  paneHeaderDensity?: 'default' | 'compact';
   /** Combined price-pane header already contains OHLC; omit the legacy extra readout allocation. */
   ohlcInPaneHeader?:boolean;
   /** Runtime measured pane chrome, in CSS pixels. Does not change saved panes or economic viewports. */

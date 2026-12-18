@@ -1,6 +1,6 @@
 {
   "name": "aapaetsch-charts-market",
-  "version": "0.1.0-beta.3-earnings-outcome.1",
+  "version": "0.1.0-beta.3-pane-header-density.2",
   "description": "Modular, accessible technical-market charts for Agentix applications",
   "author": "Aidan Paetsch",
   "repository": {
@@ -45,7 +45,8 @@
     "DRAWING-ALERT-ACTION.md",
     "DRAWING-TOOL-FAMILIES.md",
     "DRAWING-SIDEBAR.md",
-    "STUDY-RETENTION.md"
+    "STUDY-RETENTION.md",
+    "PANE-HEADER-DENSITY.md"
   ],
   "exports": {
     ".": {

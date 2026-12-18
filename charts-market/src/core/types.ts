@@ -83,6 +83,8 @@ export interface MarketCrosshairSnapshot {
 }
 
 export interface MarketPaneGeometry {
+  /** Measured runtime plot edge for opt-in compact pane headers; never saved. */
+  plotTop?: number;
   left?: number;
   id: string;
   top: number;

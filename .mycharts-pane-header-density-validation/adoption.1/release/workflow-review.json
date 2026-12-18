@@ -1,0 +1,12 @@
+{
+  "status": "reviewed local proposal; not pushed",
+  "workflowSha256": "83d14623f489f072dde6abeb96f4e7d2e65ee2834b3f7014868b135c7f8a7638",
+  "stageHelperSha256": "6ee6e13773194b53033e5e70fd098d41e52d9b3f022e112b5cf0faded399cc5d",
+  "verifierSha256": "8b545cb0b1b9df90e0d2439048c3a9becdd9d8fa168f049bad9b5790aca03dad",
+  "receiptSha256": "0d926338b4cb8bc079b7984b9a56ec098d65e3833a9d53326853507d231d5e64",
+  "preservedAllOriginalSteps": true,
+  "onlyCurrentStagingTag": true,
+  "oneStageAttempt": true,
+  "requiredOwnerApproval": true,
+  "knownBaselineUnion": true
+}

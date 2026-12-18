@@ -241,7 +241,7 @@ export function DrawingLayer({ editor,drawingToolProfile,editable=true,interval,
   const contexts = React.useMemo(() => {
     void coordinateRevision;
     const pane=myCharts&&clipToPricePane?engine.getSnapshot?.().panes.find(item=>item.id==='price'):undefined;
-    const top=pane?.top??0;
+    const top=pane?.plotTop??pane?.top??0;
     const plotBounds=pane?{left:pane.left,top,width:pane.width,height:pane.height-(top-pane.top)}:{top,...bounds};
     return new Map(displayedDrawings.map((drawing) => {
     const projectedPoints=myCharts?drawing.points.slice(0,myChartsMaximumAnchors(drawing)??drawing.points.length):drawing.points;
@@ -368,7 +368,7 @@ export function DrawingLayer({ editor,drawingToolProfile,editable=true,interval,
     const hitAt = (point: DrawingCoordinate) => isGapCoordinate(point.x)||myCharts&&(point.x<left||point.x>right||point.y<top||point.y>bottom) ? null : hitTestDrawings({ point, drawings: displayedDrawings.filter(d=>drawingVisibleAtInterval(d,interval)), selectedDrawingIds: selectedSet, tools: normalizedTools, renderers, contexts, minimumTolerance: settings.hitTolerance });
     const finishTool = () => { if (!settings.keepDrawingMode) onActiveToolComplete?.(); };
     const plot=clipToPricePane?engine.getSnapshot().panes.find(pane=>pane.id==='price'):undefined;
-    const left=plot?.left??0,top=plot?.top??0;
+    const left=plot?.left??0,top=plot?.plotTop??plot?.top??0;
     const right=left+(plot?.width??bounds.width),bottom=plot?plot.top+plot.height:bounds.height;
     const placementIsCurrent=()=>currentPlacementBinding.current===placementBinding&&!placementUnavailable;
     const finishDraft=()=>{
@@ -405,7 +405,7 @@ export function DrawingLayer({ editor,drawingToolProfile,editable=true,interval,
       if (myCharts&&event.isPrimary===false&&(gestureRef.current||multiClickDraftRef.current)) {cancelGesture();return;}
       if (event.button !== 0 || event.isPrimary === false) return;
       if (event.target instanceof Element && event.target.closest('button,input,select,textarea,[role="separator"],[role="menuitem"],[data-chart-pane-header]')) return;
-      if (clipToPricePane) { const pane=engine.getSnapshot().panes.find(p=>p.id==='price'); const point=localCoordinate(event); if(!pane || point.y<pane.top || point.y>pane.top+pane.height || point.x<(pane.left??0) || point.x>(pane.left??0)+pane.width) return; }
+      if (clipToPricePane) { const pane=engine.getSnapshot().panes.find(p=>p.id==='price'); const point=localCoordinate(event); if(!pane || point.y<(pane.plotTop??pane.top) || point.y>pane.top+pane.height || point.x<(pane.left??0) || point.x>(pane.left??0)+pane.width) return; }
       const coordinate = localCoordinate(event);
       if (isGapCoordinate(coordinate.x)) return;
       if (normalizedActiveTool) {
@@ -571,7 +571,9 @@ export function DrawingLayer({ editor,drawingToolProfile,editable=true,interval,
 
   const clipId = React.useId();
   const pricePane = clipToPricePane ? engine.getSnapshot().panes.find(p=>p.id==='price') : undefined;
-  const clipBounds = pricePane ?? { left: 0, top: 0, width: bounds.width, height: bounds.height };
+  const clipBounds = pricePane?.plotTop != null
+    ? {...pricePane,top:pricePane.plotTop,height:pricePane.height-(pricePane.plotTop-pricePane.top)}
+    : pricePane ?? {left:0,top:0,width:bounds.width,height:bounds.height};
   let allowed = [[clipBounds.left ?? 0, (clipBounds.left ?? 0) + clipBounds.width]];
   // Keep a small raster footprint for endpoint samples, including singleton paths.
   gapCoordinates.forEach(([a,b]) => { const from=a+3,to=b-3; if(to<=from)return; allowed = allowed.flatMap(([left,right]) => to <= left || from >= right ? [[left,right]] : [...(from > left ? [[left,from]] : []), ...(to < right ? [[to,right]] : [])]); });
