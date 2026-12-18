@@ -1,7 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  copyFileSync,
   existsSync,
+  lstatSync,
+  realpathSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -42,8 +45,35 @@ function pack(directory) {
   return file;
 }
 
+// Market-only releases can verify against an already published UI peer. The
+// archive is mandatory-hash-bound; default all-workspace verification is unchanged.
+function uiPeerArtifact() {
+  const supplied = process.env.CHART_CONSUMER_UI_PEER_ARCHIVE;
+  if (!supplied) return pack(".");
+  const file = resolve(supplied);
+  const expectedSha256 = process.env.CHART_CONSUMER_UI_PEER_SHA256;
+  const expectedVersion = process.env.CHART_CONSUMER_UI_PEER_VERSION;
+  if (!/^[a-f0-9]{64}$/.test(expectedSha256 ?? "") || !expectedVersion) {
+    throw new Error("An explicit UI peer requires its approved SHA-256 and exact version");
+  }
+  if (realpathSync(file) !== file || !lstatSync(file).isFile() || !file.endsWith(".tgz")) {
+    throw new Error("The UI peer must be a regular archive at its resolved path");
+  }
+  const bytes = readFileSync(file);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (sha256 !== expectedSha256) throw new Error("UI peer archive SHA-256 mismatch");
+  const metadata = JSON.parse(execFileSync(process.platform === "win32" ? "tar.exe" : "tar", ["-xOzf", file, "package/package.json"], { encoding: "utf8" }));
+  if (metadata.name !== "aapaetsch-ui-kit" || metadata.version !== expectedVersion) {
+    throw new Error("UI peer package identity mismatch");
+  }
+  const destination = resolve(consumerRoot, basename(file));
+  copyFileSync(file, destination);
+  packedCandidates.push({ name: metadata.name, version: metadata.version, integrity: "sha512-" + createHash("sha512").update(bytes).digest("base64"), sha256, source: "verified-published-ui-peer" });
+  return destination;
+}
+
 try {
-  const artifacts = [pack("icons"), pack("."), pack("charts"), pack("charts-market")];
+  const artifacts = [pack("icons"), uiPeerArtifact(), pack("charts"), pack("charts-market")];
   writeFileSync(
     resolve(consumerRoot, "package.json"),
     `${JSON.stringify({ name: "agentix-chart-consumer-check", private: true, type: "module" }, null, 2)}\n`,

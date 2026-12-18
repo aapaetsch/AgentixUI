@@ -1,0 +1,90 @@
+{
+  "status": "pass",
+  "baselineCommit": "d59dffb3a638552cdbf3707bd96870ecc72e8776",
+  "changes": [
+    {
+      "path": "charts-market/src/components/technical-chart-view/README.md",
+      "new": false,
+      "sha256": "bd3d72ed7cfa4758d1d466719f419fc3b7e13b3fc950a23d3ffe7f6d53cb99d4"
+    },
+    {
+      "path": "charts-market/src/components/technical-chart-view/agents.md",
+      "new": false,
+      "sha256": "a2ea9e1b4f300b4ef5e8247ab890f1e52ce6895b3354342d0291899f4f567acd"
+    },
+    {
+      "path": "charts-market/src/components/technical-chart-view/index.tsx",
+      "new": false,
+      "sha256": "546f57143a8f913efaf7c41fa43c2260f5b265c5849aa767583018fc4504642b"
+    },
+    {
+      "path": "charts-market/src/components/technical-chart-view/study-retention-fixtures.ts",
+      "new": true,
+      "sha256": "49ca92baf0bd17ca5a5d5fdd365726c808280998e96cad93b453d58e52db79c1"
+    },
+    {
+      "path": "charts-market/src/components/technical-chart-view/study-retention.stories.tsx",
+      "new": true,
+      "sha256": "cf74923ddf7c449dc3fb291d14a2a5f135924c883d75a16024a52843b8772d8c"
+    },
+    {
+      "path": "charts-market/src/components/technical-chart-view/study-retention.test.tsx",
+      "new": true,
+      "sha256": "a584f2e50c1bc1cb30f0e08617bacfe6aeb46dbb90c6a6fad1972ec0e591c011"
+    },
+    {
+      "path": "charts-market/src/core/technical-chart-state.ts",
+      "new": false,
+      "sha256": "e39196da8d86182e8fdf2f57484f7cc1107768c66b0702f0a870dde4873e4622"
+    },
+    {
+      "path": "package-lock.json",
+      "new": false,
+      "sha256": "e22e564744124168bd27855852ab288341bfa87cb5bec05274eaac42d8d57d3e"
+    },
+    {
+      "path": "charts-market/package.json",
+      "new": false,
+      "sha256": "b4800918e23bd3319421d8f06d8324c905181e334d5ccd77a271e797aa8def45"
+    },
+    {
+      "path": "charts-market/README.md",
+      "new": false,
+      "sha256": "cd57fd4256b4270e79a17709f8eff49995c09a5222587d4ea1ecaa5378471076"
+    },
+    {
+      "path": "charts-market/STUDY-RETENTION.md",
+      "new": true,
+      "sha256": "aed1acc6a47fa156296b91a741befeff4313cf155ff40b00273583814bc1da0b"
+    },
+    {
+      "path": "scripts/verify-chart-consumer.mjs",
+      "new": false,
+      "sha256": "10075a760dc6800cd2e4ed965c4576ac914ac6309457d13cd5c18eaa021c456a"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "new": false,
+      "sha256": "ae84c4c73f07805fe6b184e61697caf407d9d476f94d2a309f974f16a4b7879e"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "new": false,
+      "sha256": "22efa7eeb3e1c8695f84f08c75be47a81f0f6562debc13a31f99a56f693cbc24"
+    }
+  ],
+  "liveChanges": [
+    ".github/workflows/release.yml",
+    "charts-market/README.md",
+    "charts-market/package.json",
+    "charts-market/src/components/technical-chart-view/README.md",
+    "charts-market/src/components/technical-chart-view/agents.md",
+    "charts-market/src/components/technical-chart-view/index.tsx",
+    "charts-market/src/core/technical-chart-state.ts",
+    "docs/ROADMAP.md",
+    "package-lock.json",
+    "scripts/verify-chart-consumer.mjs"
+  ],
+  "unrelatedTrackedFilesPreserved": 1727,
+  "defaultIndexUnchanged": true
+}

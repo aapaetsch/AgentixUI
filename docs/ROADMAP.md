@@ -121,6 +121,8 @@ OHLC tick-width follow-up: ✅ Local implementation complete — optional `bars.
 OHLC tick-width release staging (2026-11-19): source commit `a79be92` pushed; immutable `0.1.0-beta.3-ohlc-ticks.20261119.1` staged and registry bytes verified. npm automated review passed; owner security-key authentication and public/provenance verification remain pending. See docs/evidence/ohlc-tick-width-publication.md. Consumer adoption remains separate; component count unchanged.
 
 
-### Supplied study retention — 0.1.0-beta.3-study-retention.1
+### Supplied study retention — 0.1.0-beta.3-study-retention.2
 
 ✅ Existing retention contract covered for SMA 200, RSI/MACD/ADX and null warmup; explicit user add/settings/remove origins and selected-interval bar wording. Cumulative sidebar beta API preserved; synthetic desktop/narrow loading, success, insufficient and host-stale stories. No component count change.
+
+Release verification: use the exact published drawing-portals.1 UI peer for the strict React 18 market consumer. Failed .1 tag/archive retained; no dependency-floor weakening or check bypass.

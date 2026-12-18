@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "version": "0.1.0-beta.3-study-retention.2",
+  "sha256": "204aaddc143ecc690402d699348bac397657c9d58977b0ff0fc568b1b5a1bd92",
+  "integrity": "sha512-4gplVzCyZ8yjVDE+FHxRUhSw+E7N4/QUYXX2nW5swViDEFxv/1+eddMmgMt8UuLwJqATa5dqwhBIjDr598PApA==",
+  "publicExportsPreserved": 181,
+  "addedExports": [],
+  "packageMembers": 81,
+  "scope": "Frozen published sidebar baseline plus explicit user metadata, selected-interval period wording, synthetic regressions/stories and docs. No dependency upgrades or formula changes. Approved strict-consumer optional exact UI-peer archive compatibility fix; no check bypass."
+}

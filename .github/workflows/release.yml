@@ -130,8 +130,31 @@ jobs:
           test -f charts-market/dist/drawings.js
           test -f charts-market/dist/workspace.js
 
+      - name: Prepare exact published UI peer for market consumer
+        id: market_peer
+        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.2'
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          (async()=>{
+            const version='0.2.0-beta.3-drawing-portals.1';
+            const response=await fetch('https://registry.npmjs.org/aapaetsch-ui-kit/-/aapaetsch-ui-kit-'+version+'.tgz',{signal:AbortSignal.timeout(30000)});assert(response.ok);
+            const bytes=Buffer.from(await response.arrayBuffer());
+            const sha256=crypto.createHash('sha256').update(bytes).digest('hex');
+            assert.equal(sha256,'d1eaa4c0c37cc229c3dd81a4e20ace2bac7a6672ca34c5fbe2cd5e0e105ef811');
+            assert.equal('sha512-'+crypto.createHash('sha512').update(bytes).digest('base64'),'sha512-kqKICF1oKg5h/Pv2P65ltMTMvIXb2B856nVES+GV2YjtcV5FbPBBPKPC3PRSlDq2XYp6fIuSYkPhcxYuv7Gcig==');
+            const directory=path.join(process.env.RUNNER_TEMP,'market-consumer-exact-ui-peer');fs.mkdirSync(directory,{recursive:true});
+            const archive=path.join(directory,'aapaetsch-ui-kit-'+version+'.tgz');fs.writeFileSync(archive,bytes);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'archive='+archive+'\nsha256='+sha256+'\nversion='+version+'\n');
+          })().catch(error=>{console.error(error);process.exitCode=1;});
+          NODE
+
       - name: Verify clean React 18 chart consumer
         run: npm run verify:chart-consumer
+        env:
+          CHART_CONSUMER_UI_PEER_ARCHIVE: ${{ steps.market_peer.outputs.archive }}
+          CHART_CONSUMER_UI_PEER_SHA256: ${{ steps.market_peer.outputs.sha256 }}
+          CHART_CONSUMER_UI_PEER_VERSION: ${{ steps.market_peer.outputs.version }}
 
       - name: Verify packed icon consumers
         run: npm run verify:icons
@@ -155,13 +178,13 @@ jobs:
       # Retain every existing check. This scoped successor publishes the reviewed bytes,
       # bound to the checked-out source, rather than a platform-dependent repack.
       - name: Verify reviewed study retention archive
-        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.1'
+        if: github.ref_name == 'charts-market-v0.1.0-beta.3-study-retention.2'
         run: |
           node <<'NODE'
           const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
           const sha=(bytes,algorithm='sha256',encoding='hex')=>crypto.createHash(algorithm).update(bytes).digest(encoding);
-          const dir='.mycharts-study-retention-validation/release',raw=fs.readFileSync(dir+'/receipt.json');
-          assert.equal(sha(raw),'c894fbe61dc02d5e26c1def51f1f3bd85483d6135dfcdc3a5aed38ba5515f680');
+          const dir='.mycharts-study-retention-validation/release.2',raw=fs.readFileSync(dir+'/receipt.json');
+          assert.equal(sha(raw),'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f');
           const receipt=JSON.parse(raw);
           assert.equal(receipt.name,'aapaetsch-charts-market');
           assert.equal(receipt.version,require('./charts-market/package.json').version);
@@ -182,7 +205,7 @@ jobs:
           fs.copyFileSync(archive,'.icon-validation/artifacts/'+receipt.filename);
           const evidencePath='docs/evidence/icons-artifacts.json',evidence=JSON.parse(fs.readFileSync(evidencePath));
           const item=evidence.packages.find(item=>item.name===receipt.name);assert(item);
-          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'c894fbe61dc02d5e26c1def51f1f3bd85483d6135dfcdc3a5aed38ba5515f680'});
+          Object.assign(item,{sha256:receipt.sha256,integrity:receipt.integrity,size:receipt.size,unpackedSize:receipt.unpackedSize,fileCount:receipt.fileCount,files:receipt.files.map(item=>item.path),reviewedReceiptSha256:'6bffdf50c7f39d4585867e6d4c50fc4bac801d83a06d5f965825867168553a5f'});
           fs.writeFileSync(evidencePath,JSON.stringify(evidence,null,2)+'\n');
           console.log(JSON.stringify({version:receipt.version,sha256:receipt.sha256,integrity:receipt.integrity,sourceVerified:true}));
           NODE

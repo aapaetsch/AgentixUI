@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "existingChecksUnchanged": 23,
+  "onlyWorkflowChanges": "Add hash/SRI-verified exact peer preparation and wire optional verifier inputs; update frozen-archive identity to .2",
+  "permissionsUnchanged": true,
+  "embeddedJavaScriptSyntax": "pass",
+  "componentAndStorySourceUnchanged": true,
+  "changedReleaseInputs": [
+    "charts-market/package.json",
+    "package-lock.json",
+    "scripts/verify-chart-consumer.mjs"
+  ],
+  "failedTagAndArchivePreserved": true
+}
