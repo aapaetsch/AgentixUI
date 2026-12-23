@@ -21,7 +21,7 @@ Original icons are tracked independently: 158 complete icons in `aapaetsch-icons
 | Category | Implemented | Planned | Total |
 |----------|-------------|---------|-------|
 | **Components** | 38 | 1 (Typography) | 39 |
-| **Advanced Components** | 14 | 11 | 25 |
+| **Advanced Components** | 15 | 11 | 26 |
 | **Templates** | 0 | 4 | 4 |
 
 ---

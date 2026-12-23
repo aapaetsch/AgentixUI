@@ -16,6 +16,7 @@ on:
   push:
     tags:
       - "v*"
+      - "ui-v0.2.0-beta.4-calendar.1"
       - "charts-v*"
       - "charts-market-v*"
       - "icons-v*"
@@ -46,7 +47,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22.17.0"
+          node-version: ${{ github.ref_name == 'ui-v0.2.0-beta.4-calendar.1' && '22.22.2' || '22.17.0' }}
           cache: npm
           registry-url: "https://registry.npmjs.org/"
 
@@ -54,6 +55,11 @@ jobs:
         id: release
         run: |
           case "$GITHUB_REF_NAME" in
+            ui-v0.2.0-beta.4-calendar.1)
+              PACKAGE_PATH="package.json"
+              TAG_VERSION="${GITHUB_REF_NAME#ui-v}"
+              TARGETS="ui"
+              ;;
             icons-v*)
               PACKAGE_PATH="icons/package.json"
               TAG_VERSION="${GITHUB_REF_NAME#icons-v}"
@@ -152,6 +158,21 @@ jobs:
       - name: Freeze release archives and integrity evidence
         run: npm run evidence:icons
 
+      - name: Check the calendar archive against the published drawing portal base
+        if: steps.release.outputs.targets == 'ui'
+        run: |
+          set -euo pipefail
+          kit=aapaetsch-ui-kit
+          base=0.2.0-beta.3-drawing-portals.1
+          curl -fsS "https://registry.npmjs.org/$kit/-/$kit-$base.tgz" -o "$RUNNER_TEMP/base.tgz"
+          echo "d1eaa4c0c37cc229c3dd81a4e20ace2bac7a6672ca34c5fbe2cd5e0e105ef811  $RUNNER_TEMP/base.tgz" | sha256sum -c -
+          node scripts/verify-calendar-release.mjs "$RUNNER_TEMP/base.tgz"
+          # Use a pinned stage-capable CLI only for this UI prerelease.
+          curl -fsS https://registry.npmjs.org/npm/-/npm-12.2.0.tgz -o "$RUNNER_TEMP/cli.tgz"
+          echo "6666b48816b39b86c3febac7b51a4ee4de6c5ca589c382ad8004b6b113f86677  $RUNNER_TEMP/cli.tgz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/calendar-cli"
+          tar -xzf "$RUNNER_TEMP/cli.tgz" -C "$RUNNER_TEMP/calendar-cli"
+
       - name: Save exact release archives
         uses: actions/upload-artifact@v4
         with:
@@ -195,7 +216,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish UI kit
-        if: steps.unpublished.outputs.ui == 'true'
+        if: steps.unpublished.outputs.ui == 'true' && steps.release.outputs.targets != 'ui'
         # Explicit `--tag beta` so a pre-release version never lands
         # under `latest`. publishConfig.tag would normally drive this,
         # but npm's pre-publish notice has been observed defaulting to
@@ -203,6 +224,34 @@ jobs:
         run: npm publish .icon-validation/artifacts/aapaetsch-ui-kit-*.tgz --provenance --access public --tag beta
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish only the verified calendar prerelease
+        if: steps.unpublished.outputs.ui == 'true' && steps.release.outputs.targets == 'ui'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          archive="$PWD/.icon-validation/artifacts/aapaetsch-ui-kit-0.2.0-beta.4-calendar.1.tgz"
+          cli="$RUNNER_TEMP/calendar-cli/package/bin/npm-cli.js"
+          sha256sum -c "$RUNNER_TEMP/calendar.sha256"
+          args=("$archive" --ignore-scripts --provenance --access public --tag beta --registry=https://registry.npmjs.org)
+          cd "$RUNNER_TEMP"
+          if node "$cli" publish "${args[@]}" 2>publish.log; then
+            echo "Published calendar prerelease under beta."
+          elif grep -Eq 'code (EOTP|E403)|two-factor authentication' publish.log; then
+            # Respect npm owner approval when the repository token cannot publish directly.
+            test "$(curl -sS -o /dev/null -w '%{http_code}' https://registry.npmjs.org/aapaetsch-ui-kit/0.2.0-beta.4-calendar.1)" = 404
+            node "$cli" stage publish "${args[@]}" --json >stage.json
+            id=$(jq -er '(.stageId // .["aapaetsch-ui-kit"].stageId // .[0].stageId) | select(test("^[0-9a-f-]{36}$"))' stage.json)
+            echo "Created npm stage $id"
+            node "$cli" stage view "$id" --json | jq -e '.packageName == "aapaetsch-ui-kit" and .version == "0.2.0-beta.4-calendar.1" and .access == "public" and .tag == "beta"'
+            node "$cli" stage download "$id"
+            cmp "$archive" "aapaetsch-ui-kit-0.2.0-beta.4-calendar.1-$id.tgz"
+            echo "::notice::Verified matching npm stage $id. Owner approval required before publication."
+          else
+            grep -Eo 'npm error code [A-Z0-9_]+' publish.log || true
+            exit 1
+          fi
 
       - name: Publish general charts
         if: steps.unpublished.outputs.charts == 'true'
