@@ -56,9 +56,9 @@ jobs:
         run: |
           MODE="publish"
           case "$GITHUB_REF_NAME" in
-            charts-market-stage-v0.1.0-beta.3-pane-header-density.2)
+            charts-market-stage-v0.1.0-beta.3-earnings-guide.1)
               PACKAGE_PATH="charts-market/package.json"
-              TAG_VERSION="0.1.0-beta.3-pane-header-density.2"
+              TAG_VERSION="0.1.0-beta.3-earnings-guide.1"
               TARGETS="market"
               MODE="stage"
               ;;
@@ -148,7 +148,7 @@ jobs:
 
       - name: Prepare exact published UI peer for market consumer
         id: market_peer
-        if: steps.release.outputs.targets == 'market' && (steps.release.outputs.version == '0.1.0-beta.3-study-retention.2' || steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2')
+        if: steps.release.outputs.targets == 'market' && (steps.release.outputs.version == '0.1.0-beta.3-study-retention.2' || steps.release.outputs.version == '0.1.0-beta.3-earnings-guide.1')
         run: |
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
@@ -226,9 +226,9 @@ jobs:
           console.log(JSON.stringify({version:receipt.version,sha256:receipt.sha256,integrity:receipt.integrity,sourceVerified:true}));
           NODE
 
-      - name: Verify reviewed compact pane-header archive
-        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
-        run: node .mycharts-pane-header-density-validation/adoption.1/verify-reviewed-density.cjs
+      - name: Verify reviewed earnings guide archive
+        if: steps.release.outputs.targets == 'market' && steps.release.outputs.version == '0.1.0-beta.3-earnings-guide.1'
+        run: node .earnings-guide-validation/pub/verify-reviewed-guide.cjs
 
       - name: Save exact release archives
         uses: actions/upload-artifact@v4
@@ -300,18 +300,18 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Stage compact pane headers for owner 2FA approval
-        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
-        run: node .mycharts-pane-header-density-validation/adoption.1/stage-reviewed-density.cjs
+      - name: Stage earnings guides for owner 2FA approval
+        if: steps.unpublished.outputs.market == 'true' && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-earnings-guide.1'
+        run: node .earnings-guide-validation/pub/stage-reviewed-guide.cjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Save compact-header owner-approval staging receipt
-        if: always() && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-pane-header-density.2'
+      - name: Save earnings-guide owner-approval staging receipt
+        if: always() && steps.release.outputs.mode == 'stage' && steps.release.outputs.version == '0.1.0-beta.3-earnings-guide.1'
         uses: actions/upload-artifact@v4
         with:
-          name: pane-header-density-owner-approval
-          path: .mycharts-pane-header-density-validation/adoption.1/stage-evidence/*
+          name: earnings-guide-owner-approval
+          path: .earnings-guide-validation/pub/stage-evidence/*
           include-hidden-files: true
           if-no-files-found: warn
 

@@ -30,10 +30,16 @@ const outcomeEvents: readonly TechnicalEarningsEvent[] = [
   fixtureEvents[2], fixtureEvents[3],
 ];
 
-function Demo({theme="dark", compact=false, results=false}:{theme?:TechnicalChartTheme; compact?:boolean; results?:boolean}) {
+const guideEvents: readonly TechnicalEarningsEvent[] = [
+  ...outcomeEvents,
+  {id:"adjacent", time:times[5], label:"Adjacent report", outcome:"beat"},
+];
+
+function Demo({theme="dark", compact=false, results=false, guide}:{theme?:TechnicalChartTheme; compact?:boolean; results?:boolean; guide?:boolean}) {
   const api = React.useRef<MarketChartHandle>(null);
   const [calendar,setCalendar] = React.useState<readonly MarketTime[]>(times);
-  const [events,setEvents] = React.useState(results?outcomeEvents:fixtureEvents);
+  const initialEvents = guide ? guideEvents : results ? outcomeEvents : fixtureEvents;
+  const [events,setEvents] = React.useState(initialEvents);
   const [height,setHeight] = React.useState(compact?280:540);
   const [state,setState] = React.useState(() => {
     const s = createTechnicalChartViewState("price-only");
@@ -65,9 +71,10 @@ function Demo({theme="dark", compact=false, results=false}:{theme?:TechnicalChar
       <Button size="xs" onClick={()=>range(5,15)}>Zoom middle</Button>
       <Button size="xs" onClick={()=>setHeight(h=>h===(compact?280:540)?220:(compact?280:540))}>Resize card</Button>
       <Button size="xs" onClick={update}>Update calendar + earnings</Button>
-      <Button size="xs" onClick={()=>setEvents(e=>e.length?[]:fixtureEvents)}>Toggle earnings</Button>
+      <Button size="xs" onClick={()=>setEvents(e=>e.length?[]:initialEvents)}>Toggle earnings</Button>
     </div>
     <TechnicalChartView chartApiRef={api} symbol="SYNTHETIC" interval="1D" data={bars} earnings={events}
+      earningsBarGuide={guide}
       timeAxis={{mode:"calendar",times:calendar}} state={state} onStateChange={setState}
       calculationMode="supplied" calculationIdentity="synthetic-earnings-timeline" dataIdentity="synthetic-earnings-timeline"
       theme={theme} appearance={{height,heightMode:"available",minimumPlotHeight:120,legends:"compact",suppliedStatus:"compact"}}
@@ -83,3 +90,8 @@ export const OutcomesDark:Story={render:()=> <Demo results/>};
 export const OutcomesLight:Story={render:()=> <Demo results theme="light"/>};
 export const OutcomesCompactDark:Story={render:()=> <Demo results compact/>};
 export const OutcomesCompactLight:Story={render:()=> <Demo results compact theme="light"/>};
+
+export const GuideDark:Story={render:()=> <Demo guide/>};
+export const GuideLight:Story={render:()=> <Demo guide theme="light"/>};
+export const GuideCompactDark:Story={render:()=> <Demo guide compact/>};
+export const GuideCompactLight:Story={render:()=> <Demo guide compact theme="light"/>};

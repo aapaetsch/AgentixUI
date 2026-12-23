@@ -232,6 +232,8 @@ export interface TechnicalChartViewProps
   priceReferences?: MarketChartProps['priceReferences'];
   /** Supplied earnings dates, shown as event pins with accessible report details. */
   earnings?: readonly TechnicalEarningsEvent[];
+  /** Trace visible earnings pins to their exact display coordinates in the price pane. Defaults to false. */
+  earningsBarGuide?: boolean;
   dataAvailability?: MarketDataAvailability;
   appearance?: Partial<TechnicalChartAppearance>;
   features?: Partial<TechnicalChartFeatures>;
@@ -322,6 +324,7 @@ export const TechnicalChartView = React.forwardRef<
     markers = emptyMarkers,
     priceReferences,
     earnings = emptyEarnings,
+    earningsBarGuide = false,
     dataAvailability,
     appearance,
     features,
@@ -800,6 +803,11 @@ export const TechnicalChartView = React.forwardRef<
         const hasHeaderContent=workspace||paneMenuTrigger==='internal'||(!pane.collapsed&&(unifiedReadout&&pane.id==='price'||visibleGroups.length>0));
         const minimumHeaderHeight=compactReadout?0:28;
         const headerHeight=hasHeaderContent?Math.max(minimumHeaderHeight,paneHeaderHeights[pane.id]??minimumHeaderHeight):0;
+        const guideTop = geometry.plotTop ?? geometry.top + headerHeight + (unifiedReadout ? 0 : 28);
+        const baseline = geometry.top + geometry.height;
+        const guideHeight = baseline - guideTop;
+        const guided = earningsBarGuide && guideHeight >= 38;
+        const pinRows: number[][] = [];
         return (
           <React.Fragment key={pane.id}>
             <MeasuredPaneHeader
@@ -986,10 +994,32 @@ export const TechnicalChartView = React.forwardRef<
                       ? null
                       : chartRef.current?.coordinateForTime(anchor);
                   const pinLeft = earningsPinLeft(x, geometry);
-                  if (pinLeft == null) return null;
+                  if (pinLeft == null || x == null) return null;
+                  // Stagger adjacent targets only while another full row fits in the plot.
+                  let row = 0;
+                  while (guided && 38 + (row + 1) * 28 <= guideHeight &&
+                    pinRows[row]?.some(left => Math.abs(left - pinLeft) < 28)) row++;
+                  if (guided) (pinRows[row] ??= []).push(pinLeft);
+                  const stem = guided ? 12 + row * 28 : 3;
+                  const anchorX = x - (geometry.left ?? 0);
+                  const centerX = pinLeft + 12 - (geometry.left ?? 0);
                   const outcome = earningsOutcomePresentation(event.outcome);
                   return (
                     <Tooltip key={event.id}>
+                      {guided && (
+                        <svg
+                          aria-hidden="true" focusable="false"
+                          className="pointer-events-none absolute overflow-hidden text-foreground"
+                          style={{ left: geometry.left ?? 0, top: guideTop }}
+                          width={geometry.width} height={guideHeight}
+                          fill="none" stroke="currentColor"
+                        >
+                          <line x1={anchorX} x2={anchorX} y1={0} y2={guideHeight - stem + 8}
+                            strokeDasharray="3 4" strokeOpacity={0.32} />
+                          <path d={`M ${centerX} ${guideHeight - stem} L ${anchorX} ${guideHeight - stem + 8} V ${guideHeight}`}
+                            strokeOpacity={0.7} />
+                        </svg>
+                      )}
                       <TooltipTrigger asChild>
                         <button
                           type="button"
@@ -1003,7 +1033,7 @@ export const TechnicalChartView = React.forwardRef<
                             left: pinLeft,
                             width: 24,
                             height: 24,
-                            top: geometry.top + geometry.height - 27,
+                            top: baseline - 24 - stem,
                           }}
                         >
                           E

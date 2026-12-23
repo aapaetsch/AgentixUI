@@ -49,6 +49,75 @@ function fixture(api: React.RefObject<MarketChartHandle | null>, earnings = even
 }
 
 describe("native earnings timeline", () => {
+  it.each([1280, 320])("keeps guides at renderer coordinates across navigation and resize at %ipx", async initialWidth => {
+    width = initialWidth;
+    const api = React.createRef<MarketChartHandle>();
+    const base = fixture(api);
+    const view = render(base);
+    const first = await screen.findByRole("button", {name:/First report/});
+    const guides = () => Array.from(view.container.querySelectorAll<SVGLineElement>("svg line[stroke-dasharray]"));
+    const pane = () => api.current!.getSnapshot()!.panes[0];
+    const defaultTop = first.style.top;
+    expect(parseFloat(defaultTop)).toBe(pane().top + pane().height - 27);
+    expect(guides()).toHaveLength(0);
+    view.rerender(React.cloneElement(base, {earningsBarGuide:true}));
+    const check = (anchors: readonly MarketTime[]) => {
+      const {left = 0, top, width, height} = pane();
+      expect(guides()).toHaveLength(anchors.length);
+      guides().forEach((line, index) => {
+        const svg = line.ownerSVGElement!;
+        expect(svg).toHaveAttribute("aria-hidden", "true");
+        expect(svg).toHaveClass("pointer-events-none", "overflow-hidden");
+        expect(parseFloat(svg.style.left)).toBe(left);
+        expect(Number(svg.getAttribute("width"))).toBe(width);
+        const h = Number(svg.getAttribute("height"));
+        expect(parseFloat(svg.style.top)).toBeGreaterThanOrEqual(top);
+        expect(parseFloat(svg.style.top) + h).toBeCloseTo(top + height);
+        const x = api.current!.coordinateForTime(anchors[index])! - left;
+        expect(Number(line.getAttribute("x1"))).toBeCloseTo(x);
+        expect(Number(line.getAttribute("x2"))).toBeCloseTo(x);
+        const pin = svg.nextElementSibling as HTMLButtonElement;
+        const center = parseFloat(pin.style.left) + 12 - left;
+        const bottom = parseFloat(pin.style.top) + 24 - parseFloat(svg.style.top);
+        expect(h - bottom).toBeGreaterThanOrEqual(12);
+        expect(svg.querySelector("path")).toHaveAttribute("d",`M ${center} ${bottom} L ${x} ${bottom+8} V ${h}`);
+      });
+    };
+    const visible = [times[0], times[2], times[4]];
+    await waitFor(() => check(visible));
+    expect(api.current!.coordinateForTime(times[4])).toBeGreaterThan(api.current!.coordinateForTime(times[2])!);
+    act(() => api.current!.setVisibleRange({from:times[1],to:times[3]}));
+    await waitFor(() => check([times[2]]));
+    act(() => api.current!.fitContent());
+    await waitFor(() => check(visible));
+    width = 390;
+    act(() => resizeObservers.forEach(callback => callback([{contentRect:{width}} as ResizeObserverEntry], {} as ResizeObserver)));
+    await waitFor(() => { expect(pane().width).toBeLessThan(390); check(visible); });
+    view.rerender(React.cloneElement(base, {earningsBarGuide:false}));
+    expect(guides()).toHaveLength(0);
+    expect(screen.getByRole("button", {name:/First report/}).style.top).toBe(defaultTop);
+  });
+
+  it("separates close targets and remaps date-only anchors when supplied bars change", async () => {
+    width = 320;
+    const api = React.createRef<MarketChartHandle>();
+    const near = marketTimeKey(times[0]) + 60;
+    const supplied = [events[0], {id:"near", time:near, barTime:near, label:"Adjacent"}, {id:"date", time:times[1], label:"Date only"}];
+    const base = fixture(api, supplied);
+    const view = render(React.cloneElement(base, {earningsBarGuide:true}));
+    const adjacent = await screen.findByRole("button", {name:/Adjacent/});
+    const first = screen.getByRole("button", {name:/First report/});
+    expect(parseFloat(first.style.top) - parseFloat(adjacent.style.top)).toBeGreaterThanOrEqual(28);
+    fireEvent.click(adjacent);
+    fireEvent.keyDown(await screen.findByRole("dialog"), {key:"Escape"});
+    await waitFor(() => expect(adjacent).toHaveFocus());
+    const dateX = () => Number(view.container.querySelectorAll("svg line[stroke-dasharray]")[2].getAttribute("x1"));
+    const before = dateX();
+    view.rerender(React.cloneElement(base, {earningsBarGuide:true, data:[bars[0],bars[2]]}));
+    await waitFor(() => expect(dateX()).toBeGreaterThan(before));
+    expect(dateX()).toBeCloseTo(api.current!.coordinateForTime(times[2])! - (api.current!.getSnapshot()!.panes[0].left ?? 0));
+  });
+
   it.each(['light','dark'] as const)('preserves supplied outcomes, missing EPS, neutral estimates and dialog focus in %s', async theme => {
     const api = React.createRef<MarketChartHandle>();
     const supplied: readonly TechnicalEarningsEvent[] = [
