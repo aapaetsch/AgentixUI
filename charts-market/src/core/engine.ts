@@ -165,6 +165,8 @@ export interface MarketChartEngine {
   setCrosshairPosition(time: MarketTime, price: number): void;
   clearCrosshairPosition(): void;
   coordinateForTime(time: MarketTime): number | null;
+  /** Price-axis projection independent of the time ruler. */
+  coordinateForPrice?(price: number): number | null;
   /** Display ruler positions only, never observation indexes or acquisition evidence. */
   logicalForTime?(time: MarketTime): number | null;
   timeForLogical?(logical: number): MarketTime | null;

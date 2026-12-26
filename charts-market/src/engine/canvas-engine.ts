@@ -488,9 +488,12 @@ export class FirstPartyMarketChartEngine implements MarketChartEngine {
     if(!Number.isFinite(logical)||logical<0||logical>maximum)return null;
     return this.timeScale.coordinateToTime(this.timeScale.logicalToCoordinate(logical));
   }
+  coordinateForPrice(price: number): number | null {
+    return this.scales.get('price')?.toCoordinate(price)??null;
+  }
   coordinateFor(point: DrawingPoint): { x: number; y: number } | null {
     const x = this.timeScale.timeToCoordinate(point.time);
-    const y = this.scales.get("price")?.toCoordinate(point.price);
+    const y = this.coordinateForPrice(point.price);
     return x == null || y == null ? null : { x, y };
   }
   pointForCoordinate(coordinate: {

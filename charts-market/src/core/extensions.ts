@@ -99,8 +99,15 @@ export interface DrawingPrimitiveStyle {
   stroke?: string;
   fill?: string;
   opacity?: number;
+  fillOpacity?: number;
   lineWidth?: number;
   dashStyle?: "solid" | "dashed" | "dotted";
+  lineCap?: "butt" | "round";
+  lineJoin?: "miter" | "round";
+  fontSize?: number;
+  fontWeight?: "normal" | "bold";
+  fontStyle?: "normal" | "italic";
+  textColor?: string;
 }
 
 export type DrawingPrimitive = DrawingPrimitiveStyle & (
@@ -135,6 +142,9 @@ export interface DrawingHitResult {
 }
 
 export interface DrawingRendererContext {
+  /** Plot rectangle in CSS pixels when available. */
+  plotBounds?: {left?:number;top:number;width:number;height:number};
+  geometryDraft?: boolean;
   /** Runtime visible bounds permit bounded supplied-path rendering and hit tests. */
   visibleRange?: import("./types").VisibleRange | null;
   drawing: DrawingState;

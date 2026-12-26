@@ -5,10 +5,10 @@ import type {MarketDrawingEditorOptions} from './editor-types';
 import {drawingPresentation,drawingStatisticValue,drawingStatistics,statisticLabels,validExactPrice,validExactTime,chartTimeZone} from './editor-state';
 
 /** Authored annotations only. Financial statistics are exclusively supplied through the typed channel. */
-export function DrawingPresentationOverlay({drawing,context,selected,hovered,editor,geometryDraft,plotBounds}:{drawing:DrawingState;context:DrawingRendererContext;selected:boolean;hovered:boolean;editor?:MarketDrawingEditorOptions;geometryDraft:boolean;plotBounds?:{left?:number;top:number;width:number;height:number}}) {
+export function DrawingPresentationOverlay({drawing,context,selected,hovered,editor,geometryDraft,plotBounds,myCharts=false}:{drawing:DrawingState;context:DrawingRendererContext;selected:boolean;hovered:boolean;editor?:MarketDrawingEditorOptions;myCharts?:boolean;geometryDraft:boolean;plotBounds?:{left?:number;top:number;width:number;height:number}}) {
   const p=drawingPresentation(drawing),[a,b]=context.points,color=typeof drawing.parameters.color==='string'?drawing.parameters.color:'currentColor';
   if(!a)return null;
-  const paired=['trend-line','rectangle'].includes(drawing.type)&&b;
+  const paired=(['trend-line','rectangle'].includes(drawing.type)||myCharts&&drawing.type==='info-line')&&b;
   const center={x:b?(a.x+b.x)/2:a.x,y:b?(a.y+b.y)/2:a.y};
   const text=p.text&&typeof p.text.value==='string'&&typeof p.text.color==='string'&&Number.isFinite(p.text.fontSize)&&p.text.fontSize>=8&&p.text.fontSize<=48?p.text:undefined,top=b?Math.min(a.y,b.y):a.y,bottom=b?Math.max(a.y,b.y):a.y;
   const textX=text?.horizontalAlignment==='left'?Math.min(a.x,b?.x??a.x):text?.horizontalAlignment==='right'?Math.max(a.x,b?.x??a.x):center.x;
@@ -16,7 +16,7 @@ export function DrawingPresentationOverlay({drawing,context,selected,hovered,edi
   const stats=paired&&(selected||hovered||p.alwaysShowStatistics===true)&&Array.isArray(p.statistics)?p.statistics.filter(stat=>drawingStatistics.includes(stat)):[];
   const lines=stats.map(stat=>{
     const value=geometryDraft&&!['distance','angle'].includes(stat)?null:drawingStatisticValue(stat,drawing,context.points,editor?.statistics??[],editor?.statisticsContextKey);
-    return `${statisticLabels[stat]}: ${value??(stat==='change_in_pips'?'Unavailable · no convention':'Unavailable')}`;
+    return `${myCharts&&stat==='angle'?'View angle':myCharts&&stat==='distance'?'View distance':statisticLabels[stat]}: ${value??(stat==='change_in_pips'?'Unavailable · no convention':'Unavailable')}`;
   });
   const bounds=plotBounds??{left:0,top:0,...context.bounds};
   const statsWidth=Math.min(bounds.width,Math.max(100,...lines.map(line=>line.length*6+12)));
@@ -32,7 +32,7 @@ export function DrawingPresentationOverlay({drawing,context,selected,hovered,edi
       return <polygon key={cap} data-drawing-cap={cap} points={`${at.x},${at.y} ${at.x-Math.cos(angle-.5)*size},${at.y-Math.sin(angle-.5)*size} ${at.x-Math.cos(angle+.5)*size},${at.y-Math.sin(angle+.5)*size}`} fill={color}/>;
     }):null}
     {p.priceLabels===true&&drawing.type!=='vertical-line'?context.points.map((point,index)=>point?<text key={index} x={point.x+7} y={point.y-8} fontSize={11} fill={color}><title>Authored anchor price</title>{validExactPrice(drawing.points[index]?.priceText,drawing.points[index]?.price)?drawing.points[index].priceText:String(drawing.points[index]?.price)}</text>:null):null}
-    {text?.value?<text data-drawing-text="true" x={textX} y={textY} textAnchor={text.horizontalAlignment==='left'?'start':text.horizontalAlignment==='right'?'end':'middle'} fill={text.color} fontSize={text.fontSize} fontWeight={text.bold?'bold':'normal'} fontStyle={text.italic?'italic':'normal'}><title>{text.value}</title>{text.value.split('\n').map((line,index)=><tspan key={index} x={textX} dy={index?text.fontSize*1.25:0}>{line}</tspan>)}</text>:null}
+    {text?.value&&(!myCharts||!['text','note','comment','price-note','callout','signpost'].includes(drawing.type))?<text data-drawing-text="true" x={textX} y={textY} textAnchor={text.horizontalAlignment==='left'?'start':text.horizontalAlignment==='right'?'end':'middle'} fill={text.color} fontSize={text.fontSize} fontWeight={text.bold?'bold':'normal'} fontStyle={text.italic?'italic':'normal'}><title>{text.value}</title>{text.value.split('\n').map((line,index)=><tspan key={index} x={textX} dy={index?text.fontSize*1.25:0}>{line}</tspan>)}</text>:null}
     {lines.length?<g data-drawing-statistics="true" aria-label={lines.join('; ')}>
       <rect x={statsX} y={statsY} width={statsWidth} height={statsHeight} rx={3} fill="hsl(var(--background))" opacity={.94} stroke="hsl(var(--border))"/>
       {lines.map((line,index)=><text key={index} x={statsX+6} y={statsY+15+index*15} fill="hsl(var(--foreground))" fontSize={10}><title>{line}</title>{line.length>statsCharacters?`${line.slice(0,Math.max(0,statsCharacters-1))}…`:line}</text>)}

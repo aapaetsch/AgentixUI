@@ -47,6 +47,8 @@ import {
   defaultDrawingInteraction,
   drawingDocumentsEqual,
   DrawingLayer,
+  myChartsDrawingCatalog, MY_CHARTS_DRAWING_PROFILE, validateMyChartsDrawing,
+  type MarketDrawingToolProfile,
   DrawingObjectTree,
   DrawingToolbar,
   applyDrawingDefaults,
@@ -104,6 +106,7 @@ export interface MarketChartProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   onSnapshotChange?: (snapshot: MarketChartSnapshot) => void;
   presentation?:MarketChartPresentation;
   drawingToolIds?:readonly string[];
+  drawingToolProfile?:MarketDrawingToolProfile;
   drawingCommand?:MarketDrawingCommandRequest;
   onDrawingHistoryChange?:(history:MarketDrawingHistorySnapshot)=>void;
   /** Runtime host-owned display geometry; not persisted by chart serializers. */
@@ -213,7 +216,7 @@ function formatTime(time: MarketTime, locale?: string, timeZone?: string): strin
 }
 
 export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>(function MarketChart({
-  data:incomingData, dataIdentity, dataRevision, onDataAcceptance, presentation, drawingToolIds, drawingCommand, onDrawingHistoryChange, timeAxis, discontinuities,
+  data:incomingData, dataIdentity, dataRevision, onDataAcceptance, presentation, drawingToolIds, drawingToolProfile, drawingCommand, onDrawingHistoryChange, timeAxis, discontinuities,
   calculationMode = "internal", suppliedIndicatorSeries = [], suppliedDrawingResults, themeRevision,
   interactions, interactionState, onInteractionStateChange, viewportCommand, onContentHeightChange, canvasHostRef, onSnapshotChange, panes, viewport, scale, onViewportChange, onScaleChange,
   showSummary = true, showDrawingToolbar = true, drawingToolbarOrientation = 'horizontal', drawingToolbarClassName, renderSurfaceOverlay, chartDescription,
@@ -267,11 +270,17 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
   className,
   ...props
 }, forwardedRef) {
-  const drawingDocument=useDrawingDocument(controlledDrawings,drawingEditor!==undefined,JSON.stringify([dataIdentity,symbol,interval]));
+  const myCharts = drawingToolProfile === MY_CHARTS_DRAWING_PROFILE;
+  const drawingContext=JSON.stringify([dataIdentity,symbol,interval,myCharts?(drawingEditor?.contextKey??drawingEditor?.runtime?.contentContextKey):undefined]);
+  const drawingDocument=useDrawingDocument(controlledDrawings,drawingEditor!==undefined||myCharts,drawingContext);
   const drawings=drawingDocument.drawings;
   const accepted=useMarketDataRevision(incomingData,dataIdentity,dataRevision,onDataAcceptance);
   const data=React.useMemo(()=>Array.from(accepted.data),[accepted.data]);
-  const drawingTools=React.useMemo(()=>drawingToolIds?requestedDrawingTools.filter(tool=>drawingToolIds.includes(tool.id)):requestedDrawingTools,[requestedDrawingTools,drawingToolIds]);
+  const drawingEditable = Boolean(onDrawingsChange) && (!myCharts || drawingEditor?.active !== false);
+  const drawingTools=React.useMemo(()=>{
+    const catalog=myCharts?[...myChartsDrawingCatalog]:requestedDrawingTools;
+    return drawingToolIds?catalog.filter(tool=>drawingToolIds.includes(tool.id)):catalog;
+  },[myCharts,requestedDrawingTools,drawingToolIds]);
   const commandRef=React.useRef<(command:MarketDrawingCommand)=>void>(()=>{});
   const historySnapshotRef=React.useRef<MarketDrawingHistorySnapshot>({canUndo:false,canRedo:false,selectedIds:[],drawingCount:0});
   const [cancelDrawingRevision,setCancelDrawingRevision]=React.useState(0);
@@ -318,6 +327,7 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
   const engineOptionsRef = React.useRef({ interactions, interactionState, presentation, timeAxis, discontinuities, chartType, renderData, height, showVolume, scaleMode, markers, priceReferences, extendedSessions, locale, timeZone, paneSizes, renderLayers, panes, viewport, scale });
   const historyLimit = drawingInteraction?.historyLimit ?? defaultDrawingInteraction.historyLimit;
   const drawingHistoryRef = React.useRef(createDrawingHistory(drawings, historyLimit));
+  const drawingHistoryContext=React.useRef(drawingContext);
   const indicatorRuntimeRef = React.useRef(new Map<string, IndicatorRuntime>());
   const indicatorsRef = React.useRef(indicators);
   const indicatorSeriesRef = React.useRef<IndicatorRenderSeries[]>([]);
@@ -356,6 +366,15 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
   indicatorSeriesRef.current = indicatorSeries;
   engineOptionsRef.current = { interactions, interactionState, presentation, timeAxis, discontinuities, chartType, renderData, height, showVolume, scaleMode, markers, priceReferences, extendedSessions, locale, timeZone, paneSizes, renderLayers, panes, viewport, scale };
 
+  React.useLayoutEffect(() => {
+    if (myCharts&&drawingHistoryContext.current!==drawingContext) {
+      drawingHistoryRef.current=createDrawingHistory(drawings,historyLimit);
+      setDrawingHistoryRevision(value=>value+1);
+      setCancelDrawingRevision(value=>value+1);
+      setDrawingStylePreview(null);
+    }
+    drawingHistoryContext.current=drawingContext;
+  },[drawingContext,drawings,historyLimit,myCharts]);
   React.useEffect(() => {
     const history = drawingHistoryRef.current;
     if (history.limit !== historyLimit) {
@@ -516,7 +535,16 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
     }
   };
   const commitDrawings = (next: DrawingState[], metadata: DrawingChangeMetadata = { type: "style", drawingIds: effectiveSelectedDrawingIds }) => {
-    const completed=completeDrawingCoordinates(next,metadata,drawingEditor?.active===true);
+    if (!drawingEditable) return false;
+    if (myCharts && ['create','resize','move','style','duplicate','clipboard','text'].includes(metadata.type)) {
+      const current=engineRef.current;
+      for (const drawing of next) {
+        if (!metadata.drawingIds.includes(drawing.id)) continue;
+        const problem=validateMyChartsDrawing(drawing,drawing.points.map(point=>current?.coordinateFor(point)??null));
+        if (problem) {setAnnouncement(problem);return false;}
+      }
+    }
+    const completed=completeDrawingCoordinates(next,metadata,drawingEditor?.active===true||myCharts,myCharts);
     if(!completed){setAnnouncement(drawingCoordinateCompletionError);return false;}
     const history = reduceDrawingHistory(drawingHistoryRef.current, { type: "commit", drawings: stripTransientDrawingState(completed), metadata });
     if (history === drawingHistoryRef.current) return true;
@@ -528,6 +556,7 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
     return true;
   };
   const undoDrawings = () => {
+    if (!drawingEditable) return;
     const history = reduceDrawingHistory(drawingHistoryRef.current, { type: "undo" }); if (history === drawingHistoryRef.current) return;
     drawingHistoryRef.current = history; setDrawingHistoryRevision((value) => value + 1);
     drawingDocument.commit(history.present);
@@ -535,6 +564,7 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
     onDrawingsChange?.(withLegacySelection(history.present), { type: "undo", drawingIds: history.present.map((drawing) => drawing.id),...(exactCoordinates.length?{exactCoordinates}:{}) });
   };
   const redoDrawings = () => {
+    if (!drawingEditable) return;
     const history = reduceDrawingHistory(drawingHistoryRef.current, { type: "redo" }); if (history === drawingHistoryRef.current) return;
     drawingHistoryRef.current = history; setDrawingHistoryRevision((value) => value + 1);
     drawingDocument.commit(history.present);
@@ -548,12 +578,13 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
   const historySignature=JSON.stringify(historySnapshot);
   React.useEffect(()=>{historyCallback.current?.(historySnapshotRef.current);},[historySignature,drawingHistoryRevision]);
   commandRef.current=command=>{
-    if(!onDrawingsChange)return;
+    if(command.type==='select'&&!drawingEditable&&myCharts){changeSelection(command.ids.filter(id=>drawings.some(d=>d.id===id)));return;}
+    if(!drawingEditable)return;
     if(command.type==="undo")undoDrawings();else if(command.type==="redo")redoDrawings();
     else if(command.type==="select")changeSelection(command.ids.filter(id=>drawings.some(d=>d.id===id)));
     else if(command.type==="cancel"){drawingDocument.reset();setCancelDrawingRevision(v=>v+1);setDrawingStylePreview(null);onActiveDrawingToolChange?.(undefined);changeSelection([]);}
     else if(command.type==="delete"){commitDrawings(drawings.filter(d=>!selectedDrawingSet.has(d.id)),{type:"delete",drawingIds:effectiveSelectedDrawingIds});changeSelection([]);}
-    else if(command.type==="style")commitDrawings(drawings.map(d=>selectedDrawingSet.has(d.id)?{...d,parameters:{...d.parameters,...command.parameters}}:d),{type:"style",drawingIds:effectiveSelectedDrawingIds});
+    else if(command.type==="style")commitDrawings(drawings.map(d=>selectedDrawingSet.has(d.id)&&(!myCharts||!d.locked)?{...d,parameters:{...d.parameters,...command.parameters}}:d),{type:"style",drawingIds:effectiveSelectedDrawingIds});
   };
   const processedCommand=React.useRef<string|number|undefined>(undefined);
   React.useEffect(()=>{if(drawingCommand&&processedCommand.current!==drawingCommand.id){processedCommand.current=drawingCommand.id;commandRef.current(drawingCommand.command);}},[drawingCommand]);
@@ -570,9 +601,9 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
           onScrollToRealtime={() => engineRef.current?.scrollToRealtime({source:"user",gesture:"reset"})}
         />
       ) : null}
-      {onDrawingsChange && showDrawingToolbar ? <DrawingToolbar
+      {drawingEditable && showDrawingToolbar ? <DrawingToolbar
         orientation={drawingToolbarOrientation} className={drawingToolbarClassName} style={drawingToolbarOrientation==="vertical"?{maxHeight:height,overflowY:"auto"}:undefined}
-        tools={drawingTools} activeToolId={activeDrawingTool} selectedDrawing={drawingEditor?undefined:selectedDrawing} selectedDrawings={drawingEditor?[]:selectedDrawings}
+        tools={drawingTools} activeToolId={activeDrawingTool} selectedDrawing={drawingEditor||myCharts?undefined:selectedDrawing} selectedDrawings={drawingEditor||myCharts?[]:selectedDrawings}
         canUndo={drawingHistoryRef.current.past.length > 0} canRedo={drawingHistoryRef.current.future.length > 0}
         onActiveToolChange={(toolId) => { onActiveDrawingToolChange?.(toolId); if (toolId) onDrawingPreferencesChange?.({ ...drawingPreferences, recentToolIds: [toolId, ...(drawingPreferences?.recentToolIds ?? []).filter((id) => id !== toolId)].slice(0, 8) }); }} onUndo={undoDrawings} onRedo={redoDrawings}
         favoriteToolIds={drawingPreferences?.favoriteToolIds} recentToolIds={drawingPreferences?.recentToolIds} keepDrawingMode={drawingPreferences?.keepDrawingMode ?? drawingInteraction?.keepDrawingMode}
@@ -581,7 +612,7 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
         onLockAll={() => commitDrawings(setAllDrawingLock(drawings, true), { type: "lock", drawingIds: drawings.map((drawing) => drawing.id) })}
         onHideAll={() => { commitDrawings(setAllDrawingVisibility(drawings, false), { type: "visibility", drawingIds: drawings.map((drawing) => drawing.id) }); changeSelection([]); }}
         onRemoveAll={() => { commitDrawings([], { type: "clear", drawingIds: drawings.map((drawing) => drawing.id) }); changeSelection([]); }}
-        onCreateAlert={onCreateDrawingAlert && selectedDrawing && (["lines", "channels", "volume"].includes(drawingTools.find((tool) => tool.id === selectedDrawing.type)?.category ?? "") || selectedDrawing.type === "rectangle") ? () => onCreateDrawingAlert?.(selectedDrawing.id) : undefined}
+        onCreateAlert={!myCharts && onCreateDrawingAlert && selectedDrawing && (["lines", "channels", "volume"].includes(drawingTools.find((tool) => tool.id === selectedDrawing.type)?.category ?? "") || selectedDrawing.type === "rectangle") ? () => onCreateDrawingAlert?.(selectedDrawing.id) : undefined}
         onStylePreview={setDrawingStylePreview}
         onLineExtensionChange={changes=>commitDrawings(drawings.map(drawing=>selectedDrawingSet.has(drawing.id)?{...drawing,parameters:{...drawing.parameters,...changes}}:drawing),{type:'style',drawingIds:effectiveSelectedDrawingIds,transactionId:crypto.randomUUID()})}
         onStyleCommit={(changes) => { setDrawingStylePreview(null); commitDrawings(drawings.map((drawing) => selectedDrawingSet.has(drawing.id) ? { ...drawing, parameters: { ...drawing.parameters, ...changes } } : drawing), { type: "style", drawingIds: effectiveSelectedDrawingIds, transactionId: `style-${Date.now()}` }); }}
@@ -618,10 +649,11 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
         data-chart-surface=""
         className={cn("relative min-w-0 flex-1 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60", activeDrawingTool && "cursor-crosshair")}
         style={{ minHeight: interactions ? contentHeight : height }}
-        tabIndex={onDrawingsChange ? 0 : undefined}
+        tabIndex={(myCharts?drawingEditable:onDrawingsChange) ? 0 : undefined}
         aria-label={chartDescription ?? (onDrawingsChange ? "Interactive market chart" : undefined)}
         onKeyDownCapture={(event) => {
-          if((event.target as HTMLElement).closest?.("input,textarea,select,[contenteditable=true]"))return;
+          if(!drawingEditable)return;
+          if((event.target as HTMLElement).closest?.("input,textarea,select,[contenteditable=true]")||myCharts&&event.target!==event.currentTarget)return;
           if (!(event.ctrlKey || event.metaKey)) return;
           if (event.key.toLowerCase() === "z") { event.preventDefault(); event.shiftKey ? redoDrawings() : undoDrawings(); }
           else if (event.key.toLowerCase() === "y") { event.preventDefault(); redoDrawings(); }
@@ -635,8 +667,10 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
         {!renderSurfaceOverlay && crosshairSnapshot && crosshairLegendSeries.length ? <div aria-label="Pane indicator legend" className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[calc(100%-5rem)] flex-wrap gap-x-4 rounded-[var(--radius)] border border-border/70 bg-background/85 px-2 py-1 font-mono text-[0.6875rem] text-muted-foreground shadow-sm backdrop-blur-sm">
           {crosshairLegendSeries.map((series) => <span key={series.id} style={{ color: series.color }}>{series.id} {crosshairSnapshot.values[series.id] == null ? "—" : (series.formatValue?.(crosshairSnapshot.values[series.id]!) ?? numberFormatter.format(crosshairSnapshot.values[series.id]!))}</span>)}
         </div> : null}
-        {engineRef.current && onDrawingsChange ? <DrawingLayer
-          editor={drawingEditor?{...drawingEditor,timeZone:drawingEditor.timeZone??timeZone}:undefined}
+        {engineRef.current && (onDrawingsChange || myCharts) ? <DrawingLayer
+          drawingToolProfile={drawingToolProfile}
+          editable={drawingEditable}
+          editor={drawingEditor?{...drawingEditor,timeZone:drawingEditor.timeZone??timeZone}:myCharts?{active:drawingEditable,timeZone}:undefined}
           interval={interval}
           futureDisplay={!!timeAxis?.futureDisplay}
           cancelRevision={cancelDrawingRevision}
@@ -662,7 +696,7 @@ export const MarketChart = React.forwardRef<MarketChartHandle, MarketChartProps>
         {loading ? <div role="status" className="absolute inset-0 grid place-items-center bg-background"><div className="h-24 w-[70%] animate-pulse motion-reduce:animate-none rounded bg-muted" role="img" aria-label="Loading market chart" /></div> : null}
         {!loading && visibleError ? <div role="alert" className="absolute inset-0 grid place-items-center bg-background p-6 text-center text-sm text-foreground">{visibleError}</div> : null}
         {!loading && !visibleError && data.length === 0 && !timeAxis?.futureDisplay ? <div className="absolute inset-0 grid place-items-center bg-background p-6 text-center text-sm text-muted-foreground">{emptyMessage}</div> : null}
-      </div>{showDrawingObjectTree && onDrawingsChange ? <DrawingObjectTree drawings={drawings} selectedDrawingIds={effectiveSelectedDrawingIds} onSelectedDrawingIdsChange={changeSelection} onRename={(id, name) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, name } : drawing), { type: "rename", drawingIds: [id] })} onReorder={(id, direction) => commitDrawings(reorderDrawing(drawings, id, direction), { type: "reorder", drawingIds: [id] })} onToggleVisibility={(id) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, visible: !drawing.visible } : drawing), { type: "visibility", drawingIds: [id] })} onToggleLock={(id) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, locked: !drawing.locked } : drawing), { type: "lock", drawingIds: [id] })} onDuplicate={(id) => {const duplicateId=`duplicate-${Date.now()}`;commitDrawings(duplicateDrawings(drawings,[id],()=>duplicateId),{type:"duplicate",drawingIds:drawingEditor?.active===true?[duplicateId]:[id]});}} onDelete={(id) => commitDrawings(drawings.filter((drawing) => drawing.id !== id), { type: "delete", drawingIds: [id] })} onGroup={(ids) => commitDrawings(groupDrawings(drawings, ids, `group-${Date.now()}`), { type: "group", drawingIds: ids })} onUngroup={(ids) => commitDrawings(ungroupDrawings(drawings, ids), { type: "ungroup", drawingIds: ids })} /> : null}</div>
+      </div>{showDrawingObjectTree && drawingEditable ? <DrawingObjectTree drawings={drawings} selectedDrawingIds={effectiveSelectedDrawingIds} onSelectedDrawingIdsChange={changeSelection} onRename={(id, name) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, name } : drawing), { type: "rename", drawingIds: [id] })} onReorder={(id, direction) => commitDrawings(reorderDrawing(drawings, id, direction), { type: "reorder", drawingIds: [id] })} onToggleVisibility={(id) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, visible: !drawing.visible } : drawing), { type: "visibility", drawingIds: [id] })} onToggleLock={(id) => commitDrawings(drawings.map((drawing) => drawing.id === id ? { ...drawing, locked: !drawing.locked } : drawing), { type: "lock", drawingIds: [id] })} onDuplicate={(id) => {const duplicateId=`duplicate-${Date.now()}`;commitDrawings(duplicateDrawings(drawings,[id],()=>duplicateId),{type:"duplicate",drawingIds:drawingEditor?.active===true?[duplicateId]:[id]});}} onDelete={(id) => commitDrawings(drawings.filter((drawing) => drawing.id !== id), { type: "delete", drawingIds: [id] })} onGroup={(ids) => commitDrawings(groupDrawings(drawings, ids, `group-${Date.now()}`), { type: "group", drawingIds: ids })} onUngroup={(ids) => commitDrawings(ungroupDrawings(drawings, ids), { type: "ungroup", drawingIds: ids })} /> : null}</div>
       {dataTable === "toggle" ? <div className="flex items-center justify-between gap-3 border-t border-border px-3 py-2 text-xs text-muted-foreground">
         <Button type="button" colorStyle="text" size="xs" onClick={() => setTableOpen((value) => !value)}>{tableOpen ? "Hide data" : "View data"}</Button>
       </div> : null}
