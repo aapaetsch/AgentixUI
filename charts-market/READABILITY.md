@@ -80,3 +80,32 @@ Compact supplied status aggregates affected results rather than repeating an opa
 `MarketChartPresentation.paneHeaderHeights` is an additive low-level layout control; `TechnicalChartView` measures it automatically. `drawingEvidenceLabels` controls repeated supplied drawing callouts. Compact composite legends suppress those callouts while retaining the visible warning summary and complete evidence in details. Low-level defaults preserve existing callouts. Canvas layers receive an optional `resolveColor` function so scoped CSS-variable overrides match SVG/DOM legend swatches.
 
 Keep the host's atomic accepted-bars/results gate, matching dataset/revision identity, controlled ranges, mounted pane preferences, supplied source evidence and drawing history. Use sufficient `minimumPlotHeight` and host vertical scrolling for open panes rather than compressing them. This candidate does not change providers, persistence, economic units, serializers, root dependencies or the product. Publication and exact artifact/lock adoption require separate approval and real cached product acceptance.
+# Compact Canvas axis boxes
+
+`TechnicalChartView` accepts `appearance={{badges:{density:'compact'}}}`; the
+low-level `MarketChart` equivalent is `presentation.badges.density`. The other
+value is `'comfortable'`. Omission and comfortable retain the historical pixels,
+including the shared two-line height when a supplied Open caption is present.
+
+Compact measures the actual caption/value font ink and fits each Canvas box
+independently. At the default11px font, typical single-line price/study/crosshair
+boxes are18–20 CSS px and a supplied two-line Open box28–30px. Fonts and taller
+glyphs can grow beyond these targets to preserve text. The same measured height
+and alphabetic baselines own painting, nearest-anchor collision placement,
+pane-edge bounds and the noninteractive supplied-reference hover explanation.
+Metric-less environments fall back to a conservative font em box. DPR changes
+bitmap resolution without changing CSS-pixel label dimensions.
+
+Density is transient presentation. It adds no saved field, calculation/request
+input, financial computation, source lookup or price-domain/autoscale change.
+Exact supplied reference descriptions and missing/removal semantics are retained.
+Existing priority suppression still applies when a short pane cannot fit every
+box; full supplied reference evidence remains available on the focusable chart.
+Crosshair reservations use the same edge-clamped rectangle that is painted.
+
+The fixed timeline label, chart gesture/control targets, and separately
+focusable moving-average/all-output endpoint-note gutters retain their existing
+geometry. Compact Canvas references still avoid those note rectangles. My Charts
+and other consumers keep their current appearance until explicitly opted in;
+Chart Boards adoption belongs to the product project after candidate/publication
+review. Synthetic light/dark stories are under **Market Charts/Axis Badge Density**.

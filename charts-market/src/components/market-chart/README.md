@@ -71,3 +71,11 @@ the exact controlled viewport/session/default contracts.
 Built-in line/area/baseline price strokes and isolated-point squares honor it;
 runtime updates retain the engine and viewport. See ../../../PRICE-SERIES-THICKNESS.md.
 
+# Axis badge density
+
+Opt into compact Canvas value boxes with
+`presentation={{badges:{density:'compact'}}}`. Omission and `'comfortable'` keep
+the historical layout. `TechnicalChartView` exposes the same option through
+`appearance.badges.density`. See [readability guidance](../../../READABILITY.md)
+for measured heights, larger-font/short-pane limits and unchanged control targets.
+
