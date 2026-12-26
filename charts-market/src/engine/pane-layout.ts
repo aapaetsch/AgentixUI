@@ -5,7 +5,9 @@ export class PaneLayout {
   setWorkspace(enabled: boolean): void { this.workspace=enabled;this.recalculate(); }
   get contentHeight(): number { return this.geometry.reduce((sum,p)=>sum+p.height,0)+this.axisHeight; }
   private definitions: TechnicalPaneState[] = [];
-  setDefinitions(panes: TechnicalPaneState[]): void { this.definitions = panes; this.ids = panes.filter(p => p.visible !== false).sort((a,b) => a.order - b.order).map(p => p.id); this.sizes = Object.fromEntries(panes.map(p => [p.id, p.size])); this.recalculate(); }
+  private collapsedHeaders: Readonly<Record<string, number>> = {};
+  private collapsedHeight(id: string): number { return Math.max(28, this.collapsedHeaders[id] ?? 0); }
+  setDefinitions(panes: TechnicalPaneState[], collapsedHeaders: Readonly<Record<string, number>> = {}): void { this.collapsedHeaders = collapsedHeaders; this.definitions = panes; this.ids = panes.filter(p => p.visible !== false).sort((a,b) => a.order - b.order).map(p => p.id); this.sizes = Object.fromEntries(panes.map(p => [p.id, p.size])); this.recalculate(); }
   private ids: string[] = ["price"];
   private sizes: Record<string, number> = { price: 3 };
   private geometry: MarketPaneGeometry[] = [];
@@ -36,13 +38,13 @@ export class PaneLayout {
   boundaryAt(y: number, tolerance = 5): number { return this.geometry.findIndex((pane, index) => index < this.geometry.length - 1 && Math.abs(y - (pane.top + pane.height)) <= tolerance); }
   private recalculate(): void {
     if(this.workspace){
-      const minima=this.ids.map(id=>{const d=this.definitions.find(p=>p.id===id);return d?.collapsed?28:Math.max(48,d?.minimumSize??48);});
-      const heights=this.ids.map((id,i)=>this.definitions.find(p=>p.id===id)?.collapsed?28:Math.max(minima[i],Math.max(.01,Math.min(1000,this.sizes[id]??1))*100));
+      const minima=this.ids.map(id=>{const d=this.definitions.find(p=>p.id===id);return d?.collapsed?this.collapsedHeight(id):Math.max(48,d?.minimumSize??48);});
+      const heights=this.ids.map((id,i)=>this.definitions.find(p=>p.id===id)?.collapsed?this.collapsedHeight(id):Math.max(minima[i],Math.max(.01,Math.min(1000,this.sizes[id]??1))*100));
       const total=heights.reduce((a,b)=>a+b,0),extra=Math.max(0,this.height-this.axisHeight-total),weight=this.ids.reduce((n,id,i)=>n+(this.definitions.find(p=>p.id===id)?.collapsed?0:heights[i]),0);let top=0;
       this.geometry=this.ids.map((id,i)=>{const height=heights[i]+(this.definitions.find(p=>p.id===id)?.collapsed?0:extra*heights[i]/(weight||1));const pane={id,top,height,width:this.width};top+=height;return pane;});return;
     }
     const usable = Math.max(1, this.height - this.axisHeight); const sizes = this.normalizedSizes; let top = 0;
-    const minima = this.ids.map(id => { const p = this.definitions.find(p => p.id === id); return p?.collapsed ? 28 : p?.minimumSize ?? 0; });
+    const minima = this.ids.map(id => { const p = this.definitions.find(p => p.id === id); return p?.collapsed ? this.collapsedHeight(id) : p?.minimumSize ?? 0; });
     const minimumTotal = minima.reduce((a,b) => a+b, 0); const shrink = minimumTotal > usable ? usable / minimumTotal : 1;
     const weight = this.ids.reduce((sum,id) => sum + (this.definitions.find(p => p.id === id)?.collapsed ? 0 : sizes[id]), 0);
     const heights = this.ids.map((id,i) => minima[i] * shrink + (this.definitions.find(p => p.id === id)?.collapsed ? 0 : Math.max(0, usable - minimumTotal) * sizes[id] / (weight || 1)));

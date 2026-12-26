@@ -16,8 +16,11 @@ Combine with `priceReferences={[{...exactSuppliedReference, showPlotLabel:false,
 appearance={{
   ...existingAppearance,
   studyReadout: expanded ? 'inline' : 'volume-only',
+  readoutSpacing: expanded ? undefined : 'compact',
 }}
 ```
+
+`TechnicalChartAppearance.readoutSpacing` is an optional runtime layout setting for the separate OHLC row. With `'compact'`, the price plot starts 5 CSS pixels below the measured readout box. The box grows with wrapped rows and larger fonts. The price scale, grid, clipping and pointer inspection use that same edge. Omit the setting or pass `'default'` for the original layout. The combined instrument header continues to use its own measured layout.
 
 `'volume-only'` removes indicator, VWAP, drawing and profile legend names, swatches and numeric entries from the compact readout. It shows only actual supplied bar volume with one lowercase `vol` caption. Finite zero remains `vol 0`. Hidden, missing, null or nonfinite volume and no accepted bars produce no row or disclosure; with the external title menu, their header reserves zero height. Inspection uses the exact inspected bar, never a latest/nearby substitute for an unavailable observation. Clearing inspection restores latest supplied volume.
 

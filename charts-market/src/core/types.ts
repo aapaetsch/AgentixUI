@@ -88,6 +88,8 @@ export interface MarketPaneGeometry {
   top: number;
   height: number;
   width: number;
+  /** Top of the usable plot when compact price readout spacing is active. */
+  plotTop?: number;
 }
 
 export interface MarketScaleSnapshot {

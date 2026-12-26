@@ -6,6 +6,8 @@ Quiet compact Boards can opt into `appearance.suppliedStatus='host'` with their 
 
 For compact Boards with a shared checkbox color key, use `appearance.studyReadout='volume-only'`: only finite supplied bar volume appears, with exactly one lowercase `vol` caption. Zero remains zero; hidden/missing/nonfinite volume or no bars creates no readout or header band with an external title menu. All other legend groups disappear without changing selected series, points, axis badges or evidence. Expanded Boards retain `'inline'` and discoverable complete source evidence. Omitted-option full-chart behavior and warnings remain unchanged. See [BOARD-INLINE-READOUT.md](../../../BOARD-INLINE-READOUT.md).
 
+Use `appearance.readoutSpacing='compact'` on grid cards with a separate OHLC row. The renderer measures the volume header and OHLC row, including wraps, and starts the price plot 5 CSS pixels below the readout box. Omit the setting on expanded Boards and My Charts to retain the original inset. See **Market Charts / Board Readout Spacing** for the supplied comparison fixture.
+
 For compact and expanded Board charts, `appearance.studyReadout='inline'` removes the Legend disclosure and group buttons, shows every visible numeric study output and a single lowercase `vol` caption, and measures natural wrapped height without an empty disclosure band. With an external host title menu, no readouts means zero header height. Internal/workspace controls keep their allocation. Exact supplied values/status/context remain accessible and the host must retain discoverable complete source evidence. Default full-chart legends are unchanged. See [BOARD-INLINE-READOUT.md](../../../BOARD-INLINE-READOUT.md).
 
 `priceReferences?: readonly MarketPriceReference[]` adds supplied display-only dotted levels without reserving a study header or introducing drawing/hit targets. The consumer owns exact source/session selection and atomic data/reference admission. Use an empty array for missing evidence. Optional R-prefixed outlined axis values use shared collision placement; the full supplied label and exact price remain accessible. See [PRICE-REFERENCES.md](../../../PRICE-REFERENCES.md) for the typed API, filtering and lifecycle boundaries.
@@ -209,6 +211,8 @@ finite CSS pixels 0.5–5, default 2. Hosts may persist a Thin/Thick choice and 
 it to 1/3px without changing the shared saved-state or financial request schema.
 See ../../../PRICE-SERIES-THICKNESS.md and the Price series thickness stories.
 
+
+Compact unified headers: `appearance.paneHeaderDensity='compact'` applies with `instrumentReadout`; fine/coarse controls use 28/44px at a 16px root font, natural text wraps, measured heights drive plot allocation including collapsed panes. Omission/default and non-unified Board geometry are preserved. See [density API and compatibility](../../../PANE-HEADER-DENSITY.md).
 
 
 ### Study retention and periods

@@ -1,5 +1,7 @@
 # TechnicalChartView
 
+- **Readout spacing:** `appearance.readoutSpacing='compact'` measures the separate OHLC box below the pane header, including wrapped rows. Keep the price inset runtime-only and use the same plot edge for scale, grid, clips and pointer inspection. Preserve the default and unified instrument geometry.
+
 - **Price line width:** inherited `appearance.line.width` forwards unchanged through runtime presentation. Keep per-chart persistence host-owned, outside saved state/request keys. Preserve supplied admission, viewport/history, keyboard and accessible observations. Comparison stories cover line/candlestick/bar Thin/Thick without a new selector.
 
 ## Floating editor maintenance
@@ -72,6 +74,8 @@ Props: forward optional `drawingEditor` and additive `metadata.drawing` without 
   Active unavailable inspection is distinct from idle. Keep pointer output
   non-live and keyboard descriptions equivalent. Default and Board modes remain
   unchanged. Use themed primitives and existing public pane-menu/host actions.
+
+- **Pane header density:** `appearance.paneHeaderDensity='compact'` affects unified instrument readouts only. Keep 1.75rem fine/2.75rem coarse controls in normal header flow; narrow absolute controls must use matching identity reservation. Do not reduce text size, reintroduce negative reorder margins or truncate long names/captions. Measure complete wrapping and preserve the shared scale/grid/clip/pointer edge. Unified collapsed layout must allocate the measured header (including coarse targets), never persist runtime minima or alter saved weights/viewport/request identity. Default and non-unified Board geometry remain compatible. See ../../../PANE-HEADER-DENSITY.md.
 
 
 - **Study retention:** Keep controlled definitions independent of supplied data/status. All real add/settings/hide/remove actions explicitly carry source=user. Never restore controlled removals or admit stale values under another request identity. Period wording counts selected-interval bars. Preserve default and compact Board missing/status/legend/table semantics. See ../../../STUDY-RETENTION.md.

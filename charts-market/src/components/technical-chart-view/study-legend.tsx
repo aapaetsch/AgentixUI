@@ -26,8 +26,8 @@ export function inlineStudyGroups(groups: StudyLegendGroup[], volumeOnly = false
     line.showValue !== false && (!volumeOnly || line.value != null && Number.isFinite(line.value))));
 }
 /** One compact row, with a keyboard/touch reachable complete readout at every width. */
-export function StudyLegend({groups, width, locale, timeLabel, showIdentity, inline = false, volumeOnly = false,compactValues=false, onRequestEvidence, onHeightChange}: {
-  groups: StudyLegendGroup[]; width: number; locale?: string; timeLabel: string; showIdentity: boolean; inline?: boolean; volumeOnly?: boolean;compactValues?:boolean; onRequestEvidence?: () => void; onHeightChange?: (height: number) => void;
+export function StudyLegend({groups, width, locale, timeLabel, showIdentity, inline = false, volumeOnly = false,compactValues=false, wrapLabels=false, onRequestEvidence, onHeightChange}: {
+  groups: StudyLegendGroup[]; width: number; locale?: string; timeLabel: string; showIdentity: boolean; inline?: boolean; volumeOnly?: boolean;compactValues?:boolean; wrapLabels?:boolean; onRequestEvidence?: () => void; onHeightChange?: (height: number) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const returnFocus = React.useRef<HTMLButtonElement | null>(null);
@@ -49,7 +49,7 @@ export function StudyLegend({groups, width, locale, timeLabel, showIdentity, inl
   const primaryLine = groups[0]?.lines.find(line => line.showValue !== false);
   const swatch = (line: StudyLegendGroup['lines'][number]) => <span aria-hidden="true" data-legend-swatch={line.label} className={line.style === 'histogram' ? 'h-2 w-2 shrink-0' : line.style === 'dashed' ? 'w-3 shrink-0 border-t border-dashed' : 'h-0.5 w-3 shrink-0'} style={line.style === 'dashed' ? {borderColor: line.color} : {background: line.color}}/>;
   if(!hasGroups)return null;
-  if(inlineReadout)return <div ref={root} role="list" aria-label="Visible chart legend" aria-live="off" className={cn("pointer-events-auto min-w-0 flex-1 items-baseline gap-x-2 gap-y-0 text-[0.6875rem] leading-4",compactValues&&compact?"grid grid-cols-2":"flex flex-wrap")}>
+  if(inlineReadout)return <div ref={root} role="list" aria-label="Visible chart legend" aria-live="off" className={cn("pointer-events-auto min-w-0 flex-1 items-baseline gap-x-2 gap-y-0 text-[0.6875rem] leading-4",compactValues&&compact?"grid grid-cols-2":"flex flex-wrap",wrapLabels&&compact&&displayedGroups.length===1&&displayedGroups[0].kind!=='bar-volume'&&displayedGroups[0].lines.filter(line=>line.showValue!==false).length===1&&'grid-cols-1')}>
     {displayedGroups.flatMap(group => {
       const lines = group.lines.filter(line => line.showValue !== false);
       const context = group.valueContext === 'range' ? 'Range summary, not a crosshair-time observation' : timeLabel;
@@ -58,8 +58,8 @@ export function StudyLegend({groups, width, locale, timeLabel, showIdentity, inl
         const caption = group.inlineLabel ?? (lines.length === 1 ? group.label : `${group.label} ${line.label}`);
         const raw=line.exactValue!==undefined?line.exactValue:line.value;
         const exact = `${caption}: ${raw ?? 'No supplied sample / warmup'}`;
-        return <span key={`${group.id}:${index}`} role="listitem" aria-label={exact} aria-description={evidence} title={`${exact} · ${evidence}`} className={cn("inline-flex min-w-0 max-w-full items-baseline gap-1 font-mono tabular-nums",compactValues&&compact&&'gap-0.5',compactValues&&compact&&group.kind==='bar-volume'&&'col-span-2')}>
-          {line.color !== 'transparent' ? swatch(line) : null}<span className={cn("font-sans text-muted-foreground",compactValues?'min-w-0 truncate':'shrink-0')}>{caption}</span><span className={cn("min-w-0 truncate",compactValues&&"shrink-0")}>{compactValues?raw==null?'—':compactReadoutValue(line.value,locale,group.kind==='bar-volume'):line.exactValue!==undefined?line.exactValue??'—':readableValue(line.value, locale, line.formatValue)}</span>
+        return <span key={`${group.id}:${index}`} role="listitem" aria-label={exact} aria-description={evidence} title={`${exact} · ${evidence}`} className={cn("inline-flex min-w-0 max-w-full items-baseline gap-1 font-mono tabular-nums",compactValues&&compact&&'gap-0.5',compactValues&&compact&&group.kind==='bar-volume'&&'col-span-2',wrapLabels&&'flex-wrap')}>
+          {line.color !== 'transparent' ? swatch(line) : null}<span className={cn("font-sans text-muted-foreground",compactValues?'min-w-0 truncate':'shrink-0',wrapLabels&&'overflow-visible whitespace-normal break-words text-clip')}>{caption}</span><span className={cn("min-w-0 truncate",compactValues&&"shrink-0")}>{compactValues?raw==null?'—':compactReadoutValue(line.value,locale,group.kind==='bar-volume'):line.exactValue!==undefined?line.exactValue??'—':readableValue(line.value, locale, line.formatValue)}</span>
         </span>;
       });
     })}

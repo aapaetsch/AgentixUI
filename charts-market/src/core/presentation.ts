@@ -17,10 +17,16 @@ export interface MarketTimelinePresentation {
 
 /** Runtime presentation only; deliberately outside the version-1 saved document. */
 export interface MarketChartPresentation {
+  /** Unified instrument headers only: 28px fine-pointer controls, 44px coarse-pointer
+   * controls and naturally wrapped text. Omitted/default preserves existing geometry.
+   * Runtime presentation only; independent of Board readoutSpacing. */
+  paneHeaderDensity?: 'default' | 'compact';
   /** Combined price-pane header already contains OHLC; omit the legacy extra readout allocation. */
   ohlcInPaneHeader?:boolean;
   /** Runtime measured pane chrome, in CSS pixels. Does not change saved panes or economic viewports. */
   paneHeaderHeights?: Readonly<Record<string, number>>;
+  /** Measured compact plot inset from the top of the price pane, in CSS pixels. */
+  priceReadoutInset?: number;
   timeline?: MarketTimelinePresentation;
   /** Supplied drawing evidence callouts; composite compact legends retain evidence in accessible details. Default true. */
   drawingEvidenceLabels?: boolean;
@@ -97,6 +103,7 @@ export interface TechnicalChartGeometry {
 export function validateMarketPresentation(value: MarketChartPresentation = {}): void {
   const check=(v:number|undefined,min:number,max:number,name:string)=>{if(v!=null&&(!Number.isFinite(v)||v<min||v>max))throw Error(`Invalid chart presentation ${name}: expected ${min}..${max}.`);};
   for (const height of Object.values(value.paneHeaderHeights ?? {})) check(height, 0, 1000, 'paneHeaderHeight');
+  check(value.priceReadoutInset, 0, Number.MAX_VALUE, 'priceReadoutInset');
   check(value.line?.width, .5, 5, 'line width');
   check(value.bars?.tickWidth, .5, 5, 'bars tickWidth');
   check(value.timeline?.rightPaddingBars, 0, 150, 'timeline rightPaddingBars');

@@ -15,7 +15,7 @@ export type {TechnicalPaneMenuState} from './pane-menu';
 import {studyLabels, studyValueAt} from './study-presentation';
 import {indicatorDisplayLabel} from '../../core/indicator-labels';
 import {StudyLegend, inlineStudyGroups, type StudyLegendGroup} from './study-legend';
-import {MeasuredPaneHeader} from './pane-header';
+import {MeasuredPaneHeader, OhlcReadout} from './pane-header';
 import {InstrumentReadout,useInstrumentEvidence,applyInstrumentStudyText,instrumentKeyboardText,instrumentPaneDefinitions,instrumentMinimumHeight,type TechnicalChartInstrumentReadout} from './instrument-readout';
 export type {TechnicalChartInstrumentReadout,TechnicalChartReadoutObservation} from './instrument-readout';
 import {supplementaryLegendGroups, type TechnicalChartLegendMetadata} from './legend-groups';
@@ -136,6 +136,8 @@ export interface TechnicalChartAppearance extends MarketChartPresentation {
    * Host-expanded inline details retain complete source evidence.
    * Omission preserves default full-chart legends; this runtime option never changes saved study evidence. */
   studyReadout?: 'inline' | 'volume-only';
+  /** Tighten the space below the separate OHLC row. Defaults to the existing chart layout. */
+  readoutSpacing?: 'default' | 'compact';
   /** One combined navigation/scale/evidence strip. Legacy composition remains the default. */
   navigation?: "standard" | "integrated";
   height: number;
@@ -351,6 +353,7 @@ export const TechnicalChartView = React.forwardRef<
   const accepted=useMarketDataRevision(incomingData,dataIdentity??hostCalculationIdentity,dataRevision,onDataAcceptance);
   const data=accepted.data;
   const unifiedReadout=instrumentReadout!==undefined;
+  const compactPaneHeaders = unifiedReadout && appearance?.paneHeaderDensity === 'compact';
   const instrumentEvidence=useInstrumentEvidence(instrumentReadout?.exactValues,data,dataIdentity??hostCalculationIdentity??'',accepted.revision,accepted.receipt?.status);
   const calculationIdentity=accepted.revision!=null&&accepted.revision<0?undefined:hostCalculationIdentity&&accepted.revision!=null?marketDataCalculationIdentity(hostCalculationIdentity,accepted.revision,dataIdentity??hostCalculationIdentity):hostCalculationIdentity;
   const studyPeriodHelpId = React.useId();
@@ -386,6 +389,7 @@ export const TechnicalChartView = React.forwardRef<
   const displayedPanes=paneDraft??state.panes;
   const paneDraftRef=React.useRef(displayedPanes);paneDraftRef.current=displayedPanes;
   const paneGesture=React.useRef<{id:number;kind:'resize'|'reorder';paneId:string;startY:number;panes:TechnicalPaneState[];height:number;target:HTMLElement}|null>(null);
+  const paneReorderFocus=React.useRef<{paneId:string;order:number}|null>(null);
   const [renderedPlotHeight,setRenderedPlotHeight]=React.useState<number|undefined>(undefined);
   const restorePane=React.useCallback((source:MarketChartChangeMetadata['source']='user')=>{
     const restore=maximizeRestore.current;maximizeRestore.current=null;
@@ -401,9 +405,9 @@ export const TechnicalChartView = React.forwardRef<
     const pending=pendingScrollRestore.current;if(!pending||interactionState.maximizedPaneId)return;
     const snapshot=chartRef.current?.getSnapshot(),bottom=snapshot?.panes.reduce((n,p)=>Math.max(n,p.top+p.height),0)??Infinity;
     if(renderedPlotHeight==null||renderedPlotHeight+1<bottom+28)return;
-    const frame=requestAnimationFrame(()=>{pendingScrollRestore.current=null;if(pending.focus?.isConnected)pending.focus.focus({preventScroll:true});else rootRef.current?.querySelector<HTMLButtonElement>('[data-chart-pane-header] button:not(:disabled)')?.focus({preventScroll:true});const owner=interactions?.scrollOwner;if(owner){if(owner.restoreScrollTop)owner.restoreScrollTop(pending.scrollTop);else owner.scrollTo(pending.scrollTop);}});
+    const frame=requestAnimationFrame(()=>{pendingScrollRestore.current=null;if(!compactPaneHeaders||document.activeElement===document.body){if(pending.focus?.isConnected)pending.focus.focus({preventScroll:true});else rootRef.current?.querySelector<HTMLButtonElement>('[data-chart-pane-header] button:not(:disabled)')?.focus({preventScroll:true});}const owner=interactions?.scrollOwner;if(owner){if(owner.restoreScrollTop)owner.restoreScrollTop(pending.scrollTop);else owner.scrollTo(pending.scrollTop);}});
     return()=>cancelAnimationFrame(frame);
-  },[interactionState.maximizedPaneId,renderedPlotHeight,interactions?.scrollOwner,paneDataset]);
+  },[interactionState.maximizedPaneId,renderedPlotHeight,interactions?.scrollOwner,paneDataset,compactPaneHeaders]);
   React.useEffect(()=>{if(interactionState.maximizedPaneId&&!state.panes.some(p=>p.id===interactionState.maximizedPaneId&&p.visible!==false))restorePane('data');},[state.panes,interactionState.maximizedPaneId,restorePane]);
   const [earningsOpen, setEarningsOpen] = React.useState(false);
   const earningsTriggerRef = React.useRef<HTMLButtonElement | null>(null);
@@ -441,10 +445,23 @@ export const TechnicalChartView = React.forwardRef<
   const [profileHit, setProfileHit] = React.useState<VolumeProfileHit>();
   const [tableOpen, setTableOpen] = React.useState(false);
   const [paneHeaderHeights, setPaneHeaderHeights] = React.useState<Record<string, number>>({});
+  const compactOhlc = appearance?.readoutSpacing === 'compact' && !unifiedReadout;
+  const [ohlcHeight, setOhlcHeight] = React.useState<number>();
   const readoutMaximizedPane=workspace?interactionState.maximizedPaneId:undefined;
-  const renderingPanes=React.useMemo(()=>unifiedReadout?instrumentPaneDefinitions(displayedPanes,paneHeaderHeights,readoutMaximizedPane):displayedPanes,[unifiedReadout,displayedPanes,paneHeaderHeights,readoutMaximizedPane]);
-  const minimumPlotHeight=Math.max(appearance?.minimumPlotHeight??120,unifiedReadout?instrumentMinimumHeight(renderingPanes,readoutMaximizedPane):0);
-  const presentation = React.useMemo(() => ({...appearance,...(unifiedReadout?{ohlcInPaneHeader:true}:{}), drawingEvidenceLabels: appearance?.drawingEvidenceLabels ?? appearance?.legends !== 'compact', paneHeaderHeights}), [appearance, paneHeaderHeights,unifiedReadout]);
+  const priceReadoutInset = compactOhlc && ohlcHeight != null
+    ? (paneHeaderHeights.price ?? 0) + ohlcHeight + 5
+    : undefined;
+  const renderingPanes = React.useMemo(() => {
+    if (unifiedReadout) return instrumentPaneDefinitions(displayedPanes, paneHeaderHeights, readoutMaximizedPane);
+    if (priceReadoutInset == null) return displayedPanes;
+    // Leave the existing bottom allowance and a usable body below wrapped readouts.
+    return displayedPanes.map(pane => pane.id === 'price'
+      ? {...pane, minimumSize: Math.max(pane.minimumSize ?? 0, priceReadoutInset + 28 + 48)}
+      : pane);
+  }, [unifiedReadout, displayedPanes, paneHeaderHeights, readoutMaximizedPane, priceReadoutInset]);
+  const minimumPlotHeight = Math.max(appearance?.minimumPlotHeight ?? 120,
+    unifiedReadout || priceReadoutInset != null ? instrumentMinimumHeight(renderingPanes, readoutMaximizedPane) : 0);
+  const presentation = React.useMemo(() => ({...appearance,...(unifiedReadout?{ohlcInPaneHeader:true}:{}), drawingEvidenceLabels: appearance?.drawingEvidenceLabels ?? appearance?.legends !== 'compact', paneHeaderHeights, priceReadoutInset}), [appearance, paneHeaderHeights, unifiedReadout, priceReadoutInset]);
   const [jumpDate, setJumpDate] = React.useState("");
   const [settledRange, setSettledRange] = React.useState<
     VisibleRange | undefined
@@ -803,19 +820,19 @@ export const TechnicalChartView = React.forwardRef<
               hasContent={hasHeaderContent}
               compactReadout={compactReadout}
               onHeightChange={height=>setPaneHeaderHeights(previous=>previous[pane.id]==null||Math.abs(previous[pane.id]-height)>(compactReadout?0:1)?{...previous,[pane.id]:height}:previous)}
-              className={cn("absolute left-2 right-20 z-10 flex min-w-0 items-start gap-1 bg-background/90 text-[0.6875rem]",unifiedReadout&&"group",workspace?"pointer-events-auto":"pointer-events-none")}
+              className={cn("absolute left-2 right-20 z-10 flex min-w-0 items-start gap-1 bg-background/90 text-[0.6875rem]",unifiedReadout&&"group",compactPaneHeaders&&"[--chart-pane-control-size:1.75rem] [@media(pointer:coarse)]:[--chart-pane-control-size:2.75rem]",workspace?"pointer-events-auto":"pointer-events-none")}
               style={{ top: geometry.top, left: (geometry.left ?? 0) + 8, ...(inlineReadout?{right:'auto',width:Math.max(0,geometry.width-16)}:{}) }}
               label={`${paneLabel} pane legend`}
               onDoubleClick={event=>{if(workspace && !(event.target as HTMLElement).closest('button,input,[role="menuitem"]'))togglePane(pane.id);}}
             >
-              {workspace?(pane.collapsed?<span aria-hidden="true" className="w-11 shrink-0" />:<button type="button" disabled={!!interactionState.maximizedPaneId} aria-label={`Reorder ${paneLabel} pane`} className={cn("pointer-events-auto relative top-2 z-20 -my-2 flex size-11 shrink-0 touch-none items-center justify-center rounded text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",narrowInstrument&&"absolute left-0 top-0 my-0")} onPointerDown={event=>startPaneGesture(event,'reorder',pane.id,geometry.height)} onPointerMove={movePaneGesture} onPointerUp={endPaneGesture} onPointerCancel={cancelPaneGesture} onLostPointerCapture={cancelPaneGesture} onKeyDown={event=>{if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();const panes=technicalChartViewReducer({...state,panes:displayedPanes},{type:'move-pane',id:pane.id,direction:event.key==='ArrowUp'?-1:1}).panes;publishPaneDraft(panes,{source:'user',gesture:'pane-reorder',phase:'end',paneId:pane.id});}}}><span aria-hidden="true" className={narrowInstrument?undefined:"inline-block -translate-y-2"}>↕</span></button>):null}
+              {workspace?(pane.collapsed?<span aria-hidden="true" className={cn("w-11 shrink-0",compactPaneHeaders&&"w-7 [@media(pointer:coarse)]:w-11")} />:<button type="button" disabled={!!interactionState.maximizedPaneId} aria-label={`Reorder ${paneLabel} pane`} ref={node=>{const pending=paneReorderFocus.current;if(node&&pending?.paneId===pane.id&&pending.order===paneIndex){node.focus({preventScroll:true});paneReorderFocus.current=null;}}} className={cn("pointer-events-auto relative top-2 z-20 -my-2 flex size-11 shrink-0 touch-none items-center justify-center rounded text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",compactPaneHeaders&&"static my-0 size-7 [@media(pointer:coarse)]:size-11",narrowInstrument&&"absolute left-0 top-0 my-0")} onPointerDown={event=>startPaneGesture(event,'reorder',pane.id,geometry.height)} onPointerMove={movePaneGesture} onPointerUp={endPaneGesture} onPointerCancel={cancelPaneGesture} onLostPointerCapture={cancelPaneGesture} onKeyDown={event=>{if(event.key==='ArrowUp'||event.key==='ArrowDown'){event.preventDefault();const panes=technicalChartViewReducer({...state,panes:displayedPanes},{type:'move-pane',id:pane.id,direction:event.key==='ArrowUp'?-1:1}).panes;if(compactPaneHeaders)paneReorderFocus.current={paneId:pane.id,order:panes.find(item=>item.id===pane.id)?.order??paneIndex};publishPaneDraft(panes,{source:'user',gesture:'pane-reorder',phase:'end',paneId:pane.id});}}}><span aria-hidden="true" className={narrowInstrument||compactPaneHeaders?undefined:"inline-block -translate-y-2"}>↕</span></button>):null}
               <DropdownMenu open={paneMenu===undefined?undefined:paneMenu?.paneId===pane.id}
                 onOpenChange={open=>{if(!open)onPaneMenuChange?.(null);else{const trigger=paneActionRefs.current.get(pane.id),bounds=trigger?.getBoundingClientRect();if(bounds)onPaneMenuChange?.({paneId:pane.id,anchor:{x:bounds.left,y:bounds.bottom},returnFocus:trigger});}}}>
-                {paneMenuTrigger==='internal'?<span className={cn(unifiedReadout?'pointer-events-auto order-last inline-flex size-11 shrink-0':'contents',narrowInstrument&&'absolute top-0',unifiedReadout&&pane.collapsed&&'h-7')} style={narrowInstrument?{right:headerEarnings?'2.75rem':0}:undefined}><DropdownMenuTrigger asChild>
+                {paneMenuTrigger==='internal'?<span className={cn(unifiedReadout?'pointer-events-auto order-last inline-flex size-11 shrink-0':'contents',narrowInstrument&&'absolute top-0',unifiedReadout&&pane.collapsed&&'h-7',compactPaneHeaders&&'size-7 [@media(pointer:coarse)]:size-11')} style={narrowInstrument?{right:headerEarnings?compactPaneHeaders?'var(--chart-pane-control-size)':'2.75rem':0}:undefined}><DropdownMenuTrigger asChild>
                   <Button
                     size="xs"
                     colorStyle="ghost"
-                    className={cn("pointer-events-auto h-7 max-w-[45%] shrink-0 bg-background/90 px-1",unifiedReadout&&"order-last size-11 min-w-11 opacity-0 focus:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100",unifiedReadout&&pane.collapsed&&'h-7')}
+                    className={cn("pointer-events-auto h-7 max-w-[45%] shrink-0 bg-background/90 px-1",unifiedReadout&&"order-last size-11 min-w-11 opacity-0 focus:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100",unifiedReadout&&pane.collapsed&&'h-7',compactPaneHeaders&&'size-7 min-w-7 [@media(pointer:coarse)]:size-11 [@media(pointer:coarse)]:min-w-11 [@media(pointer:coarse)]:opacity-100')}
                     ref={node=>{if(node)paneActionRefs.current.set(pane.id,node);else paneActionRefs.current.delete(pane.id);}}
                     aria-label={`${paneLabel} pane actions`}
                     style={paneMenu?.paneId===pane.id?{position:'fixed',left:paneMenu.anchor.x,top:paneMenu.anchor.y,width:1,height:1,pointerEvents:'none',opacity:0}:undefined}
@@ -935,14 +952,15 @@ export const TechnicalChartView = React.forwardRef<
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
-              {!pane.collapsed?(instrumentReadout&&pane.id==='price'?<InstrumentReadout value={instrumentReadout} symbol={symbol} interval={interval} bar={inspectedBar} evidence={instrumentEvidence} timeLabel={timeLabel} narrow={narrowInstrument} actionsWidth={(paneMenuTrigger==='internal'?44:0)+(headerEarnings?44:0)} leadingWidth={workspace?44:0} locale={appearance?.locale}><StudyLegend groups={groups} compactValues={unifiedReadout} inline={inlineReadout} volumeOnly={volumeOnly} width={Math.max(80,geometry.width-(unifiedReadout?16:pane.id==='price'?100:90))} locale={appearance?.locale} timeLabel={timeLabel} showIdentity={pane.id === 'price' || pane.studyIds.length > 1}
-                  onRequestEvidence={appearance?.suppliedStatus!=='host'&&appearance?.suppliedDetails!==false&&onRequestSuppliedDetails ? () => onRequestSuppliedDetails({requests, results: matchedResults, rejectedResults: Object.fromEntries(requests.filter(request => suppliedResults[request.instanceId] && !matchedResults[request.instanceId]).map(request => [request.instanceId, suppliedResults[request.instanceId]])), missingIdentity: !calculationIdentity, availability: dataAvailability}) : undefined}/></InstrumentReadout>:<StudyLegend groups={groups} compactValues={unifiedReadout} inline={inlineReadout} volumeOnly={volumeOnly} width={Math.max(80,geometry.width-(unifiedReadout?16:pane.id==='price'?100:90))} locale={appearance?.locale} timeLabel={timeLabel} showIdentity={pane.id === 'price' || pane.studyIds.length > 1}
+              {!pane.collapsed?(instrumentReadout&&pane.id==='price'?<InstrumentReadout value={instrumentReadout} symbol={symbol} interval={interval} bar={inspectedBar} evidence={instrumentEvidence} timeLabel={timeLabel} narrow={narrowInstrument} compactHeader={compactPaneHeaders} actionsWidth={(paneMenuTrigger==='internal'?44:0)+(headerEarnings?44:0)} leadingWidth={workspace?44:0} locale={appearance?.locale}><StudyLegend groups={groups} compactValues={unifiedReadout} wrapLabels={compactPaneHeaders} inline={inlineReadout} volumeOnly={volumeOnly} width={Math.max(80,geometry.width-(unifiedReadout?16:pane.id==='price'?100:90))} locale={appearance?.locale} timeLabel={timeLabel} showIdentity={pane.id === 'price' || pane.studyIds.length > 1}
+                  onRequestEvidence={appearance?.suppliedStatus!=='host'&&appearance?.suppliedDetails!==false&&onRequestSuppliedDetails ? () => onRequestSuppliedDetails({requests, results: matchedResults, rejectedResults: Object.fromEntries(requests.filter(request => suppliedResults[request.instanceId] && !matchedResults[request.instanceId]).map(request => [request.instanceId, suppliedResults[request.instanceId]])), missingIdentity: !calculationIdentity, availability: dataAvailability}) : undefined}/></InstrumentReadout>:<StudyLegend groups={groups} compactValues={unifiedReadout} wrapLabels={compactPaneHeaders} inline={inlineReadout} volumeOnly={volumeOnly} width={Math.max(80,geometry.width-(unifiedReadout?16:pane.id==='price'?100:90))} locale={appearance?.locale} timeLabel={timeLabel} showIdentity={pane.id === 'price' || pane.studyIds.length > 1}
                   onRequestEvidence={appearance?.suppliedStatus!=='host'&&appearance?.suppliedDetails!==false&&onRequestSuppliedDetails ? () => onRequestSuppliedDetails({requests, results: matchedResults, rejectedResults: Object.fromEntries(requests.filter(request => suppliedResults[request.instanceId] && !matchedResults[request.instanceId]).map(request => [request.instanceId, suppliedResults[request.instanceId]])), missingIdentity: !calculationIdentity, availability: dataAvailability}) : undefined}/>):null}
-              {headerEarnings?<button type="button" aria-label="Earnings events" className={cn("pointer-events-auto order-last flex size-11 shrink-0 items-center justify-center text-xs focus-visible:ring-2 focus-visible:ring-ring",narrowInstrument&&'absolute right-0 top-0')} onClick={()=>setEarningsOpen(true)}>E</button>:null}
+              {headerEarnings?<button type="button" aria-label="Earnings events" className={cn("pointer-events-auto order-last flex size-11 shrink-0 items-center justify-center text-xs focus-visible:ring-2 focus-visible:ring-ring",compactPaneHeaders&&'size-7 [@media(pointer:coarse)]:size-11',narrowInstrument&&'absolute right-0 top-0')} onClick={event=>{earningsTriggerRef.current=event.currentTarget;setEarningsOpen(true);}}>E</button>:null}
             </MeasuredPaneHeader>
             {pane.id === "price" && !pane.collapsed ? (
               <>
-                {!unifiedReadout?<div
+                {!unifiedReadout?<OhlcReadout
+                  onHeightChange={compactOhlc ? setOhlcHeight : undefined}
                   aria-label="OHLC readout"
                   aria-live="off"
                   className="pointer-events-none absolute right-20 z-10 flex flex-wrap items-baseline gap-x-2 overflow-hidden bg-background/90 font-mono text-[0.6875rem] leading-[0.875rem] tabular-nums"
@@ -950,7 +968,7 @@ export const TechnicalChartView = React.forwardRef<
                     top: geometry.top + headerHeight,
                     left: (geometry.left ?? 0) + 8,
                     ...(inlineReadout?{right:'auto',width:Math.max(0,geometry.width-16)}:{}),
-                    maxHeight: Math.max(0,Math.min(28,geometry.height-headerHeight)),
+                    maxHeight: compactOhlc ? undefined : Math.max(0,Math.min(28,geometry.height-headerHeight)),
                   }}
                 >
                   {(["open", "high", "low", "close"] as const).map((key) => (
@@ -976,7 +994,7 @@ export const TechnicalChartView = React.forwardRef<
                   >
                     {futureOnly?"Future display · unavailable":snapshot.crosshair ? "Inspect" : "Last"}{inspectedBar?.incomplete ? " · Incomplete bar" : ""} {!futureOnly&&countdown}
                   </span>
-                </div>:null}
+                </OhlcReadout>:null}
                 {earningsEvents.map(({ event, anchor }) => {
                   const x =
                     anchor == null
