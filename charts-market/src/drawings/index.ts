@@ -189,6 +189,10 @@ export {
   hitTestDrawings, hitTestPrimitives, pointInRect, resolveDrawingRenderer,
 } from "./geometry";
 export { DrawingLayer, DrawingToolbar } from "./drawing-layer";
+export {DrawingSidebar,myChartsDrawingSidebarFamilies} from './drawing-sidebar';
+export type {DrawingSidebarProps,DrawingSidebarFamily,DrawingSidebarSection,DrawingSidebarRememberedTools} from './drawing-sidebar';
+export {DrawingToolIcon,myChartsDrawingIconPaths} from './drawing-tool-icon';
+export type {DrawingToolIconProps} from './drawing-tool-icon';
 export { defaultDrawingInteraction } from "./drawing-layer";
 export type { DrawingInteractionConfig, DrawingLayerProps, DrawingSnapMode, DrawingToolbarProps } from "./drawing-layer";
 export { DrawingObjectTree } from "./object-tree";
