@@ -1541,6 +1541,18 @@ export type {
 } from "./components/carousel";
 
 // -----------------------------------------------------------------------------
+// Controlled calendar views
+// -----------------------------------------------------------------------------
+export { CalendarGrid } from "./components/calendar-grid";
+export type {
+  CalendarDay, CalendarEntry, CalendarGroupCount, CalendarView, CalendarGridProps,
+} from "./components/calendar-grid";
+export { CalendarNavigation } from "./components/calendar-navigation";
+export type { CalendarNavigationProps, CalendarNavigationLabels } from "./components/calendar-navigation";
+export { CalendarAgenda } from "./components/calendar-agenda";
+export type { CalendarAgendaProps, CalendarAgendaSection } from "./components/calendar-agenda";
+
+// -----------------------------------------------------------------------------
 // DatePicker
 // -----------------------------------------------------------------------------
 export {

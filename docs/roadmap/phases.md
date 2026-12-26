@@ -70,6 +70,7 @@
 **Goal:** Complete date and time selection components
 
 - [x] Date Picker (complete)
+- [x] Shared calendar controls (month and week grid, navigation and agenda)
 - [x] Time Picker (complete)
 - [x] DateTimePicker (complete)
 

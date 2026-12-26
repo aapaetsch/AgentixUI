@@ -1,5 +1,7 @@
 # aapaetsch-ui-kit Component Library Roadmap
 
+Shared calendar controls (2026-12-23) ✅ Complete — [CalendarGrid](../src/components/calendar-grid/README.md), [CalendarNavigation](../src/components/calendar-navigation/README.md) and [CalendarAgenda](../src/components/calendar-agenda/README.md) form one advanced family. Includes controlled month and week views, responsive group counts, supplied tones and amounts, keyboard date selection and custom agenda items. Thirteen focused tests, two time zones and 19 stories checked at 390px and 1280px.
+
 Repository organization (2026-11-12): ✅ Complete — grouped shared fullscreen portal support and integrated market-chart features for source control; made the root README an overview of all four packages and retained the detailed UI guide at `docs/ui-kit.md`. Generated chart validation trees remain local and ignored; portable historical publication receipts and release qualifications are tracked in `docs/evidence/market-feature-releases.md`. No package versions, dependency locks, or component counts changed.
 
 Historical `.chart-*-validation/` paths below refer to local evidence, not files included in a fresh clone. See the [portable release records and evidence policy](evidence/market-feature-releases.md).
