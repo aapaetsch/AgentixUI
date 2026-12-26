@@ -5,6 +5,8 @@ export interface TechnicalEarningsEvent {
   /** Consumer-supplied announcement date; never fetched by the UI kit. */
   time: MarketTime;
   label?: string;
+  /** Consumer-supplied result; never inferred from EPS by the renderer. */
+  outcome?: "beat" | "miss" | "inline";
   session?: "before-open" | "after-close" | "during-session" | "unknown";
   estimated?: boolean;
   reportedEps?: number;
@@ -39,7 +41,20 @@ export function earningsDescription(event: TechnicalEarningsEvent): string {
   const date = new Date(marketTimeKey(event.time) * 1000)
     .toISOString()
     .slice(0, 10);
-  return `${event.label ?? "Earnings"} · ${date}${event.estimated ? " · Estimated date" : ""}${event.session && event.session !== "unknown" ? ` · ${event.session.replaceAll("-", " ")}` : ""}`;
+  const label = event.label ?? "Earnings";
+  const outcome = earningsOutcomePresentation(event.outcome);
+  const result = outcome.label && !outcome.wording.test(label) ? ` · ${outcome.label}` : "";
+  return `${label} · ${date}${event.estimated ? " · Estimated date" : ""}${event.session && event.session !== "unknown" ? ` · ${event.session.replaceAll("-", " ")}` : ""}${result}`;
+}
+
+/** Display metadata only. Unknown runtime values retain the legacy neutral pin. */
+export function earningsOutcomePresentation(outcome: TechnicalEarningsEvent["outcome"]) {
+  switch (outcome) {
+    case "beat": return {label: "Beat", wording: /\bbeats?\b/i, glyph: "↑", className: "border-[hsl(var(--positive))] text-[hsl(var(--positive))]"};
+    case "miss": return {label: "Miss", wording: /\bmiss(?:es|ed)?\b/i, glyph: "↓", className: "border-[hsl(var(--negative))] text-[hsl(var(--negative))]"};
+    case "inline": return {label: "In line", wording: /\bin[\s-]?line\b/i, glyph: "=", className: "border-violet-400 text-foreground"};
+    default: return {label: "", wording: /$^/, glyph: "", className: "border-violet-400 text-foreground"};
+  }
 }
 
 /** Inclusive plot visibility uses the unchanged economic coordinate. Only the

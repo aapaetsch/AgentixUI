@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { earningsBarTime, earningsDescription, earningsPinLeft } from "./earnings";
+import { earningsBarTime, earningsDescription, earningsPinLeft, earningsOutcomePresentation } from "./earnings";
 import { PriceScale } from "../../engine/price-scale";
 import type { OhlcBar, MarketTime } from "../../core";
 import type { TechnicalEarningsEvent } from "./earnings";
@@ -12,6 +12,22 @@ const bars: OhlcBar[] = (["2026-09-04", "2026-09-08", "2026-09-09"] as MarketTim
   close: 101,
 }));
 describe("earnings date placement", () => {
+  it.each([['beat', 'Beat', '↑'], ['miss', 'Miss', '↓'], ['inline', 'In line', '=']] as const)("describes supplied %s without calculating from contradictory EPS", (outcome, label, glyph) => {
+    const event: TechnicalEarningsEvent = {id:'result', time:'2026-09-08', outcome, reportedEps:0, estimatedEps:10};
+    expect(earningsDescription(event)).toBe(`Earnings · 2026-09-08 · ${label}`);
+    expect(earningsOutcomePresentation(outcome).glyph).toBe(glyph);
+  });
+  it.each([['beat','Earnings · 🟢 Beat'], ['miss','EPS missed'], ['inline','EPS in line'], ['inline','In-line EPS'], ['inline','Inline result']] as const)("does not repeat %s in supplied labels", (outcome, label) => {
+    expect(earningsDescription({id:'label',time:'2026-09-08',outcome,label})).toBe(`${label} · 2026-09-08`);
+  });
+  it('preserves legacy descriptions and treats unknown runtime outcomes as neutral', () => {
+    const event: TechnicalEarningsEvent = {id:'legacy',time:'2026-09-08',estimated:true,session:'after-close',reportedEps:20,estimatedEps:1};
+    expect(earningsDescription(event)).toBe('Earnings · 2026-09-08 · Estimated date · after close');
+    expect(earningsOutcomePresentation(undefined).glyph).toBe('');
+    const unknown = {...event,outcome:'unknown'} as unknown as TechnicalEarningsEvent;
+    expect(earningsDescription(unknown)).toBe(earningsDescription(event));
+    expect(earningsOutcomePresentation(unknown.outcome).className).toBe('border-violet-400 text-foreground');
+  });
   it("aligns a non-session announcement to the next available candle", () => {
     expect(earningsBarTime({ id: "weekend", time: "2026-09-06" }, bars)).toBe(
       "2026-09-08",
