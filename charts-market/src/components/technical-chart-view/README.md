@@ -209,3 +209,8 @@ finite CSS pixels 0.5–5, default 2. Hosts may persist a Thin/Thick choice and 
 it to 1/3px without changing the shared saved-state or financial request schema.
 See ../../../PRICE-SERIES-THICKNESS.md and the Price series thickness stories.
 
+
+
+### Study retention and periods
+
+Controlled definitions remain authoritative across supplied loading, warmup, unavailable and rejected results. Actual indicator add/settings/remove transactions carry `source: "user"`. A period counts bars of the selected interval, never calendar days independently of that interval. See [STUDY-RETENTION.md](../../../STUDY-RETENTION.md).

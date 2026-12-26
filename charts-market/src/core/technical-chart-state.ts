@@ -108,6 +108,7 @@ export interface TechnicalChartViewChangeMetadata {
   drawing?: import('../drawings').DrawingChangeMetadata;
   phase?: import("./presentation").MarketChartChangeMetadata["phase"];
   paneId?: string;
+  /** User indicator add/settings/remove actions carry `user`; controlled inputs and supplied results never create those transactions. */
   source?: import("./presentation").MarketChartChangeMetadata["source"];
   gesture?: import("./presentation").MarketChartChangeMetadata["gesture"];
   type:

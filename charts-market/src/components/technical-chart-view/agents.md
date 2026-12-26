@@ -72,3 +72,6 @@ Props: forward optional `drawingEditor` and additive `metadata.drawing` without 
   Active unavailable inspection is distinct from idle. Keep pointer output
   non-live and keyboard descriptions equivalent. Default and Board modes remain
   unchanged. Use themed primitives and existing public pane-menu/host actions.
+
+
+- **Study retention:** Keep controlled definitions independent of supplied data/status. All real add/settings/hide/remove actions explicitly carry source=user. Never restore controlled removals or admit stale values under another request identity. Period wording counts selected-interval bars. Preserve default and compact Board missing/status/legend/table semantics. See ../../../STUDY-RETENTION.md.
