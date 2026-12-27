@@ -1,217 +1,162 @@
-name: Release packages to npm
-
-# Publishes original icons, the UI kit and both chart workspaces with Sigstore provenance when a tag
-# matching a package release tag is pushed. `v*` coordinates all unpublished
-# package versions; icons/chart tags release one workspace independently.
-# Provenance requires:
-#   - `id-token: write` permission (below)
-#   - an `NPM_TOKEN` repo secret with publish rights on all four packages
-#   - Actions: "Allow GitHub Actions to create and approve pull requests"
-#     is NOT required; workflow permissions must allow `id-token: write`.
-#
-# The workflow builds from a clean checkout (no dist committed) so the
-# published bytes are reproducible from the tag.
-
+name: Stage verified market chart beta for owner approval
 on:
   push:
     tags:
-      - "v*"
-      - "charts-v*"
-      - "charts-market-v*"
-      - "icons-v*"
-
+      - "charts-market-stage-v0.1.0-beta.4-readout-spacing.1"
 permissions:
   contents: read
+  actions: read
   id-token: write
-
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
-
+concurrency: owner-approval-0.1.0-beta.4-readout-spacing.1
 jobs:
-  publish:
-    name: Build & publish
+  stage:
+    if: github.repository == 'aapaetsch/AgentixUI' && github.run_attempt == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    # Only run for tags pushed to the main repo (not forks).
-    if: github.repository == 'aapaetsch/AgentixUI'
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
-          node-version: "22.17.0"
-          cache: npm
+          node-version: "22.22.2"
           registry-url: "https://registry.npmjs.org/"
-
-      - name: Resolve release targets
-        id: release
-        run: |
-          case "$GITHUB_REF_NAME" in
-            icons-v*)
-              PACKAGE_PATH="icons/package.json"
-              TAG_VERSION="${GITHUB_REF_NAME#icons-v}"
-              TARGETS="icons"
-              ;;
-            charts-market-v*)
-              PACKAGE_PATH="charts-market/package.json"
-              TAG_VERSION="${GITHUB_REF_NAME#charts-market-v}"
-              TARGETS="market"
-              ;;
-            charts-v*)
-              PACKAGE_PATH="charts/package.json"
-              TAG_VERSION="${GITHUB_REF_NAME#charts-v}"
-              TARGETS="charts"
-              ;;
-            v*)
-              PACKAGE_PATH="package.json"
-              TAG_VERSION="${GITHUB_REF_NAME#v}"
-              TARGETS="icons ui charts market"
-              ;;
-            *)
-              echo "::error::Unsupported release tag $GITHUB_REF_NAME"
-              exit 1
-              ;;
-          esac
-
-          PACKAGE_VERSION=$(node -p "require('./${PACKAGE_PATH}').version")
-          echo "${PACKAGE_PATH}: ${PACKAGE_VERSION}"
-          echo "tag: ${TAG_VERSION}"
-          if [ "$PACKAGE_VERSION" != "$TAG_VERSION" ]; then
-            echo "::error::Tag version $TAG_VERSION does not match ${PACKAGE_PATH} version $PACKAGE_VERSION"
-            exit 1
-          fi
-          echo "targets=${TARGETS}" >> "$GITHUB_OUTPUT"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build icon dependency for source checks
-        run: npm run build:icons
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Verify generated icons and migration
-        run: npm run icons:check
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Test
-        run: npm test
-
-      - name: Build
-        run: npm run build
-
-      - name: Verify dist artifacts
-        run: |
-          test -f dist/index.js
-          test -f dist/index.mjs
-          test -f dist/index.d.ts
-          test -f dist/globals.css
-          test -f dist/react-server.js
-          test -f dist/react-server.mjs
-          test -f dist/finance.js
-          test -f dist/finance.mjs
-          test -f dist/templates/investment-ops/index.js
-          test -f charts/dist/index.js
-          test -f charts/dist/index.cjs
-          test -f charts/dist/index.d.ts
-          test -f charts/dist/quant.js
-          test -f charts-market/dist/index.js
-          test -f charts-market/dist/index.d.ts
-          test -f charts-market/dist/drawings.js
-          test -f charts-market/dist/workspace.js
-
-      - name: Verify clean React 18 chart consumer
-        run: npm run verify:chart-consumer
-
-      - name: Verify packed icon consumers
-        run: npm run verify:icons
-
-      - name: Verify Next.js icon consumer
-        run: npm run verify:icons-next
-
-      - name: Build Storybook
-        run: npm run build-storybook
-
-      - name: Dry-run package contents
-        run: |
-          npm pack --dry-run --ignore-scripts
-          npm pack --dry-run --ignore-scripts --workspace aapaetsch-icons
-          npm pack --dry-run --ignore-scripts --workspace aapaetsch-charts
-          npm pack --dry-run --ignore-scripts --workspace aapaetsch-charts-market
-
-      - name: Freeze release archives and integrity evidence
-        run: npm run evidence:icons
-
-      - name: Save exact release archives
-        uses: actions/upload-artifact@v4
+      - name: Retrieve the original checked package archives
+        uses: actions/download-artifact@v4
         with:
-          name: packages-${{ github.ref_name }}
-          path: |
-            .icon-validation/artifacts/*.tgz
-            docs/evidence/icons-artifacts.json
-          include-hidden-files: true
-          if-no-files-found: error
-
-      - name: Detect unpublished package versions
-        id: unpublished
-        shell: bash
+          github-token: ${{ github.token }}
+          run-id: 52170748856
+          name: packages-charts-market-v0.1.0-beta.4-readout-spacing.1
+          path: frozen
+      - name: Verify, stage once and verify the registry copy
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          should_publish() {
-            local target="$1"
-            local name="$2"
-            local manifest="$3"
-            local version
-            version=$(node -p "require('./${manifest}').version")
+          node --input-type=commonjs <<'NODE'
+          /* global __dirname, process, Buffer, fetch, AbortSignal, console */
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const cp = require('node:child_process');
+          const crypto = require('node:crypto');
+          const assert = require('node:assert/strict');
 
-            if [[ " ${{ steps.release.outputs.targets }} " != *" ${target} "* ]]; then
-              echo "${target}=false" >> "$GITHUB_OUTPUT"
-            elif npm view "${name}@${version}" version >/dev/null 2>&1; then
-              echo "::notice::Skipping ${name}@${version}; it is already published"
-              echo "${target}=false" >> "$GITHUB_OUTPUT"
-            else
-              echo "${target}=true" >> "$GITHUB_OUTPUT"
-            fi
+          // Auth-only continuation. This helper stages once and NEVER approves a release.
+          const root = fs.realpathSync(process.cwd());
+          const version = '0.1.0-beta.4-readout-spacing.1';
+          const stageTag = 'charts-market-stage-v' + version;
+          const sourceCommit = 'a3f9915cb2f0228d7939c7e81b40aa663090a3b1';
+          const sha = (bytes, algorithm = 'sha256', encoding = 'hex') => crypto.createHash(algorithm).update(bytes).digest(encoding);
+          const expected = {"name":"aapaetsch-charts-market","version":"0.1.0-beta.4-readout-spacing.1","baseline":{"commit":"a3f9915cb2f0228d7939c7e81b40aa663090a3b1","version":"0.1.0-beta.3-earnings-guide.1"},"base":"a3f9915cb2f0228d7939c7e81b40aa663090a3b1","sourceRun":52170748856,"filename":"aapaetsch-charts-market-0.1.0-beta.4-readout-spacing.1.tgz","size":1110195,"sha256":"205ccccbf2c667727ef4b5b809cc677bbdb49665cc96321c280c61abec12dd79","integrity":"sha512-gR+R3HoB6QrPmpzavLficHT31bchrvNSwhanUtamG/zkU4iE/ZuYcJiWbjZsCYYqc8oRCez2W4TUz8Wh8/vzvQ==","shasum":"3a82232cac53d4a682e02239015cd480e8aa9594"};
+          const registry = 'https://registry.npmjs.org/';
+
+          function exact(file) {
+            assert.equal(fs.realpathSync(file), file);
+            assert(fs.lstatSync(file).isFile());
+            return fs.readFileSync(file);
+          }
+          function verifyArchive(bytes) {
+            assert.equal(bytes.length, expected.size);
+            assert.equal(sha(bytes), expected.sha256);
+            assert.equal('sha512-' + sha(bytes, 'sha512', 'base64'), expected.integrity);
+          }
+          function parseStage(raw) {
+            const entry = raw.stageId ? raw : raw[expected.name] ?? (Array.isArray(raw) ? raw[0] : null);
+            assert(entry && entry.name === expected.name && entry.version === version);
+            assert(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(entry.stageId ?? ''));
+            return entry.stageId;
           }
 
-          should_publish icons aapaetsch-icons icons/package.json
-          should_publish ui aapaetsch-ui-kit package.json
-          should_publish charts aapaetsch-charts charts/package.json
-          should_publish market aapaetsch-charts-market charts-market/package.json
+          async function main() {
+            assert.equal(process.env.GITHUB_ACTIONS, 'true');
+            assert.equal(process.env.GITHUB_REPOSITORY, 'aapaetsch/AgentixUI');
+            assert.equal(process.env.GITHUB_REF_NAME, stageTag);
+            assert.equal(process.version, 'v22.22.2', 'Pinned npm 12.2.0 requires the supported staging runtime');
+            assert.equal(expected.name, 'aapaetsch-charts-market');
+            assert.equal(expected.version, version);
+            assert.equal(process.env.GITHUB_RUN_ATTEMPT, '1');
+            assert.equal(cp.execFileSync('git',['rev-parse','HEAD^'],{encoding:'utf8'}).trim(),sourceCommit);
+            assert.equal(cp.execFileSync('git',['diff','--name-only',sourceCommit,'HEAD'],{encoding:'utf8'}).trim(),'.github/workflows/release.yml');
+            assert.equal(require('./charts-market/package.json').version,version);
+            assert.equal(expected.filename,expected.name+'-'+version+'.tgz');
+            assert.equal(expected.sourceRun,52170748856);
+            const archive = path.join(root, 'frozen/.icon-validation/artifacts', expected.filename);
+            verifyArchive(exact(archive));
+            const metadata = JSON.parse(cp.execFileSync('tar', ['-xOzf', archive, 'package/package.json'], {encoding: 'utf8'}));
+            assert.equal(metadata.name, expected.name); assert.equal(metadata.version, version);
+            assert.equal(metadata.publishConfig.tag, 'beta'); assert.equal(metadata.publishConfig.provenance, true);
+            assert.equal(metadata.publishConfig.access, 'public');
+            const present = await fetch(registry + expected.name + '/' + version, {signal: AbortSignal.timeout(30000)});
+            assert.equal(present.status, 404, 'Public version must be absent; never overwrite a release');
 
-      - name: Publish original icons
-        if: steps.unpublished.outputs.icons == 'true'
-        run: npm publish .icon-validation/artifacts/aapaetsch-icons-*.tgz --provenance --access public --tag beta
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+            const current = await fetch(registry + expected.name, {signal: AbortSignal.timeout(30000)});
+            assert(current.ok); const liveMetadata = await current.json();
+            assert(expected.baseline.version === liveMetadata['dist-tags'].beta, 'Uncombined newer beta exists; reconcile before staging');
 
-      - name: Publish UI kit
-        if: steps.unpublished.outputs.ui == 'true'
-        # Explicit `--tag beta` so a pre-release version never lands
-        # under `latest`. publishConfig.tag would normally drive this,
-        # but npm's pre-publish notice has been observed defaulting to
-        # `latest` in CI, so the flag is kept explicit for safety.
-        run: npm publish .icon-validation/artifacts/aapaetsch-ui-kit-*.tgz --provenance --access public --tag beta
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+            const runnerTemp = fs.realpathSync(process.env.RUNNER_TEMP);
+            const work = path.join(runnerTemp, 'npm-stage-readout-spacing.1');
+            assert(!fs.existsSync(work)); fs.mkdirSync(work); assert.equal(fs.realpathSync(work), work);
+            const cliResponse = await fetch(registry + 'npm/-/npm-12.2.0.tgz', {signal: AbortSignal.timeout(30000)});
+            assert(cliResponse.ok); const cliBytes = Buffer.from(await cliResponse.arrayBuffer());
+            assert.equal(cliBytes.length, 3054025);
+            assert.equal(sha(cliBytes), '6666b48816b39b86c3febac7b51a4ee4de6c5ca589c382ad8004b6b113f86677');
+            assert.equal('sha512-' + sha(cliBytes, 'sha512', 'base64'), 'sha512-ZsJjKpTnlmSXOLLXiU1xDCzC4Wlok4IwZmh/aw2KUuXytU7q6qMv/cUT7MoeSf95Slwuw/lRXYefGzGCspHPNQ==');
+            const cliArchive = path.join(work, 'npm-12.2.0.tgz'); fs.writeFileSync(cliArchive, cliBytes);
+            const members = cp.execFileSync('tar', ['-tzf', cliArchive], {encoding: 'utf8'}).trim().split(/\r?\n/);
+            const verbose = cp.execFileSync('tar', ['-tvzf', cliArchive], {encoding: 'utf8'}).trim().split(/\r?\n/);
+            assert.equal(members.length, verbose.length);
+            for (let index = 0; index < members.length; index++) {
+              const member = members[index];
+              assert(member.startsWith('package/') && !/[\\:]/.test(member) && !member.split('/').includes('..'));
+              if (/^[lh]/.test(verbose[index])) {
+                const target = verbose[index].split(/ -> | link to /)[1]; assert(target && !path.isAbsolute(target));
+                const resolved = verbose[index][0] === 'h' ? path.resolve(work, target) : path.resolve(work, path.dirname(member), target);
+                assert(resolved.startsWith(path.join(work, 'package') + path.sep), 'Escaping CLI archive link');
+              } else assert(/^[-d]/.test(verbose[index]));
+            }
+            cp.execFileSync('tar', ['-xzf', cliArchive, '-C', work]);
+            const cli = path.join(work, 'package/bin/npm-cli.js');
+            assert.equal(cp.execFileSync(process.execPath, [cli, '--version'], {encoding: 'utf8'}).trim(), '12.2.0');
+            const evidence = path.join(root, 'stage-evidence'); assert(!fs.existsSync(evidence));
+            fs.mkdirSync(evidence); assert.equal(fs.realpathSync(evidence), evidence);
+            const env = {...process.env, npm_config_cache: path.join(work, 'cache'), npm_config_update_notifier: 'false'};
+            function npm(args, write = false) {
+              try {
+                return JSON.parse(cp.execFileSync(process.execPath, [cli, ...args, '--json', '--registry=' + registry], {
+                  cwd: evidence, env, encoding: 'utf8', timeout: 90000, stdio: ['ignore', 'pipe', 'pipe'],
+                }));
+              } catch (error) {
+                // Do not expose credential material, raw server output or environment values.
+                const code = /npm error code ([A-Z0-9_]+)/.exec(String(error.stderr ?? ''))?.[1] ?? 'CLI_FAILURE';
+                throw new Error((write ? 'Single staging attempt failed; inspect existing stages before retrying: ' : 'Read-only stage verification failed: ') + code);
+              }
+            }
+            const id = parseStage(npm(['stage', 'publish', archive, '--provenance', '--access', 'public', '--tag', 'beta', '--ignore-scripts'], true));
+            fs.writeFileSync(path.join(evidence, 'stage-attempt.json'), JSON.stringify({stageId: id, name: expected.name, version, sourceCommit, stagingCommit: process.env.GITHUB_SHA, sha256: expected.sha256, published: false, approvalRequired: true, registryDownloadVerified: false}, null, 2) + '\n');
+            console.log('Created stage ' + id + '; final approval remains blocked pending exact download verification.');
+            const view = npm(['stage', 'view', id]);
+            assert.equal(view.id, id); assert.equal(view.packageName, expected.name); assert.equal(view.version, version);
+            assert.equal(view.tag, 'beta'); assert.equal(view.access, 'public'); assert.equal(view.shasum, expected.shasum);
+            npm(['stage', 'download', id]);
+            const downloadedName = expected.name + '-' + version + '-' + id + '.tgz';
+            verifyArchive(exact(path.join(evidence, downloadedName)));
+            const finalPublic = await fetch(registry + expected.name + '/' + version, {signal: AbortSignal.timeout(30000)});
+            assert.equal(finalPublic.status, 404);
+            const receipt = {name: expected.name, version, stageId: id, sourceCommit, stagingCommit: process.env.GITHUB_SHA,
+              tag: stageTag, sha256: expected.sha256, integrity: expected.integrity, size: expected.size, status: view.status,
+              registryDownloadMatches: true, published: false, approvalRequired: true,
+              workflow: '.github/workflows/release.yml', runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+              cli: {version: '12.2.0', sha256: sha(cliBytes), integrity: 'sha512-' + sha(cliBytes, 'sha512', 'base64')}};
+            fs.writeFileSync(path.join(evidence, 'stage-receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
+            console.log(JSON.stringify(receipt, null, 2));
+          }
 
-      - name: Publish general charts
-        if: steps.unpublished.outputs.charts == 'true'
-        run: npm publish .icon-validation/artifacts/aapaetsch-charts-0*.tgz --provenance --access public --tag beta
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish market charts
-        if: steps.unpublished.outputs.market == 'true'
-        run: npm publish .icon-validation/artifacts/aapaetsch-charts-market-*.tgz --provenance --access public --tag beta
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          main().catch(error => {console.error(error.message); process.exitCode = 1;});
+          NODE
+      - name: Save the approval receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-readout-owner-approval
+          path: stage-evidence/*.json
+          if-no-files-found: warn
