@@ -1,7 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
-  content: ["./src/**/*.{ts,tsx}", "./.storybook/**/*.{ts,tsx}"],
+  content: [
+    "./icons/src/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+    "./charts/src/**/*.{ts,tsx}",
+    "./charts-market/src/**/*.{ts,tsx}",
+    "./.storybook/**/*.{ts,tsx}",
+  ],
   theme: {
     container: {
       center: true,

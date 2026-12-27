@@ -96,7 +96,7 @@ const { isMobile, position } = useResponsiveDialog(640); // breakpoint in px
 
 - `@radix-ui/react-dialog` - Core dialog primitive with accessibility
 - `class-variance-authority` - CVA for variant management
-- `lucide-react` - X icon for close button
+- `aapaetsch-icons` - X icon for close button
 - `../../lib/utils` - `cn()` utility function
 
 ## Styling Decisions
@@ -328,3 +328,7 @@ The component uses Tailwind's `animate-in`/`animate-out` classes which require `
 - Consider mobile keyboard when using forms in dialogs
 
 
+
+## Fullscreen portal destination
+
+DialogContent accepts optional `portalContainer` (the underlying Radix Portal container type). Omit it for the existing body portal. A fullscreen host supplies its fullscreen element so the content remains in that browser subtree; the prop is consumed by the Portal and never forwarded to DOM. Existing focus, dismiss, keyboard, variants and default behavior remain unchanged. This additive API needs the corresponding UI-kit release before a consumer relies on it.

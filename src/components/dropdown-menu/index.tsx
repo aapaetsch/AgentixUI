@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Check, ChevronRight, Circle } from "lucide-react";
+import { CheckIcon as Check, ChevronRightIcon as ChevronRight, CircleIcon as Circle } from "aapaetsch-icons";
 
 import { cn } from "../../lib/utils";
 
@@ -65,7 +65,10 @@ export interface DropdownMenuTriggerProps extends React.ComponentPropsWithoutRef
 export interface DropdownMenuPortalProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Portal> {}
 
 export interface DropdownMenuContentProps
-  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> {}
+  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> {
+  /** Portal destination; omit to preserve the default body portal. Supports fullscreen hosts. */
+  portalContainer?: React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Portal>["container"];
+}
 
 export interface DropdownMenuItemProps
   extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>,
@@ -128,8 +131,8 @@ function DropdownMenuSub(props: DropdownMenuSubProps) {
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
   DropdownMenuContentProps
->(({ className, sideOffset = 6, align = "start", ...props }, ref) => (
-  <DropdownMenuPrimitive.Portal>
+>(({ className, sideOffset = 6, align = "start", portalContainer, ...props }, ref) => (
+  <DropdownMenuPrimitive.Portal container={portalContainer}>
     <DropdownMenuPrimitive.Content
       ref={ref}
       data-slot="dropdown-menu-content"

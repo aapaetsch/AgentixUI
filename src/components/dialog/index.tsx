@@ -3,7 +3,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
-import { X } from "lucide-react";
+import { CloseIcon as X } from "aapaetsch-icons";
 
 import { cn } from "../../lib/utils";
 
@@ -166,6 +166,9 @@ export interface DialogOverlayProps
 export interface DialogContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
     VariantProps<typeof dialogContentVariants> {
+  /** Portal destination; omit to preserve the default body portal. Supports fullscreen hosts. */
+  portalContainer?: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>["container"];
+
   /**
    * Whether to show the close button
    * @default true
@@ -474,6 +477,7 @@ const DialogContent = React.forwardRef<
       closeButton,
       onCloseClick,
       preventBackgroundClose = false,
+      portalContainer,
       onInteractOutside,
       onEscapeKeyDown,
       ...props
@@ -506,7 +510,7 @@ const DialogContent = React.forwardRef<
     );
 
     return (
-      <DialogPortal>
+      <DialogPortal container={portalContainer}>
         <DialogOverlay />
         <DialogPrimitive.Content
           ref={ref}

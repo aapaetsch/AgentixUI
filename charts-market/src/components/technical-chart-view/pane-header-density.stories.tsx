@@ -1,0 +1,12 @@
+import * as React from 'react';
+import type {Meta,StoryObj} from '@storybook/react';
+import {PaneHeaderDensityDemo} from './pane-header-density-fixture';
+export default {title:'Market Charts/Pane Header Density',component:PaneHeaderDensityDemo,parameters:{layout:'fullscreen',controls:{disable:true}}} satisfies Meta<typeof PaneHeaderDensityDemo>;
+type Story=StoryObj<typeof PaneHeaderDensityDemo>;
+export const Comparison:Story={render:()=> <div className="grid min-w-0 gap-2 md:grid-cols-2"><PaneHeaderDensityDemo label="Default" density="default"/><PaneHeaderDensityDemo label="Compact"/></div>};
+export const Dark:Story={args:{theme:'dark'}};
+export const Light:Story={args:{theme:'light'}};
+export const AllStudies:Story={args:{study:'all',overlays:true,height:850}};
+export const WrappedAndStale:Story={args:{long:true,overlays:true,partial:true}};
+export const NoVolumeOrEarnings:Story={args:{volume:false,earnings:false}};
+export const FourCharts:Story={render:()=> <div className="grid min-w-0 grid-cols-2 gap-2">{(['rsi','macd','stochastic','adx'] as const).map((study,index)=><PaneHeaderDensityDemo key={study} label={study} study={study} height={380} theme={index%2?'dark':'light'}/>)}</div>};

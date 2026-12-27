@@ -15,6 +15,7 @@
 | **Carousel** | ✅ Complete | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `CarouselIndicators`, `CarouselProgress`, `CarouselCounter` | Multiple transition effects (slide/fade/zoom/flip), responsive, autoplay support via embla-carousel |
 | **Navigation Submenus** | ✅ Complete | `NavItemWithSubmenu`, `SubmenuItem` | Accordion-based submenus with animated chevrons, nested submenu support, controlled/uncontrolled state |
 | **Date Picker** | ✅ Complete | `DatePicker`, `Calendar`, `YearSelector`, `Presets` | Single/range/multiple date selection, min/max constraints, disabled dates, presets, keyboard navigation, date-fns + react-day-picker |
+| **Shared calendar controls** | ✅ Complete | [CalendarGrid](../../src/components/calendar-grid/README.md), [CalendarNavigation](../../src/components/calendar-navigation/README.md), [CalendarAgenda](../../src/components/calendar-agenda/README.md) | Controlled month and week views, supplied tones and amounts, responsive grouped counts, period actions and ordered sections with custom item rendering |
 | **Time Picker** | ✅ Complete | `TimePicker`, `InlineTimePicker` | 12h/24h format, scrollable hour/minute/second selectors, minute steps, AM/PM toggle |
 | **Date Time Picker** | ✅ Complete | `DateTimePicker` | Combined date+time selection, tabs/side-by-side layouts, integrates DatePicker + TimePicker |
 | **Multi-Select** | ✅ Complete | `MultiSelect`, `MultiSelectGroup`, `MultiSelectItem`, `MultiSelectSeparator` | Virtualized multi-select with configurable chip variants/colors, infinite scroll, search filtering, grouped/nested options |
@@ -31,6 +32,17 @@
 | **Resizable** | ✅ Complete | `Resizable` (alias `ResizablePanelGroup`), `ResizablePanel`, `ResizableHandle`, `resizableHandleVariants` | Draggable collapsible multi-pane layouts, keyboard resize (Arrow + Shift), `autoSaveId` persistence (SSR-safe), line/bar/grip handle variants | react-resizable-panels |
 | **OrderBook** | ✅ Complete | `OrderBook`, `OrderBookSide`, `OrderBookRow`, `OrderBookSpread`, `OrderBookHeader`, `OrderBookSkeleton`, `orderBookRowVariants`, `orderBookSideVariants` | Level-2 depth ladder with bid/ask depth bars + spread; memoized rows; throttled SR summary; exports from `./finance` secondary entrypoint | - |
 | **TimeAndSales** | ✅ Complete | `TimeAndSales`, `TimeAndSalesRow`, `TimeAndSalesHeader`, `timeAndSalesRowVariants` | Streaming recent-trades tape, rolling window, autoscroll unless scrolled up, throttled SR summary; exports from `./finance` secondary entrypoint | - |
+
+### Controlled finance workflows — ✅ Complete
+
+| Group | Components | Contract |
+|---|---|---|
+| Alerts | `AlertRuleEditor`, `AlertManager`, `AlertLog` | Controlled rule and event surfaces; evaluation remains external |
+| Screeners | `ScreenerFilterBuilder`, `SavedScreenPicker`, `ScreenerResults` | Controlled filters, saved-screen intents and accessible results |
+| Trading | `OrderStatusBadge`, `WorkingOrders`, `TradeBlotter`, `BracketOrderEditor` | Modify/cancel/submit intent surfaces; execution remains external |
+| Replay | `ReplayControls` | Controlled progress, play/pause, step and speed intents |
+| Strategy | `StrategyReport` | Metrics, replaceable chart slots and trade report |
+| Symbol context | `SymbolSearch`, `QuoteStatistics`, `MarketSessionStatus` | Search, quote metadata and consumer-calculated session status |
 
 ### Options (Phase J-open) — ✅ Complete
 

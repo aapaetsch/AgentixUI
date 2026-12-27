@@ -1,6 +1,9 @@
 // aapaetsch-ui-kit - Shared Design System
 // Export all components from this file
 
+// Original, independently usable icon family (names carry an Icon suffix).
+export * from "aapaetsch-icons";
+
 // =============================================================================
 // Utilities
 // =============================================================================
@@ -1538,6 +1541,18 @@ export type {
 } from "./components/carousel";
 
 // -----------------------------------------------------------------------------
+// Controlled calendar views
+// -----------------------------------------------------------------------------
+export { CalendarGrid } from "./components/calendar-grid";
+export type {
+  CalendarDay, CalendarEntry, CalendarGroupCount, CalendarView, CalendarGridProps,
+} from "./components/calendar-grid";
+export { CalendarNavigation } from "./components/calendar-navigation";
+export type { CalendarNavigationProps, CalendarNavigationLabels } from "./components/calendar-navigation";
+export { CalendarAgenda } from "./components/calendar-agenda";
+export type { CalendarAgendaProps, CalendarAgendaSection } from "./components/calendar-agenda";
+
+// -----------------------------------------------------------------------------
 // DatePicker
 // -----------------------------------------------------------------------------
 export {
@@ -1649,3 +1664,7 @@ export type {
 // =============================================================================
 
 // (No templates implemented yet)
+
+// Controlled dashboard layout (client component; pure geometry helpers share its entry).
+export { DashboardGrid, dashboardGridConstraints, validateDashboardGridItems, dashboardGridColumns, projectDashboardGridWidth, packDashboardGrid, applyDashboardGridCommand, snapDashboardGridHeight, findDashboardGridInsertion } from "./components/dashboard-grid";
+export type { DashboardGridProps, DashboardGridHandle, DashboardGridItem, DashboardGridWidth, DashboardGridColumns, DashboardGridPlacement, DashboardGridCommand, DashboardGridHitRect, DashboardGridInsertion } from "./components/dashboard-grid";
