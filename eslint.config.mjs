@@ -14,6 +14,8 @@ export default [
       "dist/**",
       ".icon-validation/**",
       ".chart-*-validation/**",
+      ".earnings-*-validation/**",
+      ".mycharts-*-validation/**",
       ".dashboard-grid-validation/**",
       "charts-market/.cache/**",
       "icons/dist/**",
